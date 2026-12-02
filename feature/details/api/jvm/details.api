@@ -1,0 +1,754 @@
+public abstract interface class com/pilldev/zenith/feature/details/component/CharacterComponent {
+	public abstract fun getModels ()Lcom/arkivanov/decompose/value/Value;
+	public abstract fun onOutput (Lcom/pilldev/zenith/feature/details/component/CharacterComponent$Output;)V
+	public abstract fun onRefresh ()V
+}
+
+public abstract interface class com/pilldev/zenith/feature/details/component/CharacterComponent$Output {
+}
+
+public final class com/pilldev/zenith/feature/details/component/CharacterComponent$Output$NavigateBack : com/pilldev/zenith/feature/details/component/CharacterComponent$Output {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/pilldev/zenith/feature/details/component/CharacterComponent$Output$NavigateBack;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/feature/details/component/CharacterComponent$Output$NavigateToAnime : com/pilldev/zenith/feature/details/component/CharacterComponent$Output {
+	public static final field $stable I
+	public synthetic fun <init> (ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-ukUhzCo ()I
+	public final fun copy-OAhr70E (I)Lcom/pilldev/zenith/feature/details/component/CharacterComponent$Output$NavigateToAnime;
+	public static synthetic fun copy-OAhr70E$default (Lcom/pilldev/zenith/feature/details/component/CharacterComponent$Output$NavigateToAnime;IILjava/lang/Object;)Lcom/pilldev/zenith/feature/details/component/CharacterComponent$Output$NavigateToAnime;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAnimeId-ukUhzCo ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/feature/details/component/CharacterComponent$Output$NavigateToManga : com/pilldev/zenith/feature/details/component/CharacterComponent$Output {
+	public static final field $stable I
+	public synthetic fun <init> (ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-DV93g2A ()I
+	public final fun copy-2gKvj3s (I)Lcom/pilldev/zenith/feature/details/component/CharacterComponent$Output$NavigateToManga;
+	public static synthetic fun copy-2gKvj3s$default (Lcom/pilldev/zenith/feature/details/component/CharacterComponent$Output$NavigateToManga;IILjava/lang/Object;)Lcom/pilldev/zenith/feature/details/component/CharacterComponent$Output$NavigateToManga;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMangaId-DV93g2A ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/feature/details/component/CharacterComponent$Output$NavigateToPerson : com/pilldev/zenith/feature/details/component/CharacterComponent$Output {
+	public static final field $stable I
+	public synthetic fun <init> (ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-yBNdNYw ()I
+	public final fun copy--xBOwXA (I)Lcom/pilldev/zenith/feature/details/component/CharacterComponent$Output$NavigateToPerson;
+	public static synthetic fun copy--xBOwXA$default (Lcom/pilldev/zenith/feature/details/component/CharacterComponent$Output$NavigateToPerson;IILjava/lang/Object;)Lcom/pilldev/zenith/feature/details/component/CharacterComponent$Output$NavigateToPerson;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPersonId-yBNdNYw ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/feature/details/component/CharacterComponent$Output$OpenExternalUrl : com/pilldev/zenith/feature/details/component/CharacterComponent$Output {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/pilldev/zenith/feature/details/component/CharacterComponent$Output$OpenExternalUrl;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/feature/details/component/CharacterComponent$Output$OpenExternalUrl;Ljava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/feature/details/component/CharacterComponent$Output$OpenExternalUrl;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/feature/details/component/DefaultCharacterComponent : com/arkivanov/decompose/ComponentContext, com/pilldev/zenith/feature/details/component/CharacterComponent {
+	public static final field $stable I
+	public fun <init> (Lcom/arkivanov/decompose/ComponentContext;ILkotlin/jvm/functions/Function1;Lcom/pilldev/zenith/feature/details/store/CharacterStoreFactory;Lcom/pilldev/zenith/domain/repository/AppDispatchers;)V
+	public fun getBackHandler ()Lcom/arkivanov/essenty/backhandler/BackHandler;
+	public fun getComponentContextFactory ()Lcom/arkivanov/decompose/ComponentContextFactory;
+	public fun getInstanceKeeper ()Lcom/arkivanov/essenty/instancekeeper/InstanceKeeper;
+	public fun getLifecycle ()Lcom/arkivanov/essenty/lifecycle/Lifecycle;
+	public fun getModels ()Lcom/arkivanov/decompose/value/Value;
+	public fun getStateKeeper ()Lcom/arkivanov/essenty/statekeeper/StateKeeper;
+	public fun onOutput (Lcom/pilldev/zenith/feature/details/component/CharacterComponent$Output;)V
+	public fun onRefresh ()V
+}
+
+public final class com/pilldev/zenith/feature/details/component/DefaultDetailsComponent : com/arkivanov/decompose/ComponentContext, com/pilldev/zenith/feature/details/component/DetailsComponent {
+	public static final field $stable I
+	public fun <init> (Lcom/arkivanov/decompose/ComponentContext;Lcom/pilldev/zenith/feature/details/store/DetailsStoreFactory;Lcom/pilldev/zenith/domain/repository/DownloadRepository;Lcom/pilldev/zenith/domain/repository/AnimeRepository;Lcom/pilldev/zenith/ui/di/ComponentDeps;)V
+	public fun <init> (Lcom/arkivanov/decompose/ComponentContext;Lcom/pilldev/zenith/feature/details/store/DetailsStoreFactory;Lcom/pilldev/zenith/domain/repository/DownloadRepository;Lcom/pilldev/zenith/domain/repository/AnimeRepository;Lcom/pilldev/zenith/ui/di/ComponentDeps;Lcom/pilldev/zenith/domain/usecase/player/GroupSourcesUseCase;)V
+	public fun addDownload (IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public fun deleteDownload (II)V
+	public fun getBackHandler ()Lcom/arkivanov/essenty/backhandler/BackHandler;
+	public fun getCachedColorArgb (Ljava/lang/String;)Ljava/lang/Long;
+	public fun getComponentContextFactory ()Lcom/arkivanov/decompose/ComponentContextFactory;
+	public fun getDownloadManagerSlot ()Lcom/arkivanov/decompose/value/Value;
+	public fun getDownloads ()Lkotlinx/coroutines/flow/Flow;
+	public fun getFeedbackSlot ()Lcom/arkivanov/decompose/value/Value;
+	public fun getInstanceKeeper ()Lcom/arkivanov/essenty/instancekeeper/InstanceKeeper;
+	public fun getLabels ()Lkotlinx/coroutines/flow/Flow;
+	public fun getLifecycle ()Lcom/arkivanov/essenty/lifecycle/Lifecycle;
+	public fun getModels ()Lcom/arkivanov/decompose/value/Value;
+	public fun getSources (ILjava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getStateKeeper ()Lcom/arkivanov/essenty/statekeeper/StateKeeper;
+	public fun onDismissDownloadManager ()V
+	public fun onDismissFeedback ()V
+	public fun onIntent (Lcom/pilldev/zenith/feature/details/store/DetailsStore$Intent;)V
+	public fun onOpenDownloadManager ()V
+	public fun onOpenFeedback ()V
+	public fun resolveBalancedStudios (Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/pilldev/zenith/feature/details/component/DefaultMangaComponent : com/arkivanov/decompose/ComponentContext, com/pilldev/zenith/feature/details/component/MangaComponent {
+	public static final field $stable I
+	public fun <init> (Lcom/arkivanov/decompose/ComponentContext;ILkotlin/jvm/functions/Function1;Lcom/pilldev/zenith/feature/details/store/MangaStoreFactory;Lcom/pilldev/zenith/domain/repository/AppDispatchers;)V
+	public fun getBackHandler ()Lcom/arkivanov/essenty/backhandler/BackHandler;
+	public fun getComponentContextFactory ()Lcom/arkivanov/decompose/ComponentContextFactory;
+	public fun getInstanceKeeper ()Lcom/arkivanov/essenty/instancekeeper/InstanceKeeper;
+	public fun getLifecycle ()Lcom/arkivanov/essenty/lifecycle/Lifecycle;
+	public fun getModels ()Lcom/arkivanov/decompose/value/Value;
+	public fun getStateKeeper ()Lcom/arkivanov/essenty/statekeeper/StateKeeper;
+	public fun onOutput (Lcom/pilldev/zenith/feature/details/component/MangaComponent$Output;)V
+	public fun onRefresh ()V
+}
+
+public final class com/pilldev/zenith/feature/details/component/DefaultPersonComponent : com/arkivanov/decompose/ComponentContext, com/pilldev/zenith/feature/details/component/PersonComponent {
+	public static final field $stable I
+	public fun <init> (Lcom/arkivanov/decompose/ComponentContext;ILkotlin/jvm/functions/Function1;Lcom/pilldev/zenith/feature/details/store/PersonStoreFactory;Lcom/pilldev/zenith/domain/repository/AppDispatchers;)V
+	public fun getBackHandler ()Lcom/arkivanov/essenty/backhandler/BackHandler;
+	public fun getComponentContextFactory ()Lcom/arkivanov/decompose/ComponentContextFactory;
+	public fun getInstanceKeeper ()Lcom/arkivanov/essenty/instancekeeper/InstanceKeeper;
+	public fun getLifecycle ()Lcom/arkivanov/essenty/lifecycle/Lifecycle;
+	public fun getModels ()Lcom/arkivanov/decompose/value/Value;
+	public fun getStateKeeper ()Lcom/arkivanov/essenty/statekeeper/StateKeeper;
+	public fun onOutput (Lcom/pilldev/zenith/feature/details/component/PersonComponent$Output;)V
+	public fun onRefresh ()V
+}
+
+public abstract interface class com/pilldev/zenith/feature/details/component/DetailsComponent {
+	public abstract fun addDownload (IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public abstract fun deleteDownload (II)V
+	public fun getCachedColorArgb (Ljava/lang/String;)Ljava/lang/Long;
+	public abstract fun getDownloadManagerSlot ()Lcom/arkivanov/decompose/value/Value;
+	public abstract fun getDownloads ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun getFeedbackSlot ()Lcom/arkivanov/decompose/value/Value;
+	public abstract fun getLabels ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun getModels ()Lcom/arkivanov/decompose/value/Value;
+	public abstract fun getSources (ILjava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun onDismissDownloadManager ()V
+	public abstract fun onDismissFeedback ()V
+	public abstract fun onIntent (Lcom/pilldev/zenith/feature/details/store/DetailsStore$Intent;)V
+	public abstract fun onOpenDownloadManager ()V
+	public abstract fun onOpenFeedback ()V
+	public fun resolveBalancedStudios (Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/pilldev/zenith/feature/details/component/DetailsComponent$DefaultImpls {
+	public static fun getCachedColorArgb (Lcom/pilldev/zenith/feature/details/component/DetailsComponent;Ljava/lang/String;)Ljava/lang/Long;
+	public static fun resolveBalancedStudios (Lcom/pilldev/zenith/feature/details/component/DetailsComponent;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class com/pilldev/zenith/feature/details/component/DetailsComponent$DownloadManagerChild {
+}
+
+public final class com/pilldev/zenith/feature/details/component/DetailsComponent$DownloadManagerChild$DownloadManager : com/pilldev/zenith/feature/details/component/DetailsComponent$DownloadManagerChild {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/pilldev/zenith/feature/details/component/DetailsComponent$DownloadManagerChild$DownloadManager;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/pilldev/zenith/feature/details/component/DetailsComponent$FeedbackChild {
+}
+
+public final class com/pilldev/zenith/feature/details/component/DetailsComponent$FeedbackChild$Feedback : com/pilldev/zenith/feature/details/component/DetailsComponent$FeedbackChild {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/pilldev/zenith/feature/details/component/DetailsComponent$FeedbackChild$Feedback;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/pilldev/zenith/feature/details/component/MangaComponent {
+	public abstract fun getModels ()Lcom/arkivanov/decompose/value/Value;
+	public abstract fun onOutput (Lcom/pilldev/zenith/feature/details/component/MangaComponent$Output;)V
+	public abstract fun onRefresh ()V
+}
+
+public abstract interface class com/pilldev/zenith/feature/details/component/MangaComponent$Output {
+}
+
+public final class com/pilldev/zenith/feature/details/component/MangaComponent$Output$NavigateBack : com/pilldev/zenith/feature/details/component/MangaComponent$Output {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/pilldev/zenith/feature/details/component/MangaComponent$Output$NavigateBack;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/feature/details/component/MangaComponent$Output$NavigateToAnime : com/pilldev/zenith/feature/details/component/MangaComponent$Output {
+	public static final field $stable I
+	public synthetic fun <init> (ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-ukUhzCo ()I
+	public final fun copy-OAhr70E (I)Lcom/pilldev/zenith/feature/details/component/MangaComponent$Output$NavigateToAnime;
+	public static synthetic fun copy-OAhr70E$default (Lcom/pilldev/zenith/feature/details/component/MangaComponent$Output$NavigateToAnime;IILjava/lang/Object;)Lcom/pilldev/zenith/feature/details/component/MangaComponent$Output$NavigateToAnime;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAnimeId-ukUhzCo ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/feature/details/component/MangaComponent$Output$NavigateToCharacter : com/pilldev/zenith/feature/details/component/MangaComponent$Output {
+	public static final field $stable I
+	public synthetic fun <init> (ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-QTof5N0 ()I
+	public final fun copy-44ygpYg (I)Lcom/pilldev/zenith/feature/details/component/MangaComponent$Output$NavigateToCharacter;
+	public static synthetic fun copy-44ygpYg$default (Lcom/pilldev/zenith/feature/details/component/MangaComponent$Output$NavigateToCharacter;IILjava/lang/Object;)Lcom/pilldev/zenith/feature/details/component/MangaComponent$Output$NavigateToCharacter;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCharacterId-QTof5N0 ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/feature/details/component/MangaComponent$Output$NavigateToPerson : com/pilldev/zenith/feature/details/component/MangaComponent$Output {
+	public static final field $stable I
+	public synthetic fun <init> (ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-yBNdNYw ()I
+	public final fun copy--xBOwXA (I)Lcom/pilldev/zenith/feature/details/component/MangaComponent$Output$NavigateToPerson;
+	public static synthetic fun copy--xBOwXA$default (Lcom/pilldev/zenith/feature/details/component/MangaComponent$Output$NavigateToPerson;IILjava/lang/Object;)Lcom/pilldev/zenith/feature/details/component/MangaComponent$Output$NavigateToPerson;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPersonId-yBNdNYw ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/feature/details/component/MangaComponent$Output$OpenExternalUrl : com/pilldev/zenith/feature/details/component/MangaComponent$Output {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/pilldev/zenith/feature/details/component/MangaComponent$Output$OpenExternalUrl;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/feature/details/component/MangaComponent$Output$OpenExternalUrl;Ljava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/feature/details/component/MangaComponent$Output$OpenExternalUrl;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/pilldev/zenith/feature/details/component/PersonComponent {
+	public abstract fun getModels ()Lcom/arkivanov/decompose/value/Value;
+	public abstract fun onOutput (Lcom/pilldev/zenith/feature/details/component/PersonComponent$Output;)V
+	public abstract fun onRefresh ()V
+}
+
+public abstract interface class com/pilldev/zenith/feature/details/component/PersonComponent$Output {
+}
+
+public final class com/pilldev/zenith/feature/details/component/PersonComponent$Output$NavigateBack : com/pilldev/zenith/feature/details/component/PersonComponent$Output {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/pilldev/zenith/feature/details/component/PersonComponent$Output$NavigateBack;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/feature/details/component/PersonComponent$Output$NavigateToAnime : com/pilldev/zenith/feature/details/component/PersonComponent$Output {
+	public static final field $stable I
+	public synthetic fun <init> (ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-ukUhzCo ()I
+	public final fun copy-OAhr70E (I)Lcom/pilldev/zenith/feature/details/component/PersonComponent$Output$NavigateToAnime;
+	public static synthetic fun copy-OAhr70E$default (Lcom/pilldev/zenith/feature/details/component/PersonComponent$Output$NavigateToAnime;IILjava/lang/Object;)Lcom/pilldev/zenith/feature/details/component/PersonComponent$Output$NavigateToAnime;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAnimeId-ukUhzCo ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/feature/details/component/PersonComponent$Output$NavigateToCharacter : com/pilldev/zenith/feature/details/component/PersonComponent$Output {
+	public static final field $stable I
+	public synthetic fun <init> (ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-QTof5N0 ()I
+	public final fun copy-44ygpYg (I)Lcom/pilldev/zenith/feature/details/component/PersonComponent$Output$NavigateToCharacter;
+	public static synthetic fun copy-44ygpYg$default (Lcom/pilldev/zenith/feature/details/component/PersonComponent$Output$NavigateToCharacter;IILjava/lang/Object;)Lcom/pilldev/zenith/feature/details/component/PersonComponent$Output$NavigateToCharacter;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCharacterId-QTof5N0 ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/feature/details/component/PersonComponent$Output$NavigateToManga : com/pilldev/zenith/feature/details/component/PersonComponent$Output {
+	public static final field $stable I
+	public synthetic fun <init> (ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-DV93g2A ()I
+	public final fun copy-2gKvj3s (I)Lcom/pilldev/zenith/feature/details/component/PersonComponent$Output$NavigateToManga;
+	public static synthetic fun copy-2gKvj3s$default (Lcom/pilldev/zenith/feature/details/component/PersonComponent$Output$NavigateToManga;IILjava/lang/Object;)Lcom/pilldev/zenith/feature/details/component/PersonComponent$Output$NavigateToManga;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMangaId-DV93g2A ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/feature/details/component/PersonComponent$Output$OpenExternalUrl : com/pilldev/zenith/feature/details/component/PersonComponent$Output {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/pilldev/zenith/feature/details/component/PersonComponent$Output$OpenExternalUrl;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/feature/details/component/PersonComponent$Output$OpenExternalUrl;Ljava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/feature/details/component/PersonComponent$Output$OpenExternalUrl;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/pilldev/zenith/feature/details/store/CharacterStore : com/arkivanov/mvikotlin/core/store/Store {
+}
+
+public abstract interface class com/pilldev/zenith/feature/details/store/CharacterStore$Intent {
+}
+
+public final class com/pilldev/zenith/feature/details/store/CharacterStore$Intent$Refresh : com/pilldev/zenith/feature/details/store/CharacterStore$Intent {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/pilldev/zenith/feature/details/store/CharacterStore$Intent$Refresh;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/pilldev/zenith/feature/details/store/CharacterStore$Label {
+}
+
+public final class com/pilldev/zenith/feature/details/store/CharacterStore$State {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Lcom/pilldev/zenith/domain/model/Character;ZLjava/lang/String;)V
+	public synthetic fun <init> (Lcom/pilldev/zenith/domain/model/Character;ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/pilldev/zenith/domain/model/Character;
+	public final fun component2 ()Z
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Lcom/pilldev/zenith/domain/model/Character;ZLjava/lang/String;)Lcom/pilldev/zenith/feature/details/store/CharacterStore$State;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/feature/details/store/CharacterStore$State;Lcom/pilldev/zenith/domain/model/Character;ZLjava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/feature/details/store/CharacterStore$State;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCharacter ()Lcom/pilldev/zenith/domain/model/Character;
+	public final fun getError ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isLoading ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/feature/details/store/CharacterStoreFactory {
+	public static final field $stable I
+	public fun <init> (Lcom/arkivanov/mvikotlin/core/store/StoreFactory;Lcom/pilldev/zenith/domain/repository/CharacterRepository;Lcom/pilldev/zenith/domain/repository/AppDispatchers;)V
+	public final fun create (I)Lcom/pilldev/zenith/feature/details/store/CharacterStore;
+}
+
+public abstract interface class com/pilldev/zenith/feature/details/store/DetailsStore : com/arkivanov/mvikotlin/core/store/Store {
+}
+
+public abstract interface class com/pilldev/zenith/feature/details/store/DetailsStore$Intent {
+}
+
+public final class com/pilldev/zenith/feature/details/store/DetailsStore$Intent$DisableFeedbackPrompt : com/pilldev/zenith/feature/details/store/DetailsStore$Intent {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/pilldev/zenith/feature/details/store/DetailsStore$Intent$DisableFeedbackPrompt;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/feature/details/store/DetailsStore$Intent$DismissFeedbackPrompt : com/pilldev/zenith/feature/details/store/DetailsStore$Intent {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/pilldev/zenith/feature/details/store/DetailsStore$Intent$DismissFeedbackPrompt;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/feature/details/store/DetailsStore$Intent$LoadDetails : com/pilldev/zenith/feature/details/store/DetailsStore$Intent {
+	public static final field $stable I
+	public fun <init> (ILcom/pilldev/zenith/domain/model/Anime;Ljava/lang/String;)V
+	public synthetic fun <init> (ILcom/pilldev/zenith/domain/model/Anime;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Lcom/pilldev/zenith/domain/model/Anime;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (ILcom/pilldev/zenith/domain/model/Anime;Ljava/lang/String;)Lcom/pilldev/zenith/feature/details/store/DetailsStore$Intent$LoadDetails;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/feature/details/store/DetailsStore$Intent$LoadDetails;ILcom/pilldev/zenith/domain/model/Anime;Ljava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/feature/details/store/DetailsStore$Intent$LoadDetails;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAnimeId ()I
+	public final fun getPreviewAnime ()Lcom/pilldev/zenith/domain/model/Anime;
+	public final fun getPreviewPoster ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/feature/details/store/DetailsStore$Intent$PlayTorrentEpisode : com/pilldev/zenith/feature/details/store/DetailsStore$Intent {
+	public static final field $stable I
+	public fun <init> (Lcom/pilldev/zenith/domain/model/Anime;ILcom/pilldev/zenith/domain/model/VideoSource;)V
+	public final fun component1 ()Lcom/pilldev/zenith/domain/model/Anime;
+	public final fun component2 ()I
+	public final fun component3 ()Lcom/pilldev/zenith/domain/model/VideoSource;
+	public final fun copy (Lcom/pilldev/zenith/domain/model/Anime;ILcom/pilldev/zenith/domain/model/VideoSource;)Lcom/pilldev/zenith/feature/details/store/DetailsStore$Intent$PlayTorrentEpisode;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/feature/details/store/DetailsStore$Intent$PlayTorrentEpisode;Lcom/pilldev/zenith/domain/model/Anime;ILcom/pilldev/zenith/domain/model/VideoSource;ILjava/lang/Object;)Lcom/pilldev/zenith/feature/details/store/DetailsStore$Intent$PlayTorrentEpisode;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAnime ()Lcom/pilldev/zenith/domain/model/Anime;
+	public final fun getEpisodeNumber ()I
+	public final fun getRelease ()Lcom/pilldev/zenith/domain/model/VideoSource;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/feature/details/store/DetailsStore$Intent$PostponeFeedbackPrompt : com/pilldev/zenith/feature/details/store/DetailsStore$Intent {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (I)V
+	public synthetic fun <init> (IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun copy (I)Lcom/pilldev/zenith/feature/details/store/DetailsStore$Intent$PostponeFeedbackPrompt;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/feature/details/store/DetailsStore$Intent$PostponeFeedbackPrompt;IILjava/lang/Object;)Lcom/pilldev/zenith/feature/details/store/DetailsStore$Intent$PostponeFeedbackPrompt;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDays ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/feature/details/store/DetailsStore$Intent$SelectTorrentRelease : com/pilldev/zenith/feature/details/store/DetailsStore$Intent {
+	public static final field $stable I
+	public fun <init> (Lcom/pilldev/zenith/domain/model/VideoSource;)V
+	public final fun component1 ()Lcom/pilldev/zenith/domain/model/VideoSource;
+	public final fun copy (Lcom/pilldev/zenith/domain/model/VideoSource;)Lcom/pilldev/zenith/feature/details/store/DetailsStore$Intent$SelectTorrentRelease;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/feature/details/store/DetailsStore$Intent$SelectTorrentRelease;Lcom/pilldev/zenith/domain/model/VideoSource;ILjava/lang/Object;)Lcom/pilldev/zenith/feature/details/store/DetailsStore$Intent$SelectTorrentRelease;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRelease ()Lcom/pilldev/zenith/domain/model/VideoSource;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/feature/details/store/DetailsStore$Intent$UpdateBookmarkStatus : com/pilldev/zenith/feature/details/store/DetailsStore$Intent {
+	public static final field $stable I
+	public fun <init> (Lcom/pilldev/zenith/domain/model/Anime;Ljava/lang/String;)V
+	public final fun component1 ()Lcom/pilldev/zenith/domain/model/Anime;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Lcom/pilldev/zenith/domain/model/Anime;Ljava/lang/String;)Lcom/pilldev/zenith/feature/details/store/DetailsStore$Intent$UpdateBookmarkStatus;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/feature/details/store/DetailsStore$Intent$UpdateBookmarkStatus;Lcom/pilldev/zenith/domain/model/Anime;Ljava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/feature/details/store/DetailsStore$Intent$UpdateBookmarkStatus;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAnime ()Lcom/pilldev/zenith/domain/model/Anime;
+	public final fun getStatus ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/feature/details/store/DetailsStore$Intent$UpdateImmersiveColor : com/pilldev/zenith/feature/details/store/DetailsStore$Intent {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;J)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()J
+	public final fun copy (Ljava/lang/String;J)Lcom/pilldev/zenith/feature/details/store/DetailsStore$Intent$UpdateImmersiveColor;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/feature/details/store/DetailsStore$Intent$UpdateImmersiveColor;Ljava/lang/String;JILjava/lang/Object;)Lcom/pilldev/zenith/feature/details/store/DetailsStore$Intent$UpdateImmersiveColor;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColor ()J
+	public final fun getPosterUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/pilldev/zenith/feature/details/store/DetailsStore$Label {
+}
+
+public final class com/pilldev/zenith/feature/details/store/DetailsStore$Label$PlayEpisode : com/pilldev/zenith/feature/details/store/DetailsStore$Label {
+	public static final field $stable I
+	public fun <init> (Lcom/pilldev/zenith/domain/model/Anime;ILjava/lang/String;)V
+	public final fun component1 ()Lcom/pilldev/zenith/domain/model/Anime;
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Lcom/pilldev/zenith/domain/model/Anime;ILjava/lang/String;)Lcom/pilldev/zenith/feature/details/store/DetailsStore$Label$PlayEpisode;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/feature/details/store/DetailsStore$Label$PlayEpisode;Lcom/pilldev/zenith/domain/model/Anime;ILjava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/feature/details/store/DetailsStore$Label$PlayEpisode;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAnime ()Lcom/pilldev/zenith/domain/model/Anime;
+	public final fun getEpisodeNumber ()I
+	public final fun getReleaseName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/feature/details/store/DetailsStore$Label$ShowFeedbackPrompt : com/pilldev/zenith/feature/details/store/DetailsStore$Label {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/pilldev/zenith/feature/details/store/DetailsStore$Label$ShowFeedbackPrompt;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/feature/details/store/DetailsStore$State {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Lcom/pilldev/zenith/domain/model/Anime;Ljava/lang/String;Ljava/lang/String;Lkotlinx/collections/immutable/ImmutableList;Lkotlinx/collections/immutable/ImmutableMap;ZLjava/lang/String;Ljava/lang/Long;ZLjava/lang/String;ZLcom/pilldev/zenith/domain/model/PlaybackMode;Lkotlinx/collections/immutable/ImmutableList;Lcom/pilldev/zenith/domain/model/VideoSource;Z)V
+	public synthetic fun <init> (Lcom/pilldev/zenith/domain/model/Anime;Ljava/lang/String;Ljava/lang/String;Lkotlinx/collections/immutable/ImmutableList;Lkotlinx/collections/immutable/ImmutableMap;ZLjava/lang/String;Ljava/lang/Long;ZLjava/lang/String;ZLcom/pilldev/zenith/domain/model/PlaybackMode;Lkotlinx/collections/immutable/ImmutableList;Lcom/pilldev/zenith/domain/model/VideoSource;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/pilldev/zenith/domain/model/Anime;
+	public final fun component10 ()Ljava/lang/String;
+	public final fun component11 ()Z
+	public final fun component12 ()Lcom/pilldev/zenith/domain/model/PlaybackMode;
+	public final fun component13 ()Lkotlinx/collections/immutable/ImmutableList;
+	public final fun component14 ()Lcom/pilldev/zenith/domain/model/VideoSource;
+	public final fun component15 ()Z
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Lkotlinx/collections/immutable/ImmutableList;
+	public final fun component5 ()Lkotlinx/collections/immutable/ImmutableMap;
+	public final fun component6 ()Z
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/lang/Long;
+	public final fun component9 ()Z
+	public final fun copy (Lcom/pilldev/zenith/domain/model/Anime;Ljava/lang/String;Ljava/lang/String;Lkotlinx/collections/immutable/ImmutableList;Lkotlinx/collections/immutable/ImmutableMap;ZLjava/lang/String;Ljava/lang/Long;ZLjava/lang/String;ZLcom/pilldev/zenith/domain/model/PlaybackMode;Lkotlinx/collections/immutable/ImmutableList;Lcom/pilldev/zenith/domain/model/VideoSource;Z)Lcom/pilldev/zenith/feature/details/store/DetailsStore$State;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/feature/details/store/DetailsStore$State;Lcom/pilldev/zenith/domain/model/Anime;Ljava/lang/String;Ljava/lang/String;Lkotlinx/collections/immutable/ImmutableList;Lkotlinx/collections/immutable/ImmutableMap;ZLjava/lang/String;Ljava/lang/Long;ZLjava/lang/String;ZLcom/pilldev/zenith/domain/model/PlaybackMode;Lkotlinx/collections/immutable/ImmutableList;Lcom/pilldev/zenith/domain/model/VideoSource;ZILjava/lang/Object;)Lcom/pilldev/zenith/feature/details/store/DetailsStore$State;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlPosterUrl ()Ljava/lang/String;
+	public final fun getAnime ()Lcom/pilldev/zenith/domain/model/Anime;
+	public final fun getBookmarkStatus ()Ljava/lang/String;
+	public final fun getError ()Ljava/lang/String;
+	public final fun getHasVideoProvider ()Z
+	public final fun getImmersiveColor ()Ljava/lang/Long;
+	public final fun getPlaybackMode ()Lcom/pilldev/zenith/domain/model/PlaybackMode;
+	public final fun getRelatedAnime ()Lkotlinx/collections/immutable/ImmutableList;
+	public final fun getRelatedPosters ()Lkotlinx/collections/immutable/ImmutableMap;
+	public final fun getResolvedPosterProvider ()Ljava/lang/String;
+	public final fun getResolvedPosterUrl ()Ljava/lang/String;
+	public final fun getSelectedTorrentRelease ()Lcom/pilldev/zenith/domain/model/VideoSource;
+	public final fun getTorrentReleases ()Lkotlinx/collections/immutable/ImmutableList;
+	public fun hashCode ()I
+	public final fun isBookmarked ()Z
+	public final fun isLoading ()Z
+	public final fun isTorrentReleasesLoading ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/feature/details/store/DetailsStoreFactory {
+	public static final field $stable I
+	public fun <init> (Lcom/arkivanov/mvikotlin/core/store/StoreFactory;Lcom/pilldev/zenith/feature/details/store/DetailsStoreFactoryDeps;Lcom/pilldev/zenith/domain/repository/AuthRepository;Lcom/pilldev/zenith/domain/repository/PlayerSettingsRepository;Lcom/pilldev/zenith/ui/theme/PaletteCache;Lcom/pilldev/zenith/domain/repository/AppDispatchers;)V
+	public final fun create ()Lcom/pilldev/zenith/feature/details/store/DetailsStore;
+	public final fun getPaletteCache ()Lcom/pilldev/zenith/ui/theme/PaletteCache;
+}
+
+public final class com/pilldev/zenith/feature/details/store/DetailsStoreFactoryDeps {
+	public static final field $stable I
+	public fun <init> (Lcom/pilldev/zenith/domain/usecase/anime/GetAnimeFullDetailsUseCase;Lcom/pilldev/zenith/domain/repository/BookmarkRepository;Lcom/pilldev/zenith/domain/repository/ProviderRegistry;Lcom/pilldev/zenith/domain/repository/AnimeRepository;)V
+	public synthetic fun <init> (Lcom/pilldev/zenith/domain/usecase/anime/GetAnimeFullDetailsUseCase;Lcom/pilldev/zenith/domain/repository/BookmarkRepository;Lcom/pilldev/zenith/domain/repository/ProviderRegistry;Lcom/pilldev/zenith/domain/repository/AnimeRepository;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/pilldev/zenith/domain/usecase/anime/GetAnimeFullDetailsUseCase;
+	public final fun component2 ()Lcom/pilldev/zenith/domain/repository/BookmarkRepository;
+	public final fun component3 ()Lcom/pilldev/zenith/domain/repository/ProviderRegistry;
+	public final fun component4 ()Lcom/pilldev/zenith/domain/repository/AnimeRepository;
+	public final fun copy (Lcom/pilldev/zenith/domain/usecase/anime/GetAnimeFullDetailsUseCase;Lcom/pilldev/zenith/domain/repository/BookmarkRepository;Lcom/pilldev/zenith/domain/repository/ProviderRegistry;Lcom/pilldev/zenith/domain/repository/AnimeRepository;)Lcom/pilldev/zenith/feature/details/store/DetailsStoreFactoryDeps;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/feature/details/store/DetailsStoreFactoryDeps;Lcom/pilldev/zenith/domain/usecase/anime/GetAnimeFullDetailsUseCase;Lcom/pilldev/zenith/domain/repository/BookmarkRepository;Lcom/pilldev/zenith/domain/repository/ProviderRegistry;Lcom/pilldev/zenith/domain/repository/AnimeRepository;ILjava/lang/Object;)Lcom/pilldev/zenith/feature/details/store/DetailsStoreFactoryDeps;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAnimeRepository ()Lcom/pilldev/zenith/domain/repository/AnimeRepository;
+	public final fun getBookmarkRepository ()Lcom/pilldev/zenith/domain/repository/BookmarkRepository;
+	public final fun getGetAnimeFullDetailsUseCase ()Lcom/pilldev/zenith/domain/usecase/anime/GetAnimeFullDetailsUseCase;
+	public final fun getProviderRegistry ()Lcom/pilldev/zenith/domain/repository/ProviderRegistry;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/pilldev/zenith/feature/details/store/MangaStore : com/arkivanov/mvikotlin/core/store/Store {
+}
+
+public abstract interface class com/pilldev/zenith/feature/details/store/MangaStore$Intent {
+}
+
+public final class com/pilldev/zenith/feature/details/store/MangaStore$Intent$Refresh : com/pilldev/zenith/feature/details/store/MangaStore$Intent {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/pilldev/zenith/feature/details/store/MangaStore$Intent$Refresh;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/pilldev/zenith/feature/details/store/MangaStore$Label {
+}
+
+public final class com/pilldev/zenith/feature/details/store/MangaStore$State {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Lcom/pilldev/zenith/domain/model/Manga;ZLjava/lang/String;)V
+	public synthetic fun <init> (Lcom/pilldev/zenith/domain/model/Manga;ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/pilldev/zenith/domain/model/Manga;
+	public final fun component2 ()Z
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Lcom/pilldev/zenith/domain/model/Manga;ZLjava/lang/String;)Lcom/pilldev/zenith/feature/details/store/MangaStore$State;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/feature/details/store/MangaStore$State;Lcom/pilldev/zenith/domain/model/Manga;ZLjava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/feature/details/store/MangaStore$State;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ljava/lang/String;
+	public final fun getManga ()Lcom/pilldev/zenith/domain/model/Manga;
+	public fun hashCode ()I
+	public final fun isLoading ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/feature/details/store/MangaStoreFactory {
+	public static final field $stable I
+	public fun <init> (Lcom/arkivanov/mvikotlin/core/store/StoreFactory;Lcom/pilldev/zenith/domain/repository/MangaRepository;Lcom/pilldev/zenith/domain/repository/AppDispatchers;)V
+	public final fun create (I)Lcom/pilldev/zenith/feature/details/store/MangaStore;
+}
+
+public abstract interface class com/pilldev/zenith/feature/details/store/PersonStore : com/arkivanov/mvikotlin/core/store/Store {
+}
+
+public abstract interface class com/pilldev/zenith/feature/details/store/PersonStore$Intent {
+}
+
+public final class com/pilldev/zenith/feature/details/store/PersonStore$Intent$Refresh : com/pilldev/zenith/feature/details/store/PersonStore$Intent {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/pilldev/zenith/feature/details/store/PersonStore$Intent$Refresh;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/pilldev/zenith/feature/details/store/PersonStore$Label {
+}
+
+public final class com/pilldev/zenith/feature/details/store/PersonStore$State {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Lcom/pilldev/zenith/domain/model/Person;ZLjava/lang/String;)V
+	public synthetic fun <init> (Lcom/pilldev/zenith/domain/model/Person;ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/pilldev/zenith/domain/model/Person;
+	public final fun component2 ()Z
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Lcom/pilldev/zenith/domain/model/Person;ZLjava/lang/String;)Lcom/pilldev/zenith/feature/details/store/PersonStore$State;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/feature/details/store/PersonStore$State;Lcom/pilldev/zenith/domain/model/Person;ZLjava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/feature/details/store/PersonStore$State;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ljava/lang/String;
+	public final fun getPerson ()Lcom/pilldev/zenith/domain/model/Person;
+	public fun hashCode ()I
+	public final fun isLoading ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/feature/details/store/PersonStoreFactory {
+	public static final field $stable I
+	public fun <init> (Lcom/arkivanov/mvikotlin/core/store/StoreFactory;Lcom/pilldev/zenith/domain/repository/PersonRepository;Lcom/pilldev/zenith/domain/repository/AppDispatchers;)V
+	public final fun create (I)Lcom/pilldev/zenith/feature/details/store/PersonStore;
+}
+
+public final class com/pilldev/zenith/feature/details/ui/ComposableSingletons$DetailsBadgesSectionKt {
+	public static final field INSTANCE Lcom/pilldev/zenith/feature/details/ui/ComposableSingletons$DetailsBadgesSectionKt;
+	public fun <init> ()V
+	public final fun getLambda$-1046492605$Zenith_feature_details ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-344754813$Zenith_feature_details ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-391168302$Zenith_feature_details ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-413119339$Zenith_feature_details ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-479199442$Zenith_feature_details ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-952229670$Zenith_feature_details ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1486217788$Zenith_feature_details ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$555238341$Zenith_feature_details ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/pilldev/zenith/feature/details/ui/ComposableSingletons$DetailsDesktopLayoutKt {
+	public static final field INSTANCE Lcom/pilldev/zenith/feature/details/ui/ComposableSingletons$DetailsDesktopLayoutKt;
+	public fun <init> ()V
+	public final fun getLambda$-751130314$Zenith_feature_details ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/pilldev/zenith/feature/details/ui/ComposableSingletons$DetailsScreenKt {
+	public static final field INSTANCE Lcom/pilldev/zenith/feature/details/ui/ComposableSingletons$DetailsScreenKt;
+	public fun <init> ()V
+	public final fun getLambda$382674986$Zenith_feature_details ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/pilldev/zenith/feature/details/ui/ComposableSingletons$DetailsStateCardsKt {
+	public static final field INSTANCE Lcom/pilldev/zenith/feature/details/ui/ComposableSingletons$DetailsStateCardsKt;
+	public fun <init> ()V
+	public final fun getLambda$-2130097650$Zenith_feature_details ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-983588144$Zenith_feature_details ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1708544127$Zenith_feature_details ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/pilldev/zenith/feature/details/ui/ComposableSingletons$DetailsTorrentReleasesSectionKt {
+	public static final field INSTANCE Lcom/pilldev/zenith/feature/details/ui/ComposableSingletons$DetailsTorrentReleasesSectionKt;
+	public fun <init> ()V
+	public final fun getLambda$-831530519$Zenith_feature_details ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$479548632$Zenith_feature_details ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$948003008$Zenith_feature_details ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/pilldev/zenith/feature/details/ui/DetailsAnimeInfoSectionKt {
+	public static final fun DetailsAnimeInfoSection-Lb_0hxI (Lcom/pilldev/zenith/domain/model/Anime;Lcom/pilldev/zenith/feature/details/store/DetailsStore$State;JZLkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;III)V
+}
+
+public final class com/pilldev/zenith/feature/details/ui/DetailsBadgesSectionKt {
+	public static final fun DetailsBadgesSection-EoZNMKA (Lcom/pilldev/zenith/domain/model/Anime;ZLjava/lang/String;Lkotlin/jvm/functions/Function1;JJJZLkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/pilldev/zenith/feature/details/ui/DetailsContentKt {
+	public static final fun DetailsContent (ILcom/pilldev/zenith/feature/details/component/DetailsComponent;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Lcom/pilldev/zenith/domain/model/Anime;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;III)V
+}
+
+public final class com/pilldev/zenith/feature/details/ui/DetailsDesktopLayoutKt {
+	public static final fun DetailsDesktopLayout-hX6kW0A (Lio/github/kmpbits/skeletal/SkeletalScope;Lcom/pilldev/zenith/domain/model/Anime;Lcom/pilldev/zenith/feature/details/store/DetailsStore$State;Ljava/lang/String;ZZJJJZLjava/lang/String;ZFLjava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;ZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;ZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function2;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;IIIIII)V
+}
+
+public final class com/pilldev/zenith/feature/details/ui/DetailsHeroHeaderKt {
+	public static final fun DetailsHeroHeader-RV86XK4 (Lkotlin/jvm/functions/Function0;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;JZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;III)V
+}
+
+public final class com/pilldev/zenith/feature/details/ui/DetailsScreenKt {
+	public static final fun DetailsScreen-ewbJmNo (ILcom/pilldev/zenith/feature/details/component/DetailsComponent;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Landroidx/compose/ui/graphics/Color;Lcom/pilldev/zenith/domain/model/Anime;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;III)V
+}
+
+public final class com/pilldev/zenith/feature/details/ui/DetailsStateCardsKt {
+	public static final fun DetailsErrorCard (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun DetailsMissingProviderCard (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/pilldev/zenith/feature/details/ui/character/CharacterScreenKt {
+	public static final fun CharacterScreen (Lcom/pilldev/zenith/feature/details/component/CharacterComponent;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/pilldev/zenith/feature/details/ui/components/ComposableSingletons$DownloadAllSeasonsBarKt {
+	public static final field INSTANCE Lcom/pilldev/zenith/feature/details/ui/components/ComposableSingletons$DownloadAllSeasonsBarKt;
+	public fun <init> ()V
+	public final fun getLambda$2065542985$Zenith_feature_details ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/pilldev/zenith/feature/details/ui/components/ComposableSingletons$DownloadConflictKt {
+	public static final field INSTANCE Lcom/pilldev/zenith/feature/details/ui/components/ComposableSingletons$DownloadConflictKt;
+	public fun <init> ()V
+	public final fun getLambda$-1654024635$Zenith_feature_details ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$58785790$Zenith_feature_details ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$726167680$Zenith_feature_details ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/pilldev/zenith/feature/details/ui/components/DownloadManagerPanelKt {
+	public static final fun DownloadManagerPanel-FItCLgY (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lcom/pilldev/zenith/feature/details/component/DetailsComponent;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;JLjava/util/Map;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/pilldev/zenith/feature/details/ui/components/FullScreenPosterDialogKt {
+	public static final fun FullScreenPosterDialog (ZLcom/pilldev/zenith/domain/model/Anime;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/pilldev/zenith/feature/details/ui/components/RelatedAnimeCardKt {
+	public static final fun RelatedAnimeCard-cd68TDI (Lcom/pilldev/zenith/domain/model/Anime;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;JZLandroidx/compose/runtime/Composer;II)V
+	public static final fun getLocalizedRelation (Ljava/lang/String;Landroidx/compose/runtime/Composer;I)Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/feature/details/ui/manga/ComposableSingletons$MangaCardsKt {
+	public static final field INSTANCE Lcom/pilldev/zenith/feature/details/ui/manga/ComposableSingletons$MangaCardsKt;
+	public fun <init> ()V
+	public final fun getLambda$-1340056324$Zenith_feature_details ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/pilldev/zenith/feature/details/ui/manga/ComposableSingletons$MangaScreenKt {
+	public static final field INSTANCE Lcom/pilldev/zenith/feature/details/ui/manga/ComposableSingletons$MangaScreenKt;
+	public fun <init> ()V
+	public final fun getLambda$-1130195420$Zenith_feature_details ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/pilldev/zenith/feature/details/ui/manga/MangaScreenKt {
+	public static final fun MangaScreen (Lcom/pilldev/zenith/feature/details/component/MangaComponent;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/pilldev/zenith/feature/details/ui/person/PersonScreenKt {
+	public static final fun PersonScreen (Lcom/pilldev/zenith/feature/details/component/PersonComponent;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+

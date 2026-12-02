@@ -1,0 +1,250 @@
+name: Zenith Build & Verification
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify & Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Checkout provider SDK
+        uses: actions/checkout@v4
+        with:
+          repository: ineedmypills/ZenithAnimeSDK
+          ref: main
+          path: _provider-sdk
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'gradle'
+
+      - name: Publish provider SDK to Maven Local
+        run: |
+          ./gradlew -p _provider-sdk publishToMavenLocal --no-daemon
+          rm -rf _provider-sdk
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Run Verification Checks
+        run: xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" ./gradlew check --no-daemon
+
+  package-android:
+    name: Package Android
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Checkout provider SDK
+        uses: actions/checkout@v4
+        with:
+          repository: ineedmypills/ZenithAnimeSDK
+          ref: main
+          path: _provider-sdk
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'gradle'
+
+      - name: Publish provider SDK to Maven Local
+        run: |
+          ./gradlew -p _provider-sdk publishToMavenLocal --no-daemon
+          rm -rf _provider-sdk
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Decode Keystore
+        if: github.event_name != 'pull_request'
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+        run: |
+          if [ -n "$SIGNING_KEY" ]; then
+            echo "$SIGNING_KEY" | base64 -d > app/release.jks
+          fi
+
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Build Release APK
+        run: ./gradlew assembleRelease --no-daemon
+        env:
+          KEYSTORE_PATH: release.jks
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+
+      - name: Build Release AAB
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: ./gradlew bundleRelease --no-daemon
+        env:
+          KEYSTORE_PATH: release.jks
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+
+      - name: Upload Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Zenith-Debug
+          path: app/build/outputs/apk/debug/*.apk
+
+      - name: Upload Release Android Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Zenith-Android-Release
+          path: |
+            app/build/outputs/apk/release/*.apk
+            app/build/outputs/bundle/release/*.aab
+
+  package-desktop:
+    name: Package Desktop (${{ matrix.os }})
+    needs: verify
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            use_xvfb: true
+            task: :desktopApp:packageDeb :desktopApp:packageAppImage
+            artifact_name: Zenith-Desktop-Linux
+            artifact_path: |
+              desktopApp/build/compose/binaries/main/deb/*.deb
+              desktopApp/build/compose/binaries/main/AppImage/*.AppImage
+              desktopApp/build/compose/binaries/main/AppImage/latest*.yml
+          - os: windows-latest
+            use_xvfb: false
+            task: :desktopApp:packageMsi :desktopApp:packageNsis
+            artifact_name: Zenith-Desktop-Windows
+            artifact_path: |
+              desktopApp/build/compose/binaries/main/msi/*.msi
+              desktopApp/build/compose/binaries/main/nsis/*.exe
+              desktopApp/build/compose/binaries/main/nsis/latest*.yml
+          - os: macos-latest
+            use_xvfb: false
+            task: :desktopApp:packageDmg
+            artifact_name: Zenith-Desktop-macOS
+            artifact_path: |
+              desktopApp/build/compose/binaries/main/dmg/*.dmg
+              desktopApp/build/compose/binaries/main/dmg/latest*.yml
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Checkout provider SDK
+        uses: actions/checkout@v4
+        with:
+          repository: ineedmypills/ZenithAnimeSDK
+          ref: main
+          path: _provider-sdk
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'gradle'
+
+      - name: Publish provider SDK to Maven Local
+        shell: bash
+        run: |
+          ./gradlew -p _provider-sdk publishToMavenLocal --no-daemon
+          rm -rf _provider-sdk
+
+      - name: Grant execute permission for gradlew
+        shell: bash
+        run: chmod +x gradlew
+
+      - name: Build Desktop Installer
+        shell: bash
+        env:
+          MACOS_SIGN: ${{ secrets.MACOS_SIGN }}
+          MACOS_SIGNING_IDENTITY: ${{ secrets.MACOS_SIGNING_IDENTITY }}
+          MACOS_KEYCHAIN_PATH: ${{ secrets.MACOS_KEYCHAIN_PATH }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          GOOGLE_DRIVE_DESKTOP_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_DESKTOP_CLIENT_ID }}
+          GOOGLE_DRIVE_WEB_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_WEB_CLIENT_ID }}
+          GOOGLE_DRIVE_ANDROID_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_ANDROID_CLIENT_ID }}
+          GOOGLE_DRIVE_DESKTOP_CLIENT_SECRET: ${{ secrets.GOOGLE_DRIVE_DESKTOP_CLIENT_SECRET }}
+        run: |
+          if [ "${{ matrix.use_xvfb }}" = "true" ]; then
+            xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" ./gradlew ${{ matrix.task }} --no-daemon
+          else
+            ./gradlew ${{ matrix.task }} --no-daemon
+          fi
+
+      - name: Print jpackage logs on failure
+        if: failure()
+        shell: bash
+        run: |
+          for f in desktopApp/build/compose/logs/*/*.txt; do
+            if [ -f "$f" ]; then
+              echo "=== $f ==="
+              cat "$f"
+            fi
+          done
+
+      - name: Upload Desktop Installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: ${{ matrix.artifact_path }}
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: [package-android, package-desktop]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download Release Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-artifacts
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          tag_name: ${{ github.ref_name }}
+          name: Release ${{ github.ref_name }}
+          draft: false
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          generate_release_notes: true
+          files: |
+            release-artifacts/Zenith-Android-Release/**/*.apk
+            release-artifacts/Zenith-Android-Release/**/*.aab
+            release-artifacts/Zenith-Desktop-Linux/**/*.deb
+            release-artifacts/Zenith-Desktop-Linux/**/*.AppImage
+            release-artifacts/Zenith-Desktop-Linux/**/latest*.yml
+            release-artifacts/Zenith-Desktop-Windows/**/*.msi
+            release-artifacts/Zenith-Desktop-Windows/**/*.exe
+            release-artifacts/Zenith-Desktop-Windows/**/latest*.yml
+            release-artifacts/Zenith-Desktop-macOS/**/*.dmg
+            release-artifacts/Zenith-Desktop-macOS/**/latest*.yml

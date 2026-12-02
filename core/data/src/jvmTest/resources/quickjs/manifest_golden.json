@@ -1,0 +1,33 @@
+{
+  "id": "sample-catalog",
+  "name": "Sample Catalog",
+  "version": "1.0.0",
+  "sdkVersion": "0.1.0",
+  "packageFormat": "zpk",
+  "moduleApiVersion": "1.0.0",
+  "entrypoint": "index.js",
+  "description": "Comprehensive anime catalog and tracker provider",
+  "author": "Zenith Community",
+  "homepage": "https://example.com",
+  "icon": "icon.png",
+  "capabilities": [
+    "CATALOG",
+    "TRACKER"
+  ],
+  "hosts": [
+    "example.com",
+    "*.example.com"
+  ],
+  "entry": {
+    "js": "index.js"
+  },
+  "settings": "settings.json",
+  "localizedNames": {
+    "ru": "Тестовый каталог",
+    "en": "Sample Catalog"
+  },
+  "localizedDescriptions": {
+    "ru": "Каталог аниме и трекер прогресса",
+    "en": "Anime catalog and progress tracker"
+  }
+}

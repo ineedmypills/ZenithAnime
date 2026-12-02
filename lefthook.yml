@@ -1,0 +1,12 @@
+# Lefthook Git hook configurations
+# Learn more at: https://github.com/evilmartians/lefthook
+
+pre-commit:
+  parallel: true
+  commands:
+    spotless:
+      glob: "*.{kt,kts,java,md,json,yml,yaml}"
+      run: ./gradlew spotlessApply
+    detekt:
+      glob: "*.{kt,kts}"
+      run: ./gradlew detekt

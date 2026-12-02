@@ -1,0 +1,3 @@
+public abstract interface annotation class com/pilldev/zenith/di/AppScope : java/lang/annotation/Annotation {
+}
+

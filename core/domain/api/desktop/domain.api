@@ -1,0 +1,1882 @@
+public final class com/pilldev/zenith/domain/model/AniSkipResponse {
+	public static final field Companion Lcom/pilldev/zenith/domain/model/AniSkipResponse$Companion;
+	public fun <init> ()V
+	public fun <init> (ZLjava/util/List;)V
+	public synthetic fun <init> (ZLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (ZLjava/util/List;)Lcom/pilldev/zenith/domain/model/AniSkipResponse;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/AniSkipResponse;ZLjava/util/List;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/AniSkipResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFound ()Z
+	public final fun getResults ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/pilldev/zenith/domain/model/AniSkipResponse$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/AniSkipResponse$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/pilldev/zenith/domain/model/AniSkipResponse;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/pilldev/zenith/domain/model/AniSkipResponse;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/AniSkipResponse$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/AniSkipResult {
+	public static final field Companion Lcom/pilldev/zenith/domain/model/AniSkipResult$Companion;
+	public fun <init> ()V
+	public fun <init> (Lcom/pilldev/zenith/domain/model/Interval;Ljava/lang/String;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;)V
+	public synthetic fun <init> (Lcom/pilldev/zenith/domain/model/Interval;Ljava/lang/String;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/pilldev/zenith/domain/model/Interval;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/Double;
+	public final fun component4 ()Ljava/lang/Double;
+	public final fun component5 ()Ljava/lang/Double;
+	public final fun copy (Lcom/pilldev/zenith/domain/model/Interval;Ljava/lang/String;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;)Lcom/pilldev/zenith/domain/model/AniSkipResult;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/AniSkipResult;Lcom/pilldev/zenith/domain/model/Interval;Ljava/lang/String;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/AniSkipResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnd ()Ljava/lang/Double;
+	public final fun getEpisodeLength ()Ljava/lang/Double;
+	public final fun getInterval ()Lcom/pilldev/zenith/domain/model/Interval;
+	public final fun getSkipType ()Ljava/lang/String;
+	public final fun getStart ()Ljava/lang/Double;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/pilldev/zenith/domain/model/AniSkipResult$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/AniSkipResult$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/pilldev/zenith/domain/model/AniSkipResult;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/pilldev/zenith/domain/model/AniSkipResult;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/AniSkipResult$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/Anime {
+	public static final field Companion Lcom/pilldev/zenith/domain/model/Anime$Companion;
+	public fun <init> ()V
+	public fun <init> (ILjava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Lcom/pilldev/zenith/domain/model/AnimeImage;Lcom/pilldev/zenith/domain/model/GraphQLPoster;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (ILjava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Lcom/pilldev/zenith/domain/model/AnimeImage;Lcom/pilldev/zenith/domain/model/GraphQLPoster;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component10 ()I
+	public final fun component11 ()Ljava/lang/Integer;
+	public final fun component12 ()Ljava/lang/String;
+	public final fun component13 ()Ljava/lang/String;
+	public final fun component14 ()Ljava/util/List;
+	public final fun component15 ()Ljava/util/List;
+	public final fun component2 ()Ljava/lang/Integer;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Lcom/pilldev/zenith/domain/model/AnimeImage;
+	public final fun component6 ()Lcom/pilldev/zenith/domain/model/GraphQLPoster;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (ILjava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Lcom/pilldev/zenith/domain/model/AnimeImage;Lcom/pilldev/zenith/domain/model/GraphQLPoster;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;)Lcom/pilldev/zenith/domain/model/Anime;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/Anime;ILjava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Lcom/pilldev/zenith/domain/model/AnimeImage;Lcom/pilldev/zenith/domain/model/GraphQLPoster;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/Anime;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBannerUrl ()Ljava/lang/String;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getDisplayPoster ()Ljava/lang/String;
+	public final fun getDisplayPreview ()Ljava/lang/String;
+	public final fun getEnglishTitle ()Ljava/lang/String;
+	public final fun getEpisodes ()I
+	public final fun getEpisodesAired ()Ljava/lang/Integer;
+	public final fun getGenres ()Ljava/util/List;
+	public final fun getId ()I
+	public final fun getImage ()Lcom/pilldev/zenith/domain/model/AnimeImage;
+	public final fun getKind ()Ljava/lang/String;
+	public final fun getMalId ()Ljava/lang/Integer;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getPoster ()Lcom/pilldev/zenith/domain/model/GraphQLPoster;
+	public final fun getPosterUrl ()Ljava/lang/String;
+	public final fun getRating ()Ljava/lang/String;
+	public final fun getRussian ()Ljava/lang/String;
+	public final fun getRussianTitle ()Ljava/lang/String;
+	public final fun getScore ()Ljava/lang/String;
+	public final fun getStatus ()Ljava/lang/String;
+	public final fun getStudios ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/pilldev/zenith/domain/model/Anime$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/Anime$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/pilldev/zenith/domain/model/Anime;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/pilldev/zenith/domain/model/Anime;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/Anime$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/AnimeImage {
+	public static final field Companion Lcom/pilldev/zenith/domain/model/AnimeImage$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/AnimeImage;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/AnimeImage;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/AnimeImage;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOriginal ()Ljava/lang/String;
+	public final fun getPreview ()Ljava/lang/String;
+	public final fun getX148 ()Ljava/lang/String;
+	public final fun getX160 ()Ljava/lang/String;
+	public final fun getX48 ()Ljava/lang/String;
+	public final fun getX80 ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/pilldev/zenith/domain/model/AnimeImage$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/AnimeImage$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/pilldev/zenith/domain/model/AnimeImage;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/pilldev/zenith/domain/model/AnimeImage;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/AnimeImage$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/AnitypeLoginResult {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;J)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()J
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;J)Lcom/pilldev/zenith/domain/model/AnitypeLoginResult;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/AnitypeLoginResult;Ljava/lang/String;Ljava/lang/String;JILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/AnitypeLoginResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAccess ()Ljava/lang/String;
+	public final fun getRefresh ()Ljava/lang/String;
+	public final fun getRefreshTime ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/AnixartImportRecord {
+	public static final field Companion Lcom/pilldev/zenith/domain/model/AnixartImportRecord$Companion;
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/pilldev/zenith/domain/model/AnixartImportRecord$ImportStatus;Ljava/lang/String;)V
+	public synthetic fun <init> (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/pilldev/zenith/domain/model/AnixartImportRecord$ImportStatus;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Lcom/pilldev/zenith/domain/model/AnixartImportRecord$ImportStatus;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/pilldev/zenith/domain/model/AnixartImportRecord$ImportStatus;Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/AnixartImportRecord;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/AnixartImportRecord;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/pilldev/zenith/domain/model/AnixartImportRecord$ImportStatus;Ljava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/AnixartImportRecord;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getErrorReason ()Ljava/lang/String;
+	public final fun getIndex ()I
+	public final fun getOriginalName ()Ljava/lang/String;
+	public final fun getResultStatus ()Lcom/pilldev/zenith/domain/model/AnixartImportRecord$ImportStatus;
+	public final fun getRussianName ()Ljava/lang/String;
+	public final fun getStatus ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/pilldev/zenith/domain/model/AnixartImportRecord$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/AnixartImportRecord$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/pilldev/zenith/domain/model/AnixartImportRecord;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/pilldev/zenith/domain/model/AnixartImportRecord;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/AnixartImportRecord$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/AnixartImportRecord$ImportStatus : java/lang/Enum {
+	public static final field ALREADY_EXISTS Lcom/pilldev/zenith/domain/model/AnixartImportRecord$ImportStatus;
+	public static final field Companion Lcom/pilldev/zenith/domain/model/AnixartImportRecord$ImportStatus$Companion;
+	public static final field ERROR Lcom/pilldev/zenith/domain/model/AnixartImportRecord$ImportStatus;
+	public static final field FALLBACK Lcom/pilldev/zenith/domain/model/AnixartImportRecord$ImportStatus;
+	public static final field SUCCESS Lcom/pilldev/zenith/domain/model/AnixartImportRecord$ImportStatus;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/AnixartImportRecord$ImportStatus;
+	public static fun values ()[Lcom/pilldev/zenith/domain/model/AnixartImportRecord$ImportStatus;
+}
+
+public final class com/pilldev/zenith/domain/model/AnixartImportRecord$ImportStatus$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/AnixartImportReport {
+	public static final field Companion Lcom/pilldev/zenith/domain/model/AnixartImportReport$Companion;
+	public fun <init> (Ljava/util/List;IIIII)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun component6 ()I
+	public final fun copy (Ljava/util/List;IIIII)Lcom/pilldev/zenith/domain/model/AnixartImportReport;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/AnixartImportReport;Ljava/util/List;IIIIIILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/AnixartImportReport;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getErrorCount ()I
+	public final fun getExistsCount ()I
+	public final fun getFallbackCount ()I
+	public final fun getRecords ()Ljava/util/List;
+	public final fun getSuccessCount ()I
+	public final fun getTotalCount ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/pilldev/zenith/domain/model/AnixartImportReport$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/AnixartImportReport$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/pilldev/zenith/domain/model/AnixartImportReport;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/pilldev/zenith/domain/model/AnixartImportReport;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/AnixartImportReport$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/BookmarkItem {
+	public static final field Companion Lcom/pilldev/zenith/domain/model/BookmarkItem$Companion;
+	public fun <init> (Lcom/pilldev/zenith/domain/model/Anime;Ljava/lang/String;J)V
+	public synthetic fun <init> (Lcom/pilldev/zenith/domain/model/Anime;Ljava/lang/String;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/pilldev/zenith/domain/model/Anime;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()J
+	public final fun copy (Lcom/pilldev/zenith/domain/model/Anime;Ljava/lang/String;J)Lcom/pilldev/zenith/domain/model/BookmarkItem;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/BookmarkItem;Lcom/pilldev/zenith/domain/model/Anime;Ljava/lang/String;JILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/BookmarkItem;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAnime ()Lcom/pilldev/zenith/domain/model/Anime;
+	public final fun getStatus ()Ljava/lang/String;
+	public final fun getUpdatedAt ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/pilldev/zenith/domain/model/BookmarkItem$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/BookmarkItem$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/pilldev/zenith/domain/model/BookmarkItem;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/pilldev/zenith/domain/model/BookmarkItem;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/BookmarkItem$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract class com/pilldev/zenith/domain/model/ConnectivityResult {
+}
+
+public final class com/pilldev/zenith/domain/model/ConnectivityResult$Error : com/pilldev/zenith/domain/model/ConnectivityResult {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/ConnectivityResult$Error;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/ConnectivityResult$Error;Ljava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/ConnectivityResult$Error;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/ConnectivityResult$Idle : com/pilldev/zenith/domain/model/ConnectivityResult {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/ConnectivityResult$Idle;
+}
+
+public final class com/pilldev/zenith/domain/model/ConnectivityResult$Loading : com/pilldev/zenith/domain/model/ConnectivityResult {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/ConnectivityResult$Loading;
+}
+
+public final class com/pilldev/zenith/domain/model/ConnectivityResult$Success : com/pilldev/zenith/domain/model/ConnectivityResult {
+	public fun <init> (J)V
+	public final fun component1 ()J
+	public final fun copy (J)Lcom/pilldev/zenith/domain/model/ConnectivityResult$Success;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/ConnectivityResult$Success;JILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/ConnectivityResult$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPingMs ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/DarkModeConfig : java/lang/Enum {
+	public static final field DARK Lcom/pilldev/zenith/domain/model/DarkModeConfig;
+	public static final field LIGHT Lcom/pilldev/zenith/domain/model/DarkModeConfig;
+	public static final field SYSTEM Lcom/pilldev/zenith/domain/model/DarkModeConfig;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/DarkModeConfig;
+	public static fun values ()[Lcom/pilldev/zenith/domain/model/DarkModeConfig;
+}
+
+public final class com/pilldev/zenith/domain/model/DownloadItem {
+	public static final field Companion Lcom/pilldev/zenith/domain/model/DownloadItem$Companion;
+	public fun <init> (IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/pilldev/zenith/domain/model/DownloadStatus;FJJJJLjava/lang/String;J)V
+	public final fun component1 ()I
+	public final fun component10 ()F
+	public final fun component11 ()J
+	public final fun component12 ()J
+	public final fun component13 ()J
+	public final fun component14 ()J
+	public final fun component15 ()Ljava/lang/String;
+	public final fun component16 ()J
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Lcom/pilldev/zenith/domain/model/DownloadStatus;
+	public final fun copy (IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/pilldev/zenith/domain/model/DownloadStatus;FJJJJLjava/lang/String;J)Lcom/pilldev/zenith/domain/model/DownloadItem;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/DownloadItem;IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/pilldev/zenith/domain/model/DownloadStatus;FJJJJLjava/lang/String;JILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/DownloadItem;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAnimeName ()Ljava/lang/String;
+	public final fun getDownloadedBytes ()J
+	public final fun getEpisodeNumber ()I
+	public final fun getErrorMessage ()Ljava/lang/String;
+	public final fun getEtaSeconds ()J
+	public final fun getLocalPath ()Ljava/lang/String;
+	public final fun getProgress ()F
+	public final fun getRussianName ()Ljava/lang/String;
+	public final fun getShikimoriId ()I
+	public final fun getSourceType ()Ljava/lang/String;
+	public final fun getSpeedBytesPerSecond ()J
+	public final fun getStatus ()Lcom/pilldev/zenith/domain/model/DownloadStatus;
+	public final fun getTimestamp ()J
+	public final fun getTotalBytes ()J
+	public final fun getVideoUrl ()Ljava/lang/String;
+	public final fun getVoiceoverName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/pilldev/zenith/domain/model/DownloadItem$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/DownloadItem$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/pilldev/zenith/domain/model/DownloadItem;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/pilldev/zenith/domain/model/DownloadItem;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/DownloadItem$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/DownloadStatus : java/lang/Enum {
+	public static final field COMPLETED Lcom/pilldev/zenith/domain/model/DownloadStatus;
+	public static final field Companion Lcom/pilldev/zenith/domain/model/DownloadStatus$Companion;
+	public static final field DOWNLOADING Lcom/pilldev/zenith/domain/model/DownloadStatus;
+	public static final field FAILED Lcom/pilldev/zenith/domain/model/DownloadStatus;
+	public static final field PENDING Lcom/pilldev/zenith/domain/model/DownloadStatus;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/DownloadStatus;
+	public static fun values ()[Lcom/pilldev/zenith/domain/model/DownloadStatus;
+}
+
+public final class com/pilldev/zenith/domain/model/DownloadStatus$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/EpisodeSource {
+	public static final field Companion Lcom/pilldev/zenith/domain/model/EpisodeSource$Companion;
+	public fun <init> ()V
+	public fun <init> (ILjava/lang/String;Ljava/util/Map;)V
+	public synthetic fun <init> (ILjava/lang/String;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun copy (ILjava/lang/String;Ljava/util/Map;)Lcom/pilldev/zenith/domain/model/EpisodeSource;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/EpisodeSource;ILjava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/EpisodeSource;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getNumber ()I
+	public final fun getQuality ()Ljava/util/Map;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/pilldev/zenith/domain/model/EpisodeSource$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/EpisodeSource$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/pilldev/zenith/domain/model/EpisodeSource;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/pilldev/zenith/domain/model/EpisodeSource;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/EpisodeSource$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/ExternalLink {
+	public static final field Companion Lcom/pilldev/zenith/domain/model/ExternalLink$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Integer;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/ExternalLink;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/ExternalLink;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/ExternalLink;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/Integer;
+	public final fun getKind ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/pilldev/zenith/domain/model/ExternalLink$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/ExternalLink$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/pilldev/zenith/domain/model/ExternalLink;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/pilldev/zenith/domain/model/ExternalLink;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/ExternalLink$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/Genre {
+	public static final field Companion Lcom/pilldev/zenith/domain/model/Genre$Companion;
+	public fun <init> ()V
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/Genre;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/Genre;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/Genre;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()I
+	public final fun getKind ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getRussian ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/pilldev/zenith/domain/model/Genre$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/Genre$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/pilldev/zenith/domain/model/Genre;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/pilldev/zenith/domain/model/Genre;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/Genre$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/GraphQLPoster {
+	public static final field Companion Lcom/pilldev/zenith/domain/model/GraphQLPoster$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/GraphQLPoster;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/GraphQLPoster;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/GraphQLPoster;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOriginalUrl ()Ljava/lang/String;
+	public final fun getPreviewUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/pilldev/zenith/domain/model/GraphQLPoster$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/GraphQLPoster$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/pilldev/zenith/domain/model/GraphQLPoster;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/pilldev/zenith/domain/model/GraphQLPoster;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/GraphQLPoster$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/HdRezkaStream {
+	public static final field Companion Lcom/pilldev/zenith/domain/model/HdRezkaStream$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)Lcom/pilldev/zenith/domain/model/HdRezkaStream;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/HdRezkaStream;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/HdRezkaStream;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getQualities ()Ljava/util/Map;
+	public final fun getResolution ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/pilldev/zenith/domain/model/HdRezkaStream$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/HdRezkaStream$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/pilldev/zenith/domain/model/HdRezkaStream;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/pilldev/zenith/domain/model/HdRezkaStream;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/HdRezkaStream$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/HomeDataResult {
+	public static final field Companion Lcom/pilldev/zenith/domain/model/HomeDataResult$Companion;
+	public fun <init> (Ljava/util/List;Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;Ljava/util/List;)Lcom/pilldev/zenith/domain/model/HomeDataResult;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/HomeDataResult;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/HomeDataResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSeasonal ()Ljava/util/List;
+	public final fun getTrending ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/pilldev/zenith/domain/model/HomeDataResult$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/HomeDataResult$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/pilldev/zenith/domain/model/HomeDataResult;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/pilldev/zenith/domain/model/HomeDataResult;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/HomeDataResult$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/Interval {
+	public static final field Companion Lcom/pilldev/zenith/domain/model/Interval$Companion;
+	public fun <init> (DD)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun copy (DD)Lcom/pilldev/zenith/domain/model/Interval;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/Interval;DDILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/Interval;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEndTime ()D
+	public final fun getStartTime ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/pilldev/zenith/domain/model/Interval$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/Interval$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/pilldev/zenith/domain/model/Interval;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/pilldev/zenith/domain/model/Interval;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/Interval$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/KodikProvider : java/lang/Enum {
+	public static final field ANITYPE Lcom/pilldev/zenith/domain/model/KodikProvider;
+	public static final field KODIK Lcom/pilldev/zenith/domain/model/KodikProvider;
+	public static final field YUMMY Lcom/pilldev/zenith/domain/model/KodikProvider;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/KodikProvider;
+	public static fun values ()[Lcom/pilldev/zenith/domain/model/KodikProvider;
+}
+
+public final class com/pilldev/zenith/domain/model/MpvRxColorPreset : java/lang/Enum {
+	public static final field CINEMATIC Lcom/pilldev/zenith/domain/model/MpvRxColorPreset;
+	public static final field COOL_TONE Lcom/pilldev/zenith/domain/model/MpvRxColorPreset;
+	public static final field CUSTOM Lcom/pilldev/zenith/domain/model/MpvRxColorPreset;
+	public static final field Companion Lcom/pilldev/zenith/domain/model/MpvRxColorPreset$Companion;
+	public static final field DEEP_BLACK Lcom/pilldev/zenith/domain/model/MpvRxColorPreset;
+	public static final field DRAMATIC Lcom/pilldev/zenith/domain/model/MpvRxColorPreset;
+	public static final field GHIBLI_STYLE Lcom/pilldev/zenith/domain/model/MpvRxColorPreset;
+	public static final field NEON_POP Lcom/pilldev/zenith/domain/model/MpvRxColorPreset;
+	public static final field NIGHT_MODE Lcom/pilldev/zenith/domain/model/MpvRxColorPreset;
+	public static final field NONE Lcom/pilldev/zenith/domain/model/MpvRxColorPreset;
+	public static final field NOSTALGIC Lcom/pilldev/zenith/domain/model/MpvRxColorPreset;
+	public static final field SOFT_PASTEL Lcom/pilldev/zenith/domain/model/MpvRxColorPreset;
+	public static final field VIVID Lcom/pilldev/zenith/domain/model/MpvRxColorPreset;
+	public static final field WARM_TONE Lcom/pilldev/zenith/domain/model/MpvRxColorPreset;
+	public final fun getBrightness ()I
+	public final fun getContrast ()I
+	public final fun getDescriptionRu ()Ljava/lang/String;
+	public final fun getDisplayNameRu ()Ljava/lang/String;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getGamma ()I
+	public final fun getHue ()I
+	public final fun getSaturation ()I
+	public final fun getSharpness ()I
+	public static fun valueOf (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/MpvRxColorPreset;
+	public static fun values ()[Lcom/pilldev/zenith/domain/model/MpvRxColorPreset;
+}
+
+public final class com/pilldev/zenith/domain/model/MpvRxColorPreset$Companion {
+	public final fun fromDisplayName (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/MpvRxColorPreset;
+}
+
+public final class com/pilldev/zenith/domain/model/PlayMode : java/lang/Enum {
+	public static final field SERVICES Lcom/pilldev/zenith/domain/model/PlayMode;
+	public static final field TORRENTS Lcom/pilldev/zenith/domain/model/PlayMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/PlayMode;
+	public static fun values ()[Lcom/pilldev/zenith/domain/model/PlayMode;
+}
+
+public final class com/pilldev/zenith/domain/model/RelatedAnime {
+	public static final field Companion Lcom/pilldev/zenith/domain/model/RelatedAnime$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/pilldev/zenith/domain/model/Anime;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/pilldev/zenith/domain/model/Anime;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lcom/pilldev/zenith/domain/model/Anime;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lcom/pilldev/zenith/domain/model/Anime;)Lcom/pilldev/zenith/domain/model/RelatedAnime;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/RelatedAnime;Ljava/lang/String;Ljava/lang/String;Lcom/pilldev/zenith/domain/model/Anime;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/RelatedAnime;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAnime ()Lcom/pilldev/zenith/domain/model/Anime;
+	public final fun getRelation ()Ljava/lang/String;
+	public final fun getRelationRussian ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/pilldev/zenith/domain/model/RelatedAnime$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/RelatedAnime$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/pilldev/zenith/domain/model/RelatedAnime;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/pilldev/zenith/domain/model/RelatedAnime;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/RelatedAnime$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract class com/pilldev/zenith/domain/model/ResolutionResult {
+	public static final field Companion Lcom/pilldev/zenith/domain/model/ResolutionResult$Companion;
+	public synthetic fun <init> (ILkotlinx/serialization/internal/SerializationConstructorMarker;)V
+	public static final synthetic fun write$Self (Lcom/pilldev/zenith/domain/model/ResolutionResult;Lkotlinx/serialization/encoding/CompositeEncoder;Lkotlinx/serialization/descriptors/SerialDescriptor;)V
+}
+
+public final class com/pilldev/zenith/domain/model/ResolutionResult$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/ResolutionResult$Error : com/pilldev/zenith/domain/model/ResolutionResult {
+	public static final field Companion Lcom/pilldev/zenith/domain/model/ResolutionResult$Error$Companion;
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/ResolutionResult$Error;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/ResolutionResult$Error;Ljava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/ResolutionResult$Error;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/pilldev/zenith/domain/model/ResolutionResult$Error$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/ResolutionResult$Error$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/pilldev/zenith/domain/model/ResolutionResult$Error;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/pilldev/zenith/domain/model/ResolutionResult$Error;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/ResolutionResult$Error$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/ResolutionResult$Success : com/pilldev/zenith/domain/model/ResolutionResult {
+	public static final field Companion Lcom/pilldev/zenith/domain/model/ResolutionResult$Success$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/ResolutionResult$Success;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/ResolutionResult$Success;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Ljava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/ResolutionResult$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHeaders ()Ljava/util/Map;
+	public final fun getQualities ()Ljava/util/Map;
+	public final fun getResolution ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/pilldev/zenith/domain/model/ResolutionResult$Success$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/ResolutionResult$Success$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/pilldev/zenith/domain/model/ResolutionResult$Success;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/pilldev/zenith/domain/model/ResolutionResult$Success;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/ResolutionResult$Success$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/ResolutionResult$TorrentStarted : com/pilldev/zenith/domain/model/ResolutionResult {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/ResolutionResult$TorrentStarted;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/SettingsDto {
+	public static final field Companion Lcom/pilldev/zenith/domain/model/SettingsDto$Companion;
+	public fun <init> (Ljava/lang/String;ZLjava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;IIZZLjava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZLjava/lang/String;ZZZZZZZZZZLjava/lang/String;ZZFLjava/util/Set;Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IZLjava/util/Set;FFFLjava/lang/String;Ljava/lang/String;ZLjava/lang/String;IIIIIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;ZLjava/lang/String;J)V
+	public synthetic fun <init> (Ljava/lang/String;ZLjava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;IIZZLjava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZLjava/lang/String;ZZZZZZZZZZLjava/lang/String;ZZFLjava/util/Set;Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IZLjava/util/Set;FFFLjava/lang/String;Ljava/lang/String;ZLjava/lang/String;IIIIIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;ZLjava/lang/String;JIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Z
+	public final fun component11 ()Z
+	public final fun component12 ()Ljava/lang/String;
+	public final fun component13 ()Ljava/lang/String;
+	public final fun component14 ()Ljava/util/Set;
+	public final fun component15 ()Ljava/util/Set;
+	public final fun component16 ()Ljava/util/Set;
+	public final fun component17 ()Ljava/util/List;
+	public final fun component18 ()Ljava/util/List;
+	public final fun component19 ()Ljava/util/List;
+	public final fun component2 ()Z
+	public final fun component20 ()Ljava/lang/String;
+	public final fun component21 ()Ljava/lang/String;
+	public final fun component22 ()Ljava/lang/String;
+	public final fun component23 ()Ljava/lang/String;
+	public final fun component24 ()Z
+	public final fun component25 ()Ljava/lang/String;
+	public final fun component26 ()Z
+	public final fun component27 ()Ljava/lang/String;
+	public final fun component28 ()Z
+	public final fun component29 ()Z
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component30 ()Z
+	public final fun component31 ()Z
+	public final fun component32 ()Z
+	public final fun component33 ()Z
+	public final fun component34 ()Z
+	public final fun component35 ()Z
+	public final fun component36 ()Z
+	public final fun component37 ()Z
+	public final fun component38 ()Ljava/lang/String;
+	public final fun component39 ()Z
+	public final fun component4 ()Z
+	public final fun component40 ()Z
+	public final fun component41 ()F
+	public final fun component42 ()Ljava/util/Set;
+	public final fun component43 ()Ljava/util/Set;
+	public final fun component44 ()Ljava/lang/String;
+	public final fun component45 ()Ljava/lang/String;
+	public final fun component46 ()Ljava/lang/String;
+	public final fun component47 ()Z
+	public final fun component48 ()Ljava/lang/String;
+	public final fun component49 ()I
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component50 ()Ljava/lang/String;
+	public final fun component51 ()Ljava/lang/String;
+	public final fun component52 ()Ljava/lang/String;
+	public final fun component53 ()Ljava/util/Set;
+	public final fun component54 ()Ljava/lang/String;
+	public final fun component55 ()Ljava/lang/String;
+	public final fun component56 ()Ljava/lang/String;
+	public final fun component57 ()Ljava/lang/String;
+	public final fun component58 ()Ljava/lang/String;
+	public final fun component59 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component60 ()I
+	public final fun component61 ()Z
+	public final fun component62 ()Ljava/util/Set;
+	public final fun component63 ()F
+	public final fun component64 ()F
+	public final fun component65 ()F
+	public final fun component66 ()Ljava/lang/String;
+	public final fun component67 ()Ljava/lang/String;
+	public final fun component68 ()Z
+	public final fun component69 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component70 ()I
+	public final fun component71 ()I
+	public final fun component72 ()I
+	public final fun component73 ()I
+	public final fun component74 ()I
+	public final fun component75 ()I
+	public final fun component76 ()Ljava/lang/String;
+	public final fun component77 ()Ljava/lang/String;
+	public final fun component78 ()Ljava/lang/String;
+	public final fun component79 ()J
+	public final fun component8 ()I
+	public final fun component80 ()Ljava/lang/String;
+	public final fun component81 ()Ljava/lang/String;
+	public final fun component82 ()Z
+	public final fun component83 ()Ljava/lang/String;
+	public final fun component84 ()J
+	public final fun component9 ()I
+	public final fun copy (Ljava/lang/String;ZLjava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;IIZZLjava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZLjava/lang/String;ZZZZZZZZZZLjava/lang/String;ZZFLjava/util/Set;Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IZLjava/util/Set;FFFLjava/lang/String;Ljava/lang/String;ZLjava/lang/String;IIIIIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;ZLjava/lang/String;J)Lcom/pilldev/zenith/domain/model/SettingsDto;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/SettingsDto;Ljava/lang/String;ZLjava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;IIZZLjava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZLjava/lang/String;ZZZZZZZZZZLjava/lang/String;ZZFLjava/util/Set;Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IZLjava/util/Set;FFFLjava/lang/String;Ljava/lang/String;ZLjava/lang/String;IIIIIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;ZLjava/lang/String;JIIILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/SettingsDto;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActivePosters ()Ljava/util/Set;
+	public final fun getActiveSkipProviders ()Ljava/util/Set;
+	public final fun getActiveSources ()Ljava/util/Set;
+	public final fun getAmoledMode ()Z
+	public final fun getAnime4kMode ()Ljava/lang/String;
+	public final fun getAnime4kStrength ()F
+	public final fun getAnime4kType ()Ljava/lang/String;
+	public final fun getAnitypeAccessToken ()Ljava/lang/String;
+	public final fun getAnitypePassword ()Ljava/lang/String;
+	public final fun getAnitypeRefreshTime ()J
+	public final fun getAnitypeRefreshToken ()Ljava/lang/String;
+	public final fun getAnitypeSub ()Z
+	public final fun getAnitypeUsername ()Ljava/lang/String;
+	public final fun getAppIcon ()Ljava/lang/String;
+	public final fun getAutoPipEnabled ()Z
+	public final fun getBrightnessVal ()I
+	public final fun getColorPreset ()Ljava/lang/String;
+	public final fun getContrastVal ()I
+	public final fun getDarkModeConfig ()Ljava/lang/String;
+	public final fun getDebandingEnabled ()Z
+	public final fun getDecoderType ()Ljava/lang/String;
+	public final fun getDefaultShaders ()Ljava/util/Set;
+	public final fun getFilterGarbagePlayers ()Z
+	public final fun getGammaVal ()I
+	public final fun getGestureBrightnessEnabled ()Z
+	public final fun getGestureHoldRequired ()Z
+	public final fun getGestureSeekDoubleTapEnabled ()Z
+	public final fun getGestureSeekDragEnabled ()Z
+	public final fun getGestureSeekEnabled ()Z
+	public final fun getGestureVolumeEnabled ()Z
+	public final fun getHdRezkaBaseUrl ()Ljava/lang/String;
+	public final fun getHdRezkaDlePassword ()Ljava/lang/String;
+	public final fun getHdRezkaDleUserId ()Ljava/lang/String;
+	public final fun getHdRezkaSessionId ()Ljava/lang/String;
+	public final fun getHdrContrast ()F
+	public final fun getHdrExposure ()F
+	public final fun getHueVal ()I
+	public final fun getImmersiveMode ()Z
+	public final fun getKodikPrimaryProvider ()Ljava/lang/String;
+	public final fun getMaxCacheSize ()I
+	public final fun getMaxRating ()Ljava/lang/String;
+	public final fun getOkCookies ()Ljava/lang/String;
+	public final fun getPlayMode ()Ljava/lang/String;
+	public final fun getPlaybackSpeed ()F
+	public final fun getPlayerHorizontalOnly ()Z
+	public final fun getPosterFallbackOrder ()Ljava/util/List;
+	public final fun getPosterProvider ()Ljava/lang/String;
+	public final fun getPreloadNextEpisode ()Z
+	public final fun getProxyEnabled ()Z
+	public final fun getProxyHost ()Ljava/lang/String;
+	public final fun getProxyPassword ()Ljava/lang/String;
+	public final fun getProxyPort ()I
+	public final fun getProxyType ()Ljava/lang/String;
+	public final fun getProxyUsername ()Ljava/lang/String;
+	public final fun getRuTorBaseUrl ()Ljava/lang/String;
+	public final fun getRuTrackerBaseUrl ()Ljava/lang/String;
+	public final fun getRuTrackerData ()Ljava/lang/String;
+	public final fun getRuTrackerGuid ()Ljava/lang/String;
+	public final fun getRuTrackerSessionId ()Ljava/lang/String;
+	public final fun getRuTrackerSsl ()Ljava/lang/String;
+	public final fun getRutubeCookies ()Ljava/lang/String;
+	public final fun getSaturationVal ()I
+	public final fun getSeekStep ()I
+	public final fun getSharpnessVal ()I
+	public final fun getShowHentai ()Z
+	public final fun getShowSkipSegmentsOnTimeline ()Z
+	public final fun getSkipEndingEnabled ()Z
+	public final fun getSkipFallbackOrder ()Ljava/util/List;
+	public final fun getSkipOpeningEnabled ()Z
+	public final fun getSkipProvider ()Ljava/lang/String;
+	public final fun getSkipStep ()I
+	public final fun getSkipType ()Ljava/lang/String;
+	public final fun getSocialNetworksInternalPlayers ()Ljava/util/Set;
+	public final fun getSourceFallbackOrder ()Ljava/util/List;
+	public final fun getSourceProvider ()Ljava/lang/String;
+	public final fun getThemeMode ()Ljava/lang/String;
+	public final fun getTorrentTrackers ()Ljava/util/Set;
+	public final fun getUpdatedAt ()J
+	public final fun getUserAgent ()Ljava/lang/String;
+	public final fun getVkCookies ()Ljava/lang/String;
+	public final fun getYummyAnimeInternalPlayers ()Ljava/util/Set;
+	public fun hashCode ()I
+	public final fun isAdultConfirmed ()Z
+	public final fun isDynamicIconColorEnabled ()Z
+	public final fun isLegalAccepted ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/pilldev/zenith/domain/model/SettingsDto$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/SettingsDto$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/pilldev/zenith/domain/model/SettingsDto;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/pilldev/zenith/domain/model/SettingsDto;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/SettingsDto$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/SourceFetchResult {
+	public fun <init> (Ljava/util/List;Z)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Z
+	public final fun copy (Ljava/util/List;Z)Lcom/pilldev/zenith/domain/model/SourceFetchResult;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/SourceFetchResult;Ljava/util/List;ZILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/SourceFetchResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHasFailures ()Z
+	public final fun getSources ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/SourceType : java/lang/Enum {
+	public static final field AKSOR Lcom/pilldev/zenith/domain/model/SourceType;
+	public static final field ALLOHA Lcom/pilldev/zenith/domain/model/SourceType;
+	public static final field ANILIBRIA Lcom/pilldev/zenith/domain/model/SourceType;
+	public static final field CVH Lcom/pilldev/zenith/domain/model/SourceType;
+	public static final field Companion Lcom/pilldev/zenith/domain/model/SourceType$Companion;
+	public static final field HDREZKA Lcom/pilldev/zenith/domain/model/SourceType;
+	public static final field KODIK Lcom/pilldev/zenith/domain/model/SourceType;
+	public static final field OK Lcom/pilldev/zenith/domain/model/SourceType;
+	public static final field RUTUBE Lcom/pilldev/zenith/domain/model/SourceType;
+	public static final field SIBNET Lcom/pilldev/zenith/domain/model/SourceType;
+	public static final field TORRENT Lcom/pilldev/zenith/domain/model/SourceType;
+	public static final field VK Lcom/pilldev/zenith/domain/model/SourceType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/SourceType;
+	public static fun values ()[Lcom/pilldev/zenith/domain/model/SourceType;
+}
+
+public final class com/pilldev/zenith/domain/model/SourceType$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/StorageAnimeItem {
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;IJLjava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (ILjava/lang/String;Ljava/lang/String;IJLjava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()I
+	public final fun component5 ()J
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/util/List;
+	public final fun copy (ILjava/lang/String;Ljava/lang/String;IJLjava/lang/String;Ljava/util/List;)Lcom/pilldev/zenith/domain/model/StorageAnimeItem;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/StorageAnimeItem;ILjava/lang/String;Ljava/lang/String;IJLjava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/StorageAnimeItem;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEpisodesCount ()I
+	public final fun getId ()I
+	public final fun getName ()Ljava/lang/String;
+	public final fun getPosterUrl ()Ljava/lang/String;
+	public final fun getRussian ()Ljava/lang/String;
+	public final fun getSizeBytes ()J
+	public final fun getVoiceovers ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/StorageStats {
+	public fun <init> (JJJJJ)V
+	public final fun component1 ()J
+	public final fun component2 ()J
+	public final fun component3 ()J
+	public final fun component4 ()J
+	public final fun component5 ()J
+	public final fun copy (JJJJJ)Lcom/pilldev/zenith/domain/model/StorageStats;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/StorageStats;JJJJJILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/StorageStats;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCoilCacheBytes ()J
+	public final fun getFreeBytes ()J
+	public final fun getPosterBytes ()J
+	public final fun getTotalBytes ()J
+	public final fun getVideoBytes ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/StorageVoiceoverItem {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;IJ)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()I
+	public final fun component4 ()J
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;IJ)Lcom/pilldev/zenith/domain/model/StorageVoiceoverItem;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/StorageVoiceoverItem;Ljava/lang/String;Ljava/lang/String;IJILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/StorageVoiceoverItem;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEpisodesCount ()I
+	public final fun getQuality ()Ljava/lang/String;
+	public final fun getSizeBytes ()J
+	public final fun getVoiceoverName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/Studio {
+	public static final field Companion Lcom/pilldev/zenith/domain/model/Studio$Companion;
+	public fun <init> ()V
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/Studio;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/Studio;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/Studio;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFilteredName ()Ljava/lang/String;
+	public final fun getId ()I
+	public final fun getImage ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/pilldev/zenith/domain/model/Studio$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/Studio$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/pilldev/zenith/domain/model/Studio;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/pilldev/zenith/domain/model/Studio;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/Studio$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/ThemeMode : java/lang/Enum {
+	public static final field EXPRESSIVE Lcom/pilldev/zenith/domain/model/ThemeMode;
+	public static final field STANDARD Lcom/pilldev/zenith/domain/model/ThemeMode;
+	public static final field ZENITH Lcom/pilldev/zenith/domain/model/ThemeMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/ThemeMode;
+	public static fun values ()[Lcom/pilldev/zenith/domain/model/ThemeMode;
+}
+
+public abstract interface class com/pilldev/zenith/domain/model/ThemeSettingsDelegate {
+	public fun getAppIcon ()Ljava/lang/String;
+	public abstract fun getAppIcon ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun getDarkModeConfig ()Lcom/pilldev/zenith/domain/model/DarkModeConfig;
+	public abstract fun getDarkModeConfig ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun getThemeMode ()Lcom/pilldev/zenith/domain/model/ThemeMode;
+	public abstract fun getThemeMode ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun isAmoledMode ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun isAmoledMode ()Z
+	public abstract fun isBlurCardsEnabled ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun isBlurCardsEnabled ()Z
+	public abstract fun isBlurDetailsEnabled ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun isBlurDetailsEnabled ()Z
+	public abstract fun isBlurEnabled ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun isBlurEnabled ()Z
+	public abstract fun isBlurPanelsEnabled ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun isBlurPanelsEnabled ()Z
+	public abstract fun isDynamicIconColorEnabled ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun isDynamicIconColorEnabled ()Z
+	public abstract fun isImmersiveModeEnabled ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun isImmersiveModeEnabled ()Z
+	public abstract fun isOnboarded ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun isReady ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun setAmoledMode (Z)V
+	public abstract fun setAppIcon (Ljava/lang/String;)V
+	public fun setBlurCardsEnabled (Z)V
+	public fun setBlurDetailsEnabled (Z)V
+	public abstract fun setBlurEnabled (Z)V
+	public fun setBlurPanelsEnabled (Z)V
+	public abstract fun setDarkModeConfig (Lcom/pilldev/zenith/domain/model/DarkModeConfig;)V
+	public fun setDynamicIconColorEnabled (Z)V
+	public abstract fun setImmersiveModeEnabled (Z)V
+	public abstract fun setOnboarded (Z)V
+	public abstract fun setThemeMode (Lcom/pilldev/zenith/domain/model/ThemeMode;)V
+}
+
+public final class com/pilldev/zenith/domain/model/ThemeSettingsDelegate$DefaultImpls {
+	public static fun getAppIcon (Lcom/pilldev/zenith/domain/model/ThemeSettingsDelegate;)Ljava/lang/String;
+	public static fun getDarkModeConfig (Lcom/pilldev/zenith/domain/model/ThemeSettingsDelegate;)Lcom/pilldev/zenith/domain/model/DarkModeConfig;
+	public static fun getThemeMode (Lcom/pilldev/zenith/domain/model/ThemeSettingsDelegate;)Lcom/pilldev/zenith/domain/model/ThemeMode;
+	public static fun isAmoledMode (Lcom/pilldev/zenith/domain/model/ThemeSettingsDelegate;)Z
+	public static fun isBlurCardsEnabled (Lcom/pilldev/zenith/domain/model/ThemeSettingsDelegate;)Z
+	public static fun isBlurDetailsEnabled (Lcom/pilldev/zenith/domain/model/ThemeSettingsDelegate;)Z
+	public static fun isBlurEnabled (Lcom/pilldev/zenith/domain/model/ThemeSettingsDelegate;)Z
+	public static fun isBlurPanelsEnabled (Lcom/pilldev/zenith/domain/model/ThemeSettingsDelegate;)Z
+	public static fun isDynamicIconColorEnabled (Lcom/pilldev/zenith/domain/model/ThemeSettingsDelegate;)Z
+	public static fun isImmersiveModeEnabled (Lcom/pilldev/zenith/domain/model/ThemeSettingsDelegate;)Z
+	public static fun setBlurCardsEnabled (Lcom/pilldev/zenith/domain/model/ThemeSettingsDelegate;Z)V
+	public static fun setBlurDetailsEnabled (Lcom/pilldev/zenith/domain/model/ThemeSettingsDelegate;Z)V
+	public static fun setBlurPanelsEnabled (Lcom/pilldev/zenith/domain/model/ThemeSettingsDelegate;Z)V
+	public static fun setDynamicIconColorEnabled (Lcom/pilldev/zenith/domain/model/ThemeSettingsDelegate;Z)V
+}
+
+public final class com/pilldev/zenith/domain/model/TorrentMetrics {
+	public fun <init> ()V
+	public fun <init> (Lcom/pilldev/zenith/domain/model/TorrentPhase;FJJIILjava/util/Map;)V
+	public synthetic fun <init> (Lcom/pilldev/zenith/domain/model/TorrentPhase;FJJIILjava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/pilldev/zenith/domain/model/TorrentPhase;
+	public final fun component2 ()F
+	public final fun component3 ()J
+	public final fun component4 ()J
+	public final fun component5 ()I
+	public final fun component6 ()I
+	public final fun component7 ()Ljava/util/Map;
+	public final fun copy (Lcom/pilldev/zenith/domain/model/TorrentPhase;FJJIILjava/util/Map;)Lcom/pilldev/zenith/domain/model/TorrentMetrics;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/TorrentMetrics;Lcom/pilldev/zenith/domain/model/TorrentPhase;FJJIILjava/util/Map;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/TorrentMetrics;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActivePeers ()I
+	public final fun getDownloadSpeedBytesPerSec ()J
+	public final fun getPhase ()Lcom/pilldev/zenith/domain/model/TorrentPhase;
+	public final fun getPieceMap ()Ljava/util/Map;
+	public final fun getProgress ()F
+	public final fun getTotalPeers ()I
+	public final fun getUploadSpeedBytesPerSec ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/TorrentPhase : java/lang/Enum {
+	public static final field CONNECTING_PEERS Lcom/pilldev/zenith/domain/model/TorrentPhase;
+	public static final field DOWNLOADING Lcom/pilldev/zenith/domain/model/TorrentPhase;
+	public static final field ERROR Lcom/pilldev/zenith/domain/model/TorrentPhase;
+	public static final field FINISHED Lcom/pilldev/zenith/domain/model/TorrentPhase;
+	public static final field IDLE Lcom/pilldev/zenith/domain/model/TorrentPhase;
+	public static final field PAUSED Lcom/pilldev/zenith/domain/model/TorrentPhase;
+	public static final field RESOLVING_METADATA Lcom/pilldev/zenith/domain/model/TorrentPhase;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/TorrentPhase;
+	public static fun values ()[Lcom/pilldev/zenith/domain/model/TorrentPhase;
+}
+
+public final class com/pilldev/zenith/domain/model/TorrentTitleParser {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/TorrentTitleParser;
+	public final fun parse (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/TorrentTitleParser$ParsedTitle;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/TorrentTitleParser$ParsedTitle {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Lcom/pilldev/zenith/domain/model/TorrentTitleParser$ParsedTitle;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/TorrentTitleParser$ParsedTitle;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/TorrentTitleParser$ParsedTitle;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCleanTitle ()Ljava/lang/String;
+	public final fun getTags ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/TorrentTitleParser$Tag {
+	public static final field Companion Lcom/pilldev/zenith/domain/model/TorrentTitleParser$Tag$Companion;
+	public fun <init> (Ljava/lang/String;Lcom/pilldev/zenith/domain/model/TorrentTitleParser$TagType;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lcom/pilldev/zenith/domain/model/TorrentTitleParser$TagType;
+	public final fun copy (Ljava/lang/String;Lcom/pilldev/zenith/domain/model/TorrentTitleParser$TagType;)Lcom/pilldev/zenith/domain/model/TorrentTitleParser$Tag;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/TorrentTitleParser$Tag;Ljava/lang/String;Lcom/pilldev/zenith/domain/model/TorrentTitleParser$TagType;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/TorrentTitleParser$Tag;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getType ()Lcom/pilldev/zenith/domain/model/TorrentTitleParser$TagType;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/pilldev/zenith/domain/model/TorrentTitleParser$Tag$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/TorrentTitleParser$Tag$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/pilldev/zenith/domain/model/TorrentTitleParser$Tag;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/pilldev/zenith/domain/model/TorrentTitleParser$Tag;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/TorrentTitleParser$Tag$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/TorrentTitleParser$TagType : java/lang/Enum {
+	public static final field AUDIO Lcom/pilldev/zenith/domain/model/TorrentTitleParser$TagType;
+	public static final field CODEC Lcom/pilldev/zenith/domain/model/TorrentTitleParser$TagType;
+	public static final field Companion Lcom/pilldev/zenith/domain/model/TorrentTitleParser$TagType$Companion;
+	public static final field GROUP Lcom/pilldev/zenith/domain/model/TorrentTitleParser$TagType;
+	public static final field OTHER Lcom/pilldev/zenith/domain/model/TorrentTitleParser$TagType;
+	public static final field QUALITY Lcom/pilldev/zenith/domain/model/TorrentTitleParser$TagType;
+	public static final field RESOLUTION Lcom/pilldev/zenith/domain/model/TorrentTitleParser$TagType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/TorrentTitleParser$TagType;
+	public static fun values ()[Lcom/pilldev/zenith/domain/model/TorrentTitleParser$TagType;
+}
+
+public final class com/pilldev/zenith/domain/model/TorrentTitleParser$TagType$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/TranslationGroup {
+	public static final field Companion Lcom/pilldev/zenith/domain/model/TranslationGroup$Companion;
+	public fun <init> (Ljava/lang/String;Lcom/pilldev/zenith/domain/model/TranslationType;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lcom/pilldev/zenith/domain/model/TranslationType;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Lcom/pilldev/zenith/domain/model/TranslationType;Ljava/util/List;)Lcom/pilldev/zenith/domain/model/TranslationGroup;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/TranslationGroup;Ljava/lang/String;Lcom/pilldev/zenith/domain/model/TranslationType;Ljava/util/List;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/TranslationGroup;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getPlayers ()Ljava/util/List;
+	public final fun getType ()Lcom/pilldev/zenith/domain/model/TranslationType;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/pilldev/zenith/domain/model/TranslationGroup$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/TranslationGroup$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/pilldev/zenith/domain/model/TranslationGroup;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/pilldev/zenith/domain/model/TranslationGroup;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/TranslationGroup$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/TranslationType : java/lang/Enum {
+	public static final field Companion Lcom/pilldev/zenith/domain/model/TranslationType$Companion;
+	public static final field DUB Lcom/pilldev/zenith/domain/model/TranslationType;
+	public static final field SUB Lcom/pilldev/zenith/domain/model/TranslationType;
+	public static final field UNKNOWN Lcom/pilldev/zenith/domain/model/TranslationType;
+	public static final field VO Lcom/pilldev/zenith/domain/model/TranslationType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/TranslationType;
+	public static fun values ()[Lcom/pilldev/zenith/domain/model/TranslationType;
+}
+
+public final class com/pilldev/zenith/domain/model/TranslationType$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/VideoSource {
+	public static final field Companion Lcom/pilldev/zenith/domain/model/VideoSource$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/pilldev/zenith/domain/model/TranslationType;Lcom/pilldev/zenith/domain/model/SourceType;Ljava/util/List;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Integer;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/pilldev/zenith/domain/model/TranslationType;Lcom/pilldev/zenith/domain/model/SourceType;Ljava/util/List;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Integer;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/lang/Integer;
+	public final fun component11 ()Ljava/util/List;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lcom/pilldev/zenith/domain/model/TranslationType;
+	public final fun component4 ()Lcom/pilldev/zenith/domain/model/SourceType;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/util/Map;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Ljava/lang/Long;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lcom/pilldev/zenith/domain/model/TranslationType;Lcom/pilldev/zenith/domain/model/SourceType;Ljava/util/List;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Integer;Ljava/util/List;)Lcom/pilldev/zenith/domain/model/VideoSource;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/VideoSource;Ljava/lang/String;Ljava/lang/String;Lcom/pilldev/zenith/domain/model/TranslationType;Lcom/pilldev/zenith/domain/model/SourceType;Ljava/util/List;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Integer;Ljava/util/List;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/VideoSource;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEpisodes ()Ljava/util/List;
+	public final fun getInfoHash ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getQualities ()Ljava/util/Map;
+	public final fun getSeeders ()Ljava/lang/Integer;
+	public final fun getSize ()Ljava/lang/Long;
+	public final fun getTags ()Ljava/util/List;
+	public final fun getTracker ()Ljava/lang/String;
+	public final fun getTranslationName ()Ljava/lang/String;
+	public final fun getTranslationType ()Lcom/pilldev/zenith/domain/model/TranslationType;
+	public final fun getType ()Lcom/pilldev/zenith/domain/model/SourceType;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/pilldev/zenith/domain/model/VideoSource$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/VideoSource$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/pilldev/zenith/domain/model/VideoSource;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/pilldev/zenith/domain/model/VideoSource;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/VideoSource$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class com/pilldev/zenith/domain/repository/AnimeRepository {
+	public abstract fun getAnimeDetails (ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getBookmarksFlow ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getHomeData (Ljava/lang/String;ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getMalId (ILjava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getPopularAnime (IILjava/lang/String;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getPopularCache (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getPoster (ILjava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getRelatedAnimes (ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getSearchCache (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getSeasonalCache (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getSources (ILjava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getTrendingCache (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun preCacheDetails (Lcom/pilldev/zenith/domain/model/Anime;)V
+	public abstract fun searchAnimes (Ljava/lang/String;IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun searchAnimes$default (Lcom/pilldev/zenith/domain/repository/AnimeRepository;Ljava/lang/String;IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun setPopularCache (Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun setSearchCache (Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/pilldev/zenith/domain/repository/AnimeRepository$DefaultImpls {
+	public static synthetic fun searchAnimes$default (Lcom/pilldev/zenith/domain/repository/AnimeRepository;Ljava/lang/String;IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public abstract interface class com/pilldev/zenith/domain/repository/AnimeSkipManager {
+	public abstract fun getSkipTimes (IILjava/lang/Double;ILjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun getSkipTimes$default (Lcom/pilldev/zenith/domain/repository/AnimeSkipManager;IILjava/lang/Double;ILjava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/pilldev/zenith/domain/repository/AnimeSkipManager$DefaultImpls {
+	public static synthetic fun getSkipTimes$default (Lcom/pilldev/zenith/domain/repository/AnimeSkipManager;IILjava/lang/Double;ILjava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public abstract interface class com/pilldev/zenith/domain/repository/AnitypeRepository {
+	public abstract fun checkSubscription (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun login (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class com/pilldev/zenith/domain/repository/AppDispatchers {
+	public abstract fun getDefault ()Lkotlinx/coroutines/CoroutineDispatcher;
+	public abstract fun getIo ()Lkotlinx/coroutines/CoroutineDispatcher;
+	public abstract fun getMain ()Lkotlinx/coroutines/CoroutineDispatcher;
+	public abstract fun getUnconfined ()Lkotlinx/coroutines/CoroutineDispatcher;
+}
+
+public abstract interface class com/pilldev/zenith/domain/repository/AuthRepository {
+	public abstract fun getAniLibertyToken (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getBookmarkType (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getGoogleAccessToken (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getGoogleAvatar (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getGoogleName (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getGoogleRefreshToken (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getGoogleTokenExpiration (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getLastPlayer (ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getLastSyncTime (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getLastVoiceover (ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getLocalBookmarks (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun isAniLibertyLoggedIn (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun isGoogleLoggedIn (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun isGooglePromptFinished (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun isGooglePromptFinishedFlow ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun logoutAniLiberty (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun logoutGoogle (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun saveAniLibertyToken (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun saveGoogleAvatar (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun saveGoogleName (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun saveGoogleTokenExpiration (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun saveGoogleTokens (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun saveLastPlayer (ILjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun saveLastSyncTime (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun saveLastVoiceover (ILjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun saveLocalBookmarks (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun setBookmarkType (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun setGooglePromptFinished (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class com/pilldev/zenith/domain/repository/BookmarkRepository {
+	public abstract fun getBookmarks (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun updateBookmark (Lcom/pilldev/zenith/domain/model/Anime;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class com/pilldev/zenith/domain/repository/DownloadRepository {
+	public abstract fun addDownload (IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun deleteDownload (IILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun deleteDownloads (ILjava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getDownload (IILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getDownloads (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getDownloadsFlow ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun getDownloadsForAnime (ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getDownloadsForAnimeFlow (I)Lkotlinx/coroutines/flow/Flow;
+}
+
+public abstract interface class com/pilldev/zenith/domain/repository/DriveSyncRepository {
+	public abstract fun checkTimeSync (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun fetchUserInfo (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getAuthorizationRequestIntent ()Ljava/lang/Object;
+	public abstract fun getLastSyncTime (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getRemoteSettings (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getValidAccessToken (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun handleAuthorizationResponse (Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun syncBookmarks (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun syncSettings (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun uploadSettings (Lcom/pilldev/zenith/domain/model/SettingsDto;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class com/pilldev/zenith/domain/repository/HdRezkaParserRepository {
+	public abstract fun getHdRezkaSources (ILjava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun loginToMirror (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun resolve (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun verifyStreamUrl (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/pilldev/zenith/domain/repository/MediaSourceQuery {
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (ILjava/lang/String;Ljava/lang/String;)Lcom/pilldev/zenith/domain/repository/MediaSourceQuery;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/repository/MediaSourceQuery;ILjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/repository/MediaSourceQuery;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAnimeName ()Ljava/lang/String;
+	public final fun getRussianName ()Ljava/lang/String;
+	public final fun getShikimoriId ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/pilldev/zenith/domain/repository/MediaSourceRegistry {
+	public abstract fun getSourcesWithFallback (Lcom/pilldev/zenith/domain/repository/MediaSourceQuery;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class com/pilldev/zenith/domain/repository/NetworkDiagnosticsRepository {
+	public abstract fun checkProviderStatus (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getProviderStatuses ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun resetStatuses ()V
+}
+
+public abstract interface class com/pilldev/zenith/domain/repository/PlayerSettingsRepository {
+	public abstract fun clearAnitypeAuth ()V
+	public abstract fun clearHdRezkaMirrorCookies (Ljava/lang/String;)V
+	public abstract fun getActivePosters ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getActiveSkipProviders ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getActiveSources ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getAllEpisodeDurations (I)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun getAllWatchedPositions (I)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun getAnime4kDarken ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getAnime4kDeblur ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getAnime4kMode ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getAnime4kPreset ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getAnime4kQuality ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getAnime4kStrength ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getAnime4kThin ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getAnime4kType ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getAnitypeAccessToken ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getAnitypePassword ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getAnitypeRefreshTime ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getAnitypeRefreshToken ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getAnitypeSub ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getAnitypeUsername ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getAutoPipEnabled ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getBrightnessVal ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getColorPreset ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getContrastVal ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getDebandingEnabled ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getDecoderType ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getDefaultShaders ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getDuration (IILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getFilterGarbagePlayers ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getGammaVal ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getGestureBrightnessEnabled ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getGestureHoldRequired ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getGestureSeekDoubleTapEnabled ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getGestureSeekDragEnabled ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getGestureSeekEnabled ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getGestureVolumeEnabled ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getHdRezkaBaseUrl ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getHdRezkaDlePassword ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getHdRezkaDleUserId ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getHdRezkaLogin ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getHdRezkaMirrorsCookies ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getHdRezkaMirrorsTestResults ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getHdRezkaPassword ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getHdRezkaSessionId ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getHdrContrast ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getHdrExposure ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getHideHentai ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getHueVal ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getKodikPrimaryProvider ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getLastWatchedEpisode (ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getMaxCacheSize ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getMaxRating ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getMpvAntiRinging ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getMpvHighQualityScaling ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getMpvInterpolation ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getOkCookies ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getPlayMode ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getPlaybackSpeed ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getPlayerHorizontalOnly ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getPosition (IILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getPosterFallbackOrder ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getPosterProvider ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getPreloadNextEpisode ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getProxyEnabled ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getProxyHost ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getProxyPassword ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getProxyPort ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getProxyType ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getProxyUsername ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getRuTorBaseUrl ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getRuTrackerBaseUrl ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getRuTrackerData ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getRuTrackerGuid ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getRuTrackerSessionId ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getRuTrackerSsl ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getRutubeCookies ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getSaturationVal ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getSeekStep ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getSettingsAsDto ()Lcom/pilldev/zenith/domain/model/SettingsDto;
+	public abstract fun getSharpnessVal ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getShowHentai ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getShowSkipSegmentsOnTimeline ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getSkipEndingEnabled ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getSkipFallbackOrder ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getSkipOpeningEnabled ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getSkipProvider ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getSkipStep ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getSkipType ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getSocialNetworksInternalPlayers ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getSourceFallbackOrder ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getSourceProvider ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getTorrentTrackers ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getUseGpuNext ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getUseVulkan ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getUserAgent ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getVkCookies ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getVolumeNormalization ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getYummyAnimeInternalPlayers ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun isAdultConfirmed ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun isFirstLaunch ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun isFirstLaunchFlow ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun isLegalAccepted ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun isOfflineMode ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun saveDuration (IIJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun savePosition (IIJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun savePositionAsync (IIJ)V
+	public abstract fun savePositionAsync (IIJJ)V
+	public abstract fun setActivePosters (Ljava/util/Set;)V
+	public abstract fun setActiveSkipProviders (Ljava/util/Set;)V
+	public abstract fun setActiveSources (Ljava/util/Set;)V
+	public abstract fun setAdultConfirmed (Z)V
+	public abstract fun setAnime4kDarken (Z)V
+	public abstract fun setAnime4kDeblur (Z)V
+	public abstract fun setAnime4kMode (Ljava/lang/String;)V
+	public abstract fun setAnime4kPreset (Ljava/lang/String;)V
+	public abstract fun setAnime4kQuality (Ljava/lang/String;)V
+	public abstract fun setAnime4kStrength (F)V
+	public abstract fun setAnime4kThin (Z)V
+	public abstract fun setAnime4kType (Ljava/lang/String;)V
+	public abstract fun setAnitypeAuth (Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Z)V
+	public static synthetic fun setAnitypeAuth$default (Lcom/pilldev/zenith/domain/repository/PlayerSettingsRepository;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)V
+	public abstract fun setAnitypeSub (Z)V
+	public abstract fun setAutoPipEnabled (Z)V
+	public abstract fun setBrightnessVal (I)V
+	public abstract fun setColorPreset (Ljava/lang/String;)V
+	public abstract fun setContrastVal (I)V
+	public abstract fun setDebandingEnabled (Z)V
+	public abstract fun setDecoderType (Ljava/lang/String;)V
+	public abstract fun setFilterGarbagePlayers (Z)V
+	public abstract fun setFirstLaunch (Z)V
+	public abstract fun setGammaVal (I)V
+	public abstract fun setGestureBrightnessEnabled (Z)V
+	public abstract fun setGestureHoldRequired (Z)V
+	public abstract fun setGestureSeekDoubleTapEnabled (Z)V
+	public abstract fun setGestureSeekDragEnabled (Z)V
+	public abstract fun setGestureSeekEnabled (Z)V
+	public abstract fun setGestureVolumeEnabled (Z)V
+	public abstract fun setHdRezkaAuth (Ljava/lang/String;Ljava/lang/String;)V
+	public abstract fun setHdRezkaAuth (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public abstract fun setHdRezkaBaseUrl (Ljava/lang/String;)V
+	public abstract fun setHdRezkaLogin (Ljava/lang/String;)V
+	public abstract fun setHdRezkaMirrorCookies (Ljava/lang/String;Ljava/lang/String;)V
+	public abstract fun setHdRezkaMirrorTestResult (Ljava/lang/String;Ljava/lang/String;)V
+	public abstract fun setHdRezkaPassword (Ljava/lang/String;)V
+	public abstract fun setHdrContrast (F)V
+	public abstract fun setHdrExposure (F)V
+	public abstract fun setHideHentai (Z)V
+	public abstract fun setHueVal (I)V
+	public abstract fun setKodikPrimaryProvider (Lcom/pilldev/zenith/domain/model/KodikProvider;)V
+	public abstract fun setLegalAccepted (Z)V
+	public abstract fun setMaxCacheSize (I)V
+	public abstract fun setMaxRating (Ljava/lang/String;)V
+	public abstract fun setMpvAntiRinging (Z)V
+	public abstract fun setMpvHighQualityScaling (Z)V
+	public abstract fun setMpvInterpolation (Z)V
+	public abstract fun setOfflineMode (Z)V
+	public abstract fun setOkCookies (Ljava/lang/String;)V
+	public abstract fun setPlayMode (Lcom/pilldev/zenith/domain/model/PlayMode;)V
+	public abstract fun setPlaybackSpeed (F)V
+	public abstract fun setPlayerHorizontalOnly (Z)V
+	public abstract fun setPosterFallbackOrder (Ljava/util/List;)V
+	public abstract fun setPosterProvider (Ljava/lang/String;)V
+	public abstract fun setPreloadNextEpisode (Z)V
+	public abstract fun setProxyCredentials (Ljava/lang/String;Ljava/lang/String;)V
+	public abstract fun setProxyEnabled (Z)V
+	public abstract fun setProxyHost (Ljava/lang/String;)V
+	public abstract fun setProxyPort (I)V
+	public abstract fun setProxyType (Ljava/lang/String;)V
+	public abstract fun setRuTorBaseUrl (Ljava/lang/String;)V
+	public abstract fun setRuTrackerBaseUrl (Ljava/lang/String;)V
+	public abstract fun setRuTrackerSession (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public static synthetic fun setRuTrackerSession$default (Lcom/pilldev/zenith/domain/repository/PlayerSettingsRepository;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)V
+	public abstract fun setRutubeCookies (Ljava/lang/String;)V
+	public abstract fun setSaturationVal (I)V
+	public abstract fun setSeekStep (I)V
+	public abstract fun setSharpnessVal (I)V
+	public abstract fun setShowHentai (Z)V
+	public abstract fun setShowSkipSegmentsOnTimeline (Z)V
+	public abstract fun setSkipEndingEnabled (Z)V
+	public abstract fun setSkipFallbackOrder (Ljava/util/List;)V
+	public abstract fun setSkipOpeningEnabled (Z)V
+	public abstract fun setSkipProvider (Ljava/lang/String;)V
+	public abstract fun setSkipStep (I)V
+	public abstract fun setSkipType (Ljava/lang/String;)V
+	public abstract fun setSourceFallbackOrder (Ljava/util/List;)V
+	public abstract fun setSourceProvider (Ljava/lang/String;)V
+	public abstract fun setUseGpuNext (Z)V
+	public abstract fun setUseVulkan (Z)V
+	public abstract fun setUserAgent (Ljava/lang/String;)V
+	public abstract fun setVkCookies (Ljava/lang/String;)V
+	public abstract fun setVolumeNormalization (Z)V
+	public abstract fun toggleDefaultShader (Ljava/lang/String;Z)V
+	public abstract fun togglePoster (Ljava/lang/String;Z)V
+	public abstract fun toggleSkip (Ljava/lang/String;Z)V
+	public abstract fun toggleSocialNetworkInternalPlayer (Ljava/lang/String;Z)V
+	public abstract fun toggleSource (Ljava/lang/String;Z)V
+	public abstract fun toggleTorrentTracker (Ljava/lang/String;Z)V
+	public abstract fun toggleYummyInternalPlayer (Ljava/lang/String;Z)V
+	public abstract fun triggerSync ()V
+	public abstract fun updateFromDto (Lcom/pilldev/zenith/domain/model/SettingsDto;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/pilldev/zenith/domain/repository/PlayerSettingsRepository$DefaultImpls {
+	public static synthetic fun setAnitypeAuth$default (Lcom/pilldev/zenith/domain/repository/PlayerSettingsRepository;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)V
+	public static synthetic fun setRuTrackerSession$default (Lcom/pilldev/zenith/domain/repository/PlayerSettingsRepository;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)V
+}
+
+public abstract interface class com/pilldev/zenith/domain/repository/StorageManager {
+	public abstract fun clearCoilCache (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun clearMetadataCache (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getDownloadedAnimeItems (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getStorageStats (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class com/pilldev/zenith/domain/repository/TorrentClient {
+	public abstract fun getMetrics ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getProxyUrl ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getSelectedFilePath ()Ljava/lang/String;
+	public abstract fun getSelectedFilePathFlow ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun isRangeDownloaded (JJ)Z
+	public abstract fun prioritizeRange (JJ)V
+	public abstract fun release ()V
+	public abstract fun start (Ljava/lang/String;I)V
+	public abstract fun stop ()V
+}
+
+public abstract class com/pilldev/zenith/domain/usecase/anime/FullDetailsResult {
+}
+
+public final class com/pilldev/zenith/domain/usecase/anime/FullDetailsResult$Details : com/pilldev/zenith/domain/usecase/anime/FullDetailsResult {
+	public fun <init> (Lcom/pilldev/zenith/domain/model/Anime;)V
+	public final fun component1 ()Lcom/pilldev/zenith/domain/model/Anime;
+	public final fun copy (Lcom/pilldev/zenith/domain/model/Anime;)Lcom/pilldev/zenith/domain/usecase/anime/FullDetailsResult$Details;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/usecase/anime/FullDetailsResult$Details;Lcom/pilldev/zenith/domain/model/Anime;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/usecase/anime/FullDetailsResult$Details;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAnime ()Lcom/pilldev/zenith/domain/model/Anime;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/usecase/anime/FullDetailsResult$Error : com/pilldev/zenith/domain/usecase/anime/FullDetailsResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/pilldev/zenith/domain/usecase/anime/FullDetailsResult$Error;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/usecase/anime/FullDetailsResult$Error;Ljava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/usecase/anime/FullDetailsResult$Error;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/usecase/anime/FullDetailsResult$MainPoster : com/pilldev/zenith/domain/usecase/anime/FullDetailsResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/pilldev/zenith/domain/usecase/anime/FullDetailsResult$MainPoster;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/usecase/anime/FullDetailsResult$MainPoster;Ljava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/usecase/anime/FullDetailsResult$MainPoster;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/usecase/anime/FullDetailsResult$Related : com/pilldev/zenith/domain/usecase/anime/FullDetailsResult {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lcom/pilldev/zenith/domain/usecase/anime/FullDetailsResult$Related;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/usecase/anime/FullDetailsResult$Related;Ljava/util/List;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/usecase/anime/FullDetailsResult$Related;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getItems ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/usecase/anime/FullDetailsResult$RelatedPosters : com/pilldev/zenith/domain/usecase/anime/FullDetailsResult {
+	public fun <init> (Ljava/util/Map;)V
+	public final fun component1 ()Ljava/util/Map;
+	public final fun copy (Ljava/util/Map;)Lcom/pilldev/zenith/domain/usecase/anime/FullDetailsResult$RelatedPosters;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/usecase/anime/FullDetailsResult$RelatedPosters;Ljava/util/Map;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/usecase/anime/FullDetailsResult$RelatedPosters;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPosters ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public class com/pilldev/zenith/domain/usecase/anime/GetAnimeFullDetailsUseCase {
+	public fun <init> (Lcom/pilldev/zenith/domain/repository/AnimeRepository;Lcom/pilldev/zenith/domain/repository/AppDispatchers;)V
+	public fun invoke (ILjava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public class com/pilldev/zenith/domain/usecase/anime/GetHomeDataUseCase {
+	public fun <init> (Lcom/pilldev/zenith/domain/repository/AnimeRepository;)V
+	public fun invoke (Ljava/lang/String;ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun invoke$default (Lcom/pilldev/zenith/domain/usecase/anime/GetHomeDataUseCase;Ljava/lang/String;ZZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public class com/pilldev/zenith/domain/usecase/anime/GetMalIdUseCase {
+	public fun <init> (Lcom/pilldev/zenith/domain/repository/AnimeRepository;)V
+	public fun invoke (ILjava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public class com/pilldev/zenith/domain/usecase/anime/GetPopularAnimeUseCase {
+	public fun <init> (Lcom/pilldev/zenith/domain/repository/AnimeRepository;)V
+	public fun invoke (IILjava/lang/String;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun invoke$default (Lcom/pilldev/zenith/domain/usecase/anime/GetPopularAnimeUseCase;IILjava/lang/String;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public class com/pilldev/zenith/domain/usecase/bookmark/GetBookmarksUseCase {
+	public fun <init> (Lcom/pilldev/zenith/domain/repository/BookmarkRepository;)V
+	public fun invoke (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public class com/pilldev/zenith/domain/usecase/bookmark/ImportAnixartCsvUseCase {
+	public fun <init> (Lcom/pilldev/zenith/domain/repository/AnimeRepository;Lcom/pilldev/zenith/domain/repository/AuthRepository;Lcom/pilldev/zenith/domain/repository/AppDispatchers;)V
+	public fun invoke-0E7RQCE (Ljava/lang/String;Lkotlin/jvm/functions/Function4;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun invoke-gIAlu-s (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public class com/pilldev/zenith/domain/usecase/bookmark/UpdateBookmarkUseCase {
+	public fun <init> (Lcom/pilldev/zenith/domain/repository/BookmarkRepository;)V
+	public fun invoke (Lcom/pilldev/zenith/domain/model/Anime;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public class com/pilldev/zenith/domain/usecase/download/AddDownloadUseCase {
+	public fun <init> (Lcom/pilldev/zenith/domain/repository/DownloadRepository;)V
+	public fun invoke (IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public class com/pilldev/zenith/domain/usecase/download/DeleteDownloadUseCase {
+	public fun <init> (Lcom/pilldev/zenith/domain/repository/DownloadRepository;)V
+	public fun invoke (IILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public class com/pilldev/zenith/domain/usecase/download/GetDownloadsForAnimeUseCase {
+	public fun <init> (Lcom/pilldev/zenith/domain/repository/DownloadRepository;)V
+	public fun flow (I)Lkotlinx/coroutines/flow/Flow;
+	public fun invoke (ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public class com/pilldev/zenith/domain/usecase/download/GetDownloadsUseCase {
+	public fun <init> (Lcom/pilldev/zenith/domain/repository/DownloadRepository;)V
+	public fun invoke ()Lkotlinx/coroutines/flow/Flow;
+}
+
+public class com/pilldev/zenith/domain/usecase/player/GroupSourcesUseCase {
+	public fun <init> (Lcom/pilldev/zenith/domain/repository/PlayerSettingsRepository;Lcom/pilldev/zenith/domain/repository/AppDispatchers;)V
+	public fun invoke (Ljava/util/List;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Integer;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class com/pilldev/zenith/domain/usecase/player/ResolveEpisodeUrlUseCase {
+	public abstract fun invoke (ILjava/lang/String;ILcom/pilldev/zenith/domain/model/SourceType;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public class com/pilldev/zenith/domain/usecase/settings/CheckProviderStatusUseCase {
+	public fun <init> (Lcom/pilldev/zenith/domain/repository/NetworkDiagnosticsRepository;Lcom/pilldev/zenith/domain/repository/AppDispatchers;)V
+	public fun invoke (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+

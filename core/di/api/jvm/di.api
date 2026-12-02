@@ -1,0 +1,82 @@
+public abstract interface annotation class com/pilldev/zenith/di/AppScope : java/lang/annotation/Annotation {
+}
+
+public abstract interface class com/pilldev/zenith/di/DataComponent {
+	public abstract fun getAnimeRepository ()Lcom/pilldev/zenith/domain/repository/AnimeRepository;
+	public abstract fun getAnimeSkipManager ()Lcom/pilldev/zenith/domain/repository/AnimeSkipManager;
+	public abstract fun getAppDispatchers ()Lcom/pilldev/zenith/domain/repository/AppDispatchers;
+	public abstract fun getAuthRepository ()Lcom/pilldev/zenith/domain/repository/AuthRepository;
+	public abstract fun getBookmarkImportManager ()Lcom/pilldev/zenith/domain/repository/BookmarkImportManager;
+	public abstract fun getBookmarkRepository ()Lcom/pilldev/zenith/domain/repository/BookmarkRepository;
+	public abstract fun getCharacterRepository ()Lcom/pilldev/zenith/domain/repository/CharacterRepository;
+	public abstract fun getCheckAnimeUpdatesUseCase ()Lcom/pilldev/zenith/domain/usecase/anime/CheckAnimeUpdatesUseCase;
+	public abstract fun getCoverColorRepository ()Lcom/pilldev/zenith/domain/repository/CoverColorRepository;
+	public abstract fun getDownloadRepository ()Lcom/pilldev/zenith/domain/repository/DownloadRepository;
+	public abstract fun getDriveSyncRepository ()Lcom/pilldev/zenith/domain/repository/DriveSyncRepository;
+	public abstract fun getExtensionRepoRepository ()Lcom/pilldev/zenith/domain/repository/ExtensionRepoRepository;
+	public abstract fun getMangaRepository ()Lcom/pilldev/zenith/domain/repository/MangaRepository;
+	public abstract fun getMirrorRepository ()Lcom/pilldev/zenith/domain/repository/MirrorRepository;
+	public abstract fun getNetworkDiagnosticsRepository ()Lcom/pilldev/zenith/domain/repository/NetworkDiagnosticsRepository;
+	public abstract fun getNotificationSettingsRepository ()Lcom/pilldev/zenith/domain/repository/NotificationSettingsRepository;
+	public abstract fun getPersonRepository ()Lcom/pilldev/zenith/domain/repository/PersonRepository;
+	public abstract fun getPlayerSettingsRepository ()Lcom/pilldev/zenith/domain/repository/PlayerSettingsRepository;
+	public abstract fun getProviderCatalogRepository ()Lcom/pilldev/zenith/domain/repository/ProviderCatalogRepository;
+	public abstract fun getProviderLoader ()Lcom/pilldev/zenith/domain/repository/ProviderLoader;
+	public abstract fun getProviderRegistry ()Lcom/pilldev/zenith/domain/repository/ProviderRegistry;
+	public abstract fun getProviderSettingsRepository ()Lcom/pilldev/zenith/domain/repository/ProviderSettingsRepository;
+	public abstract fun getReportExportRepository ()Lcom/pilldev/zenith/domain/repository/ReportExportRepository;
+	public abstract fun getResolveEpisodeUrlUseCase ()Lcom/pilldev/zenith/domain/usecase/player/ResolveEpisodeUrlUseCase;
+	public abstract fun getStorageManager ()Lcom/pilldev/zenith/domain/repository/StorageManager;
+	public abstract fun getSubtitleRepository ()Lcom/pilldev/zenith/domain/repository/SubtitleRepository;
+	public abstract fun getThemeSettingsDelegate ()Lcom/pilldev/zenith/domain/model/ThemeSettingsDelegate;
+	public abstract fun getTorrentClient ()Lcom/pilldev/zenith/domain/repository/TorrentClient;
+}
+
+public abstract interface class com/pilldev/zenith/di/DatabaseComponent {
+}
+
+public final class com/pilldev/zenith/di/ImageCacheDir {
+	public fun <init> (Lokio/Path;)V
+	public final fun component1 ()Lokio/Path;
+	public final fun copy (Lokio/Path;)Lcom/pilldev/zenith/di/ImageCacheDir;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/di/ImageCacheDir;Lokio/Path;ILjava/lang/Object;)Lcom/pilldev/zenith/di/ImageCacheDir;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPath ()Lokio/Path;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/pilldev/zenith/di/NetworkComponent {
+	public fun provideApplicationScope (Lcom/pilldev/zenith/domain/repository/AppDispatchers;)Lkotlinx/coroutines/CoroutineScope;
+	public fun provideBootstrapHttpClient (Lio/ktor/client/engine/HttpClientEngine;Lkotlinx/serialization/json/Json;)Lio/ktor/client/HttpClient;
+	public fun provideDefaultHttpClient (Lio/ktor/client/engine/HttpClientEngine;Lkotlinx/serialization/json/Json;)Lio/ktor/client/HttpClient;
+	public fun provideImageHttpClient (Lio/ktor/client/engine/HttpClientEngine;)Lio/ktor/client/HttpClient;
+	public fun provideImageLoader (Lcoil3/PlatformContext;Lio/ktor/client/HttpClient;Lcom/pilldev/zenith/di/ImageCacheDir;)Lcoil3/ImageLoader;
+	public fun provideIoDispatcher (Lcom/pilldev/zenith/domain/repository/AppDispatchers;)Lkotlinx/coroutines/CoroutineDispatcher;
+	public fun provideJson ()Lkotlinx/serialization/json/Json;
+}
+
+public final class com/pilldev/zenith/di/NetworkComponent$DefaultImpls {
+	public static fun provideApplicationScope (Lcom/pilldev/zenith/di/NetworkComponent;Lcom/pilldev/zenith/domain/repository/AppDispatchers;)Lkotlinx/coroutines/CoroutineScope;
+	public static fun provideBootstrapHttpClient (Lcom/pilldev/zenith/di/NetworkComponent;Lio/ktor/client/engine/HttpClientEngine;Lkotlinx/serialization/json/Json;)Lio/ktor/client/HttpClient;
+	public static fun provideDefaultHttpClient (Lcom/pilldev/zenith/di/NetworkComponent;Lio/ktor/client/engine/HttpClientEngine;Lkotlinx/serialization/json/Json;)Lio/ktor/client/HttpClient;
+	public static fun provideImageHttpClient (Lcom/pilldev/zenith/di/NetworkComponent;Lio/ktor/client/engine/HttpClientEngine;)Lio/ktor/client/HttpClient;
+	public static fun provideImageLoader (Lcom/pilldev/zenith/di/NetworkComponent;Lcoil3/PlatformContext;Lio/ktor/client/HttpClient;Lcom/pilldev/zenith/di/ImageCacheDir;)Lcoil3/ImageLoader;
+	public static fun provideIoDispatcher (Lcom/pilldev/zenith/di/NetworkComponent;Lcom/pilldev/zenith/domain/repository/AppDispatchers;)Lkotlinx/coroutines/CoroutineDispatcher;
+	public static fun provideJson (Lcom/pilldev/zenith/di/NetworkComponent;)Lkotlinx/serialization/json/Json;
+}
+
+public abstract interface class com/pilldev/zenith/di/SharedComponent : com/pilldev/zenith/di/DataComponent, com/pilldev/zenith/di/DatabaseComponent, com/pilldev/zenith/di/NetworkComponent {
+	public abstract fun getImageLoader ()Lcoil3/ImageLoader;
+}
+
+public final class com/pilldev/zenith/di/SharedComponent$DefaultImpls {
+	public static fun provideApplicationScope (Lcom/pilldev/zenith/di/SharedComponent;Lcom/pilldev/zenith/domain/repository/AppDispatchers;)Lkotlinx/coroutines/CoroutineScope;
+	public static fun provideBootstrapHttpClient (Lcom/pilldev/zenith/di/SharedComponent;Lio/ktor/client/engine/HttpClientEngine;Lkotlinx/serialization/json/Json;)Lio/ktor/client/HttpClient;
+	public static fun provideDefaultHttpClient (Lcom/pilldev/zenith/di/SharedComponent;Lio/ktor/client/engine/HttpClientEngine;Lkotlinx/serialization/json/Json;)Lio/ktor/client/HttpClient;
+	public static fun provideImageHttpClient (Lcom/pilldev/zenith/di/SharedComponent;Lio/ktor/client/engine/HttpClientEngine;)Lio/ktor/client/HttpClient;
+	public static fun provideImageLoader (Lcom/pilldev/zenith/di/SharedComponent;Lcoil3/PlatformContext;Lio/ktor/client/HttpClient;Lcom/pilldev/zenith/di/ImageCacheDir;)Lcoil3/ImageLoader;
+	public static fun provideIoDispatcher (Lcom/pilldev/zenith/di/SharedComponent;Lcom/pilldev/zenith/domain/repository/AppDispatchers;)Lkotlinx/coroutines/CoroutineDispatcher;
+	public static fun provideJson (Lcom/pilldev/zenith/di/SharedComponent;)Lkotlinx/serialization/json/Json;
+}
+

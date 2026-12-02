@@ -1,0 +1,28 @@
+{
+  "type": "Success",
+  "value": {
+    "type": "VideoSources",
+    "result": [
+      {
+        "name": "SampleSource",
+        "translationName": "SampleVoice",
+        "translationType": "DUB",
+        "episodes": [
+          {
+            "number": 1,
+            "url": "https://example.com/seria/123/ep1",
+            "quality": {
+              "720p": "https://stream.example.com/720.m3u8",
+              "1080p": "https://stream.example.com/1080.m3u8"
+            },
+            "providerId": "sample"
+          }
+        ],
+        "qualities": {
+          "1080p": "1080p Full HD",
+          "720p": "720p HD"
+        }
+      }
+    ]
+  }
+}
