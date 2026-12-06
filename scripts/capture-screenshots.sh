@@ -14,6 +14,8 @@ OUT_DIR="${ROOT_DIR}/build/screenshots"
 SCREENS=""
 THEMES=""
 DEVICES=""
+LOCALES=""
+MINIFY="false"
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
@@ -33,6 +35,14 @@ while [[ $# -gt 0 ]]; do
             DEVICES="$2"
             shift 2
             ;;
+        --locales)
+            LOCALES="$2"
+            shift 2
+            ;;
+        --minify)
+            MINIFY="true"
+            shift
+            ;;
         -h|--help)
             cat <<EOF
 Usage: $(basename "$0") [options]
@@ -42,6 +52,8 @@ Options:
   --screens <csv>   Comma-separated screens: home,search,bookmarks,details,settings,onboarding,player_controls,player_episodes
   --themes <csv>    Comma-separated themes: zenith,expressive-dark,expressive-amoled,expressive-light,standard-dark,standard-light
   --devices <csv>   Comma-separated devices: phone,foldable,tablet,desktop
+  --locales <csv>   Comma-separated locales: en,ru (optional; nests output under <locale>/<theme>/<device>/<screen>.png)
+  --minify          Render simplified, anonymized screenshots (mock titles + softened details)
 EOF
             exit 0
             ;;
@@ -57,6 +69,8 @@ export ZENITH_SCREENSHOTS_DIR="${OUT_DIR}"
 export ZENITH_SCREENSHOT_SCREENS="${SCREENS}"
 export ZENITH_SCREENSHOT_THEMES="${THEMES}"
 export ZENITH_SCREENSHOT_DEVICES="${DEVICES}"
+export ZENITH_SCREENSHOT_LOCALES="${LOCALES}"
+export ZENITH_SCREENSHOT_MINIFY="${MINIFY}"
 
 echo "============================================================"
 echo "  ZENITH.APP — SCREEN MATRIX SCREENSHOT GENERATOR"

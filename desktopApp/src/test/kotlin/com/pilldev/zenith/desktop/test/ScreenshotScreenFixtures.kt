@@ -73,12 +73,17 @@ internal object ScreenshotScreenFixtures {
             "https://example.com/system/animes/preview/52991.jpg",
         )
 
-    fun buildAll(settingsComponent: SettingsComponent): List<ScreenshotScreenSpec> =
-        listOf(
-            homeSpec(),
-            searchSpec(),
-            bookmarksSpec(),
-            detailsSpec(),
+    fun buildAll(
+        settingsComponent: SettingsComponent,
+        localeCode: String = "ru",
+        minified: Boolean = false,
+    ): List<ScreenshotScreenSpec> {
+        val isRu = localeCode == "ru"
+        return listOf(
+            homeSpec(isRu, minified),
+            searchSpec(isRu, minified),
+            bookmarksSpec(isRu, minified),
+            detailsSpec(isRu, minified),
             ScreenshotScreenSpec("settings") {
                 SettingsMainScreen(
                     component = settingsComponent,
@@ -88,28 +93,84 @@ internal object ScreenshotScreenFixtures {
                 )
             },
             onboardingSpec(),
-            playerControlsSpec(),
+            playerControlsSpec(isRu, minified),
             playerEpisodesSpec(),
         )
+    }
 
-    private fun homeSpec(): ScreenshotScreenSpec {
+    private fun localizeAnime(
+        anime: Anime,
+        isRu: Boolean,
+        minified: Boolean = false,
+    ): Anime {
+        if (!minified) {
+            return if (isRu) anime else anime.copy(russian = null)
+        }
+        val (enTitle, ruTitle) =
+            when (anime.id) {
+                CanonicalAnimeFixtures.HORIMIYA.id -> "Neon Horizon" to "Неоновый горизонт"
+                CanonicalAnimeFixtures.NEVERLAND.id -> "Crimson Signal" to "Алый сигнал"
+                else -> "Starlight Echo" to "Звёздное эхо"
+            }
+        return anime.copy(
+            name = enTitle,
+            russian = if (isRu) ruTitle else null,
+        )
+    }
+
+    private fun sampleList(
+        isRu: Boolean,
+        minified: Boolean = false,
+    ) =
+        persistentListOf(
+            localizeAnime(CanonicalAnimeFixtures.HORIMIYA, isRu, minified),
+            localizeAnime(CanonicalAnimeFixtures.NEVERLAND, isRu, minified),
+            localizeAnime(CanonicalAnimeFixtures.BOCCHI, isRu, minified),
+        )
+
+    private fun homeSpec(
+        isRu: Boolean,
+        minified: Boolean = false,
+    ): ScreenshotScreenSpec {
+        if (minified) {
+            return ScreenshotScreenSpec("home") { MinifiedHomeScreen(isRu = isRu) }
+        }
         val heroBocchi =
-            CanonicalAnimeFixtures.BOCCHI.copy(
+            localizeAnime(CanonicalAnimeFixtures.BOCCHI, isRu, minified).copy(
                 description =
-                    "Застенчивая и одинокая школьница Хитори Гото мечтает о популярности в рок-группе. " +
-                        "Она годами оттачивает игру на гитаре в одиночестве, пока случайная встреча не приводит её в «Жгут».",
+                    when {
+                        minified && isRu ->
+                            "Демонстрационное описание тайтла для превью интерфейса каталога, карточек и навигации медиаплеера."
+                        minified ->
+                            "Sample series synopsis used for previewing the catalog layout, artwork cards, and media navigation."
+                        isRu ->
+                            "Застенчивая и одинокая школьница Хитори Гото мечтает о популярности в рок-группе. " +
+                                "Она годами оттачивает игру на гитаре в одиночестве, пока случайная встреча не приводит её в «Жгут»."
+                        else ->
+                            "Shy and lonely high schooler Hitori Goto dreams of playing in a rock band. " +
+                                "After years of practicing guitar alone, a chance encounter pulls her into Kessoku Band."
+                    },
                 genres =
-                    listOf(
-                        Genre(1, "Comedy", "Комедия"),
-                        Genre(2, "Music", "Музыка"),
-                        Genre(3, "Slice of Life", "Повседневность"),
-                    ),
+                    if (isRu) {
+                        listOf(
+                            Genre(1, "Comedy", "Комедия"),
+                            Genre(2, "Music", "Музыка"),
+                            Genre(3, "Slice of Life", "Повседневность"),
+                        )
+                    } else {
+                        listOf(
+                            Genre(1, "Comedy", null),
+                            Genre(2, "Music", null),
+                            Genre(3, "Slice of Life", null),
+                        )
+                    },
             )
+        val localizedList = sampleList(isRu, minified)
         val state =
             HomeStore.State(
                 heroAnime = heroBocchi,
-                trendingAnime = SAMPLE_LIST,
-                seasonalAnime = SAMPLE_LIST,
+                trendingAnime = localizedList,
+                seasonalAnime = localizedList,
                 resolvedPosters = SAMPLE_POSTERS,
                 canLoadMore = false,
             )
@@ -139,12 +200,15 @@ internal object ScreenshotScreenFixtures {
         }
     }
 
-    private fun searchSpec(): ScreenshotScreenSpec {
+    private fun searchSpec(
+        isRu: Boolean,
+        minified: Boolean = false,
+    ): ScreenshotScreenSpec {
         val state =
             SearchStore.State(
-                searchResults = SAMPLE_LIST,
+                searchResults = sampleList(isRu, minified),
                 resolvedPosters = SAMPLE_POSTERS,
-                query = "Bocchi",
+                query = if (minified) "Echo" else "Bocchi",
                 hasSearched = true,
             )
         val component =
@@ -171,12 +235,15 @@ internal object ScreenshotScreenFixtures {
         }
     }
 
-    private fun bookmarksSpec(): ScreenshotScreenSpec {
+    private fun bookmarksSpec(
+        isRu: Boolean,
+        minified: Boolean = false,
+    ): ScreenshotScreenSpec {
         val bookmarks =
             persistentListOf(
-                BookmarkItem(anime = CanonicalAnimeFixtures.HORIMIYA, status = "watching"),
-                BookmarkItem(anime = CanonicalAnimeFixtures.NEVERLAND, status = "completed"),
-                BookmarkItem(anime = CanonicalAnimeFixtures.BOCCHI, status = "planned"),
+                BookmarkItem(anime = localizeAnime(CanonicalAnimeFixtures.HORIMIYA, isRu, minified), status = "watching"),
+                BookmarkItem(anime = localizeAnime(CanonicalAnimeFixtures.NEVERLAND, isRu, minified), status = "completed"),
+                BookmarkItem(anime = localizeAnime(CanonicalAnimeFixtures.BOCCHI, isRu, minified), status = "planned"),
             )
         val state =
             BookmarksStore.State(
@@ -210,8 +277,14 @@ internal object ScreenshotScreenFixtures {
         }
     }
 
-    private fun detailsSpec(): ScreenshotScreenSpec {
-        val anime = sampleDetailsAnime()
+    private fun detailsSpec(
+        isRu: Boolean,
+        minified: Boolean = false,
+    ): ScreenshotScreenSpec {
+        if (minified) {
+            return ScreenshotScreenSpec("details") { MinifiedDetailsScreen(isRu = isRu) }
+        }
+        val anime = sampleDetailsAnime(isRu, minified)
         val component = fakeDetailsComponent(anime)
         return ScreenshotScreenSpec("details") {
             DetailsScreen(
@@ -225,24 +298,47 @@ internal object ScreenshotScreenFixtures {
         }
     }
 
-    private fun sampleDetailsAnime(): Anime =
+    private fun sampleDetailsAnime(
+        isRu: Boolean,
+        minified: Boolean = false,
+    ): Anime =
         Anime(
             id = 52991,
-            name = "Sousou no Frieren",
-            russian = "Провожающая в последний путь Фрирен",
+            name = if (minified) "Silver Drift" else "Frieren: Beyond Journey's End",
+            russian =
+                when {
+                    !isRu -> null
+                    minified -> "Серебряный дрейф"
+                    else -> "Провожающая в последний путь Фрирен"
+                },
             kind = "tv",
             score = "9.3",
             status = "released",
             episodes = 28,
             episodesAired = 28,
-            description = "После победы над Королём демонов эльфийка-маг Фрирен отправляется в путешествие.",
+            description =
+                when {
+                    minified && isRu ->
+                        "Пример карточки тайтла со списком эпизодов, метаданными и быстрым переходом к просмотру."
+                    minified ->
+                        "Sample title details screen showing episode list, metadata tags, and playback actions."
+                    isRu ->
+                        "После победы над Королём демонов эльфийка-маг Фрирен отправляется в путешествие."
+                    else ->
+                        "After the defeat of the Demon King, the elven mage Frieren sets out on a quiet journey to understand humanity."
+                },
             poster =
                 GraphQLPoster(
                     originalUrl = "https://example.com/system/animes/original/52991.jpg",
                     previewUrl = "https://example.com/system/animes/preview/52991.jpg",
                 ),
-            genres = listOf(Genre(1, "Adventure", "Приключения"), Genre(2, "Drama", "Драма"), Genre(3, "Fantasy", "Фэнтези")),
-            studios = listOf(Studio(1, "Madhouse")),
+            genres =
+                if (isRu) {
+                    listOf(Genre(1, "Adventure", "Приключения"), Genre(2, "Drama", "Драма"), Genre(3, "Fantasy", "Фэнтези"))
+                } else {
+                    listOf(Genre(1, "Adventure", null), Genre(2, "Drama", null), Genre(3, "Fantasy", null))
+                },
+            studios = listOf(Studio(1, if (minified) "Studio Nova" else "Madhouse")),
         )
 
     private fun fakeDetailsComponent(anime: Anime): DetailsComponent =
@@ -310,8 +406,14 @@ internal object ScreenshotScreenFixtures {
         }
     }
 
-    private fun playerControlsSpec(): ScreenshotScreenSpec =
-        ScreenshotScreenSpec("player_controls") {
+    private fun playerControlsSpec(
+        isRu: Boolean,
+        minified: Boolean = false,
+    ): ScreenshotScreenSpec {
+        if (minified) {
+            return ScreenshotScreenSpec("player_controls") { MinifiedPlayerControlsScreen(isRu = isRu) }
+        }
+        return ScreenshotScreenSpec("player_controls") {
             Box(modifier = Modifier.fillMaxSize().background(Color.Black)) {
                 PlayerControlsOverlay(
                     state =
@@ -324,8 +426,13 @@ internal object ScreenshotScreenFixtures {
                     currentPosition = 325_000L,
                     duration = 1_420_000L,
                     playbackSpeed = 1.0f,
-                    russianName = "Провожающая в последний путь Фрирен",
-                    animeName = "Sousou no Frieren",
+                    russianName =
+                        when {
+                            !isRu -> null
+                            minified -> "Серебряный дрейф"
+                            else -> "Провожающая в последний путь Фрирен"
+                        },
+                    animeName = if (minified) "Silver Drift" else "Frieren: Beyond Journey's End",
                     aspectRatioMode = AspectRatioMode.FIT,
                     isLocked = false,
                     showLockHint = false,
@@ -343,6 +450,7 @@ internal object ScreenshotScreenFixtures {
                 )
             }
         }
+    }
 
     private fun playerEpisodesSpec(): ScreenshotScreenSpec =
         ScreenshotScreenSpec("player_episodes") {

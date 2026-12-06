@@ -26,6 +26,7 @@ import com.pilldev.zenith.ui.theme.ZenithTheme
 import dev.chrisbanes.haze.rememberHazeState
 import org.jetbrains.skia.EncodedImageFormat
 import java.io.File
+import java.util.Locale
 import kotlin.math.roundToInt
 import kotlin.test.Test
 import kotlin.test.assertTrue
@@ -89,23 +90,55 @@ public class ScreenMatrixScreenshotTest {
         val screenFilter = parseFilter(System.getenv("ZENITH_SCREENSHOT_SCREENS"))
         val themeFilter = parseFilter(System.getenv("ZENITH_SCREENSHOT_THEMES"))
         val deviceFilter = parseFilter(System.getenv("ZENITH_SCREENSHOT_DEVICES"))
-        val activeScreens =
-            ScreenshotScreenFixtures
-                .buildAll(settingsComponent)
-                .filter { screenFilter == null || it.id in screenFilter }
+        val localeFilter = parseFilter(System.getenv("ZENITH_SCREENSHOT_LOCALES"))
+        val minify = System.getenv("ZENITH_SCREENSHOT_MINIFY") == "true"
         val activeThemes = themes.filter { themeFilter == null || it.id in themeFilter }
         val activeDevices = devices.filter { deviceFilter == null || it.id in deviceFilter }
 
+        val originalLocale = Locale.getDefault()
+        val localeTargets: List<String?> = localeFilter?.toList() ?: listOf(null)
+
         var generatedCount = 0
-        for (theme in activeThemes) {
-            for (device in activeDevices) {
-                for (screen in activeScreens) {
-                    val targetFile = File(outDir, "${theme.id}/${device.id}/${screen.id}.png")
-                    targetFile.parentFile?.mkdirs()
-                    renderToPng(device = device, theme = theme, outFile = targetFile, content = screen.content)
-                    generatedCount++
+        try {
+            for (localeCode in localeTargets) {
+                val effectiveLocale = localeCode ?: "ru"
+                if (localeCode != null) {
+                    Locale.setDefault(
+                        when (localeCode) {
+                            "ru" -> Locale.forLanguageTag("ru-RU")
+                            else -> Locale.ENGLISH
+                        },
+                    )
+                }
+                val activeScreens =
+                    ScreenshotScreenFixtures
+                        .buildAll(settingsComponent, localeCode = effectiveLocale, minified = minify)
+                        .filter { screenFilter == null || it.id in screenFilter }
+
+                for (theme in activeThemes) {
+                    for (device in activeDevices) {
+                        for (screen in activeScreens) {
+                            val relPath =
+                                if (localeCode != null) {
+                                    "$localeCode/${theme.id}/${device.id}/${screen.id}.png"
+                                } else {
+                                    "${theme.id}/${device.id}/${screen.id}.png"
+                                }
+                            val targetFile = File(outDir, relPath)
+                            targetFile.parentFile?.mkdirs()
+                            renderToPng(
+                                device = device,
+                                theme = theme,
+                                outFile = targetFile,
+                                content = screen.content,
+                            )
+                            generatedCount++
+                        }
+                    }
                 }
             }
+        } finally {
+            Locale.setDefault(originalLocale)
         }
         assertTrue(generatedCount > 0, "Expected at least one screenshot to be generated")
         println("[ZenithScreenshots] Generated $generatedCount PNGs in ${outDir.absolutePath}")
