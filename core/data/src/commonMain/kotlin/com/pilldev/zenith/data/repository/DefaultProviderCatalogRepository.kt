@@ -43,6 +43,9 @@ public class DefaultProviderCatalogRepository(
                 val resolvedProviders = catalog.providers.map { entry ->
                     entry.copy(
                         icon = resolveUrl(indexUrl, entry.icon),
+                        artifact = entry.artifact?.let { art ->
+                            art.copy(url = resolveUrl(indexUrl, art.url) ?: art.url)
+                        },
                         androidArtifact = entry.androidArtifact?.let { art ->
                             art.copy(url = resolveUrl(indexUrl, art.url) ?: art.url)
                         },

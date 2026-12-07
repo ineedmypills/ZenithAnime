@@ -69,7 +69,11 @@ public class QuickJsProviderClient(
         manifest = manifest,
         importExtensions = extractInitialExtensions(jsCode, ProviderCapability.IMPORT in manifest.capabilities),
         importInstructions = emptyList(),
-        streamExtractorNames = emptyList(),
+        streamExtractorNames = if (ProviderCapability.STREAM_EXTRACTOR in manifest.capabilities) {
+            listOf(manifest.id.value)
+        } else {
+            emptyList()
+        },
     )
         private set
 
@@ -268,7 +272,7 @@ public class QuickJsProviderClient(
             when (val brokerResult = brokerResponse.result) {
                 is ProviderBrokerResult.HttpResponse -> {
                     val headersObj = buildJsonObject {
-                        brokerResult.headers.forEach { (k, v) -> put(k, JsonPrimitive(v.firstOrNull().orEmpty())) }
+                        brokerResult.headers.forEach { (k, v) -> put(k, JsonPrimitive(v.joinToString(", "))) }
                     }
                     val responseBodyStr = brokerResponse.responseBody?.decodeToString().orEmpty()
                     buildJsonObject {
@@ -311,7 +315,9 @@ public class QuickJsProviderClient(
 
         qjs.asyncFunction("__zenith_host_resolve_stream") { args ->
             val url = args.getOrNull(1)?.toString() ?: args.getOrNull(0)?.toString().orEmpty()
-            val resp = broker.handle(ProviderBrokerOperation.ResolveStream(url = url, referer = null), null)
+            val resp = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                broker.handle(ProviderBrokerOperation.ResolveStream(url = url, referer = null), null)
+            }
             val streams = (resp.result as? ProviderBrokerResult.Streams)?.values.orEmpty()
             json.encodeToString(streams)
         }

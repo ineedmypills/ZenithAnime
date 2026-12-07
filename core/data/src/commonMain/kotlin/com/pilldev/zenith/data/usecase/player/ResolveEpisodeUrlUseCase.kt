@@ -78,6 +78,9 @@ public class DefaultResolveEpisodeUrlUseCase(
                 }
             }
 
+            var extractCandidateUrl = url
+            var extractReferer: String? = null
+
             if (providerId != ProviderId("torrent") && providerRegistry != null) {
                 val mediaProvider = providerRegistry.getMediaProvider(providerId)
                 if (mediaProvider != null) {
@@ -104,6 +107,7 @@ public class DefaultResolveEpisodeUrlUseCase(
                         val isDirect = bestStream.isHls ||
                             bestStream.url.contains(".m3u8") ||
                             bestStream.url.contains(".mp4") ||
+                            bestStream.url.contains(".mpd") ||
                             bestStream.url.startsWith("file://")
                         if (isDirect) {
                             val qualitiesMap =
@@ -122,19 +126,22 @@ public class DefaultResolveEpisodeUrlUseCase(
                                     resolution = bestStream.quality,
                                 ),
                             )
+                        } else if (bestStream.url.isNotBlank()) {
+                            extractCandidateUrl = bestStream.url
+                            extractReferer = bestStream.headers["Referer"] ?: bestStream.headers["referer"]
                         }
                     }
                 }
             }
 
             runCatching {
-                if (url.startsWith("magnet:") || url.contains(".torrent")) {
-                    torrentEngine.start(url, episodeNumber)
+                if (extractCandidateUrl.startsWith("magnet:") || extractCandidateUrl.contains(".torrent")) {
+                    torrentEngine.start(extractCandidateUrl, episodeNumber)
                     return@withContext ResolutionResult.TorrentStarted
                 }
 
                 if (streamExtractorRegistry != null) {
-                    val extracted = streamExtractorRegistry.extract(url)
+                    val extracted = streamExtractorRegistry.extract(extractCandidateUrl, referer = extractReferer)
                     if (extracted is ProviderResult.Success<List<ProviderMediaStream>> && extracted.data.isNotEmpty()) {
                         val firstStream = extracted.data.first()
                         if (firstStream.url.startsWith("magnet:")) {
@@ -161,10 +168,10 @@ public class DefaultResolveEpisodeUrlUseCase(
                     }
                 }
 
-                if (url.contains(".m3u8") || url.contains(".mp4")) {
+                if (extractCandidateUrl.contains(".m3u8") || extractCandidateUrl.contains(".mp4") || extractCandidateUrl.contains(".mpd")) {
                     val defaultReferer =
                         runCatching {
-                            val parsed = io.ktor.http.Url(url)
+                            val parsed = io.ktor.http.Url(extractCandidateUrl)
                             if (parsed.host.isNotBlank()) {
                                 "${parsed.protocol.name}://${parsed.host}/"
                             } else {
@@ -183,8 +190,8 @@ public class DefaultResolveEpisodeUrlUseCase(
                         }
                     return@withContext storeInCache(
                         ResolutionResult.Success(
-                            url = url,
-                            qualities = mapOf("auto" to url),
+                            url = extractCandidateUrl,
+                            qualities = mapOf("auto" to extractCandidateUrl),
                             headers = headers,
                         ),
                     )

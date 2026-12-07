@@ -86,17 +86,6 @@ if (typeof globalThis !== "undefined") {
     }
   });
 
-  // src/provider.ts
-  function defineProvider(definition) {
-    if (typeof globalThis !== "undefined") {
-      globalThis.__zenith_provider = definition;
-    }
-    return {
-      type: "provider",
-      definition
-    };
-  }
-
   // src/polyfills.ts
   if (typeof globalThis !== "undefined") {
     const b64chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
@@ -107,9 +96,17 @@ if (typeof globalThis !== "undefined") {
           throw new Error("Invalid character: the string to be decoded is not correctly encoded.");
         }
         let output = "";
-        for (let bc = 0, bs = 0, buffer = 0, idx = 0; buffer = b64chars.indexOf(str.charAt(idx++)), ~buffer; output += String.fromCharCode(255 & bs >> (-2 * bc & 6))) {
+        let bc = 0;
+        let bs = 0;
+        for (let idx = 0; idx < str.length; idx++) {
+          const buffer = b64chars.indexOf(str.charAt(idx));
+          if (buffer === -1) {
+            throw new Error("Invalid character: the string to be decoded is not correctly encoded.");
+          }
           bs = bc % 4 ? bs * 64 + buffer : buffer;
-          if (bc++ % 4 === 0) continue;
+          if (bc++ % 4) {
+            output += String.fromCharCode(255 & bs >> (-2 * bc & 6));
+          }
         }
         return output;
       };
@@ -128,6 +125,174 @@ if (typeof globalThis !== "undefined") {
         return output;
       };
     }
+    if (typeof globalThis.URLSearchParams === "undefined") {
+      class PolyfillURLSearchParams {
+        constructor(init) {
+          __publicField(this, "entriesList", []);
+          if (!init) return;
+          if (typeof init === "string") {
+            const query = init.startsWith("?") ? init.slice(1) : init;
+            if (!query) return;
+            for (const part of query.split("&")) {
+              if (!part) continue;
+              const eqIdx = part.indexOf("=");
+              const rawKey = eqIdx >= 0 ? part.slice(0, eqIdx) : part;
+              const rawVal = eqIdx >= 0 ? part.slice(eqIdx + 1) : "";
+              const decode = (s) => {
+                try {
+                  return decodeURIComponent(s.replace(/\+/g, " "));
+                } catch {
+                  return s;
+                }
+              };
+              this.entriesList.push([decode(rawKey), decode(rawVal)]);
+            }
+          } else if (Array.isArray(init)) {
+            for (const [k, v] of init) {
+              this.entriesList.push([String(k), String(v)]);
+            }
+          } else if (init instanceof PolyfillURLSearchParams) {
+            for (const [k, v] of init.entriesList) {
+              this.entriesList.push([k, v]);
+            }
+          } else if (typeof init === "object") {
+            for (const [k, v] of Object.entries(init)) {
+              this.entriesList.push([String(k), String(v)]);
+            }
+          }
+        }
+        append(name, value) {
+          this.entriesList.push([String(name), String(value)]);
+        }
+        delete(name) {
+          const key = String(name);
+          this.entriesList = this.entriesList.filter(([k]) => k !== key);
+        }
+        get(name) {
+          const key = String(name);
+          const found = this.entriesList.find(([k]) => k === key);
+          return found ? found[1] : null;
+        }
+        getAll(name) {
+          const key = String(name);
+          return this.entriesList.filter(([k]) => k === key).map(([, v]) => v);
+        }
+        has(name) {
+          const key = String(name);
+          return this.entriesList.some(([k]) => k === key);
+        }
+        set(name, value) {
+          const key = String(name);
+          const val2 = String(value);
+          let replaced = false;
+          const next2 = [];
+          for (const [k, v] of this.entriesList) {
+            if (k === key) {
+              if (!replaced) {
+                next2.push([key, val2]);
+                replaced = true;
+              }
+            } else {
+              next2.push([k, v]);
+            }
+          }
+          if (!replaced) next2.push([key, val2]);
+          this.entriesList = next2;
+        }
+        entries() {
+          return this.entriesList[Symbol.iterator]();
+        }
+        keys() {
+          return this.entriesList.map(([k]) => k)[Symbol.iterator]();
+        }
+        values() {
+          return this.entriesList.map(([, v]) => v)[Symbol.iterator]();
+        }
+        forEach(callback) {
+          for (const [k, v] of this.entriesList) {
+            callback(v, k, this);
+          }
+        }
+        [Symbol.iterator]() {
+          return this.entries();
+        }
+        toString() {
+          return this.entriesList.map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join("&");
+        }
+      }
+      globalThis.URLSearchParams = PolyfillURLSearchParams;
+    }
+    if (typeof globalThis.URL === "undefined") {
+      class PolyfillURL {
+        constructor(input, base) {
+          __publicField(this, "protocol");
+          __publicField(this, "hostname");
+          __publicField(this, "port");
+          __publicField(this, "pathname");
+          __publicField(this, "search");
+          __publicField(this, "hash");
+          __publicField(this, "searchParams");
+          let raw = String(input ?? "").trim();
+          if (base && !/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(raw)) {
+            const baseUrl = new PolyfillURL(base);
+            if (raw.startsWith("//")) {
+              raw = `${baseUrl.protocol}${raw}`;
+            } else if (raw.startsWith("/")) {
+              raw = `${baseUrl.origin}${raw}`;
+            } else {
+              const basePath = baseUrl.pathname.replace(/[^/]*$/, "");
+              raw = `${baseUrl.origin}${basePath}${raw}`;
+            }
+          }
+          const match = /^([a-zA-Z][a-zA-Z0-9+.-]*:)\/\/([^/?#]*)([^?#]*)(\?[^#]*)?(#.*)?$/.exec(raw);
+          if (!match) {
+            throw new TypeError(`Invalid URL: ${input}`);
+          }
+          this.protocol = match[1].toLowerCase();
+          const authority = match[2];
+          const atIdx = authority.lastIndexOf("@");
+          const hostPart = atIdx >= 0 ? authority.slice(atIdx + 1) : authority;
+          const colonIdx = hostPart.lastIndexOf(":");
+          if (colonIdx >= 0 && !hostPart.endsWith("]")) {
+            this.hostname = hostPart.slice(0, colonIdx).toLowerCase();
+            this.port = hostPart.slice(colonIdx + 1);
+          } else {
+            this.hostname = hostPart.toLowerCase();
+            this.port = "";
+          }
+          this.pathname = match[3] || "/";
+          this.search = match[4] || "";
+          this.hash = match[5] || "";
+          this.searchParams = new globalThis.URLSearchParams(this.search);
+        }
+        get host() {
+          return this.port ? `${this.hostname}:${this.port}` : this.hostname;
+        }
+        get origin() {
+          return `${this.protocol}//${this.host}`;
+        }
+        get href() {
+          const sp = this.searchParams.toString();
+          const searchStr = sp ? `?${sp}` : this.search;
+          return `${this.origin}${this.pathname}${searchStr}${this.hash}`;
+        }
+        toString() {
+          return this.href;
+        }
+      }
+      globalThis.URL = PolyfillURL;
+    }
+  }
+
+  // src/provider.ts
+  function defineProvider(definition) {
+    if (typeof globalThis !== "undefined") {
+      globalThis.__zenith_provider = definition;
+    }
+    return {
+      type: "provider",
+      definition
+    };
   }
 
   // node_modules/cheerio/dist/browser/options.js
@@ -7171,7 +7336,18 @@ if (typeof globalThis !== "undefined") {
           break;
         }
         case "CatalogFilters": {
-          const filterGroups = provider?.getFilters ? await provider.getFilters(context) : [];
+          const rawGroups = provider?.getFilters ? await provider.getFilters(context) : [];
+          const filterGroups = Array.isArray(rawGroups) ? rawGroups.map((group) => ({
+            ...group,
+            filters: Array.isArray(group?.filters) ? group.filters.map((filter4) => {
+              const discriminator = filter4?.kind ?? filter4?.type ?? "select";
+              return {
+                ...filter4,
+                kind: discriminator,
+                type: filter4?.type ?? discriminator
+              };
+            }) : []
+          })) : [];
           resultValue = {
             kind: "CatalogFilterList",
             type: "CatalogFilterList",

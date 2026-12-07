@@ -382,4 +382,106 @@ class QuickJsProviderClientTest {
                 broker.close()
             }
         }
+
+    @Test
+    fun testCatalogFilters_deserializesPolymorphicFiltersWithKindDiscriminator() =
+        runTest {
+            val manifest = PluginManifest(
+                id = ProviderId("test-filters"),
+                name = "Filters Provider",
+                version = "1.0.0",
+                capabilities = setOf(ProviderCapability.CATALOG),
+            )
+            val jsCode =
+                """
+                globalThis.__zenith_dispatch = async function() {
+                    return JSON.stringify({
+                        kind: "Success",
+                        value: {
+                            kind: "CatalogFilterList",
+                            groups: [{
+                                name: "Catalog",
+                                filters: [
+                                    { kind: "select", type: "select", id: "sort", name: "Sort", options: ["top", "rating"], defaultIndex: 0 },
+                                    { kind: "multi_select", type: "multi_select", id: "genres", name: "Genres", options: ["Action"] }
+                                ]
+                            }]
+                        }
+                    });
+                };
+                """.trimIndent()
+            val client = createClient(manifest, jsCode)
+            try {
+                val res = client.invoke(ProviderWorkerOperation.CatalogFilters)
+                val success = assertIs<ProviderWorkerResult.Success>(res)
+                val filterList = assertIs<ProviderWorkerValue.CatalogFilterList>(success.value)
+                assertEquals(1, filterList.groups.size)
+                assertEquals(2, filterList.groups[0].filters.size)
+                assertIs<com.pilldev.zenith.provider.model.CatalogFilter.Select>(filterList.groups[0].filters[0])
+                assertIs<com.pilldev.zenith.provider.model.CatalogFilter.MultiSelect>(filterList.groups[0].filters[1])
+            } finally {
+                client.dispose()
+            }
+        }
+
+    @Test
+    fun testStreamExtractorCapability_registersExtractorNameEagerly() =
+        runTest {
+            val manifest = PluginManifest(
+                id = ProviderId("kodik"),
+                name = "Kodik",
+                version = "1.0.0",
+                capabilities = setOf(ProviderCapability.STREAM_EXTRACTOR),
+            )
+            val client = createClient(manifest, "globalThis.__zenith_dispatch = async function() { return '{}'; };")
+            try {
+                assertEquals(listOf("kodik"), client.ready.streamExtractorNames)
+            } finally {
+                client.dispose()
+            }
+        }
+
+    @Test
+    fun testHostFetch_preservesMultipleSetCookieHeaders() =
+        runTest {
+            val manifest = PluginManifest(
+                id = ProviderId("test-cookies"),
+                name = "Cookies Provider",
+                version = "1.0.0",
+                hosts = listOf("auth.example.org"),
+            )
+            val mockEngine = MockEngine {
+                respond(
+                    content = "ok",
+                    status = HttpStatusCode.OK,
+                    headers = io.ktor.http.headers {
+                        append(HttpHeaders.SetCookie, "PHPSESSID=abc; Path=/")
+                        append(HttpHeaders.SetCookie, "dle_user_id=42; Path=/")
+                    },
+                )
+            }
+            val broker = DefaultProviderWorkerBroker(
+                manifest = manifest,
+                engine = mockEngine,
+                settingsRepository = InMemorySettings(),
+            )
+            val jsCode =
+                """
+                globalThis.__zenith_dispatch = async function() {
+                    var resp = await __zenith_host_fetch(JSON.stringify({ url: "https://auth.example.org/login", method: "GET" }));
+                    return JSON.stringify({ kind: "Success", value: { kind: "ActionResult", result: resp } });
+                };
+                """.trimIndent()
+            val client = QuickJsProviderClient(manifest, jsCode, pool, broker)
+            try {
+                val res = client.invoke(ProviderWorkerOperation.ExecuteAction("cookies"))
+                val success = assertIs<ProviderWorkerResult.Success>(res)
+                val body = assertIs<ProviderWorkerValue.ActionResult>(success.value).result
+                assertTrue(body.contains("PHPSESSID=abc"))
+                assertTrue(body.contains("dle_user_id=42"))
+            } finally {
+                client.dispose()
+                broker.close()
+            }
+        }
 }

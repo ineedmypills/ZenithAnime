@@ -294,4 +294,87 @@ class DefaultResolveEpisodeUrlUseCaseTest {
             )
             assertTrue(error.message.none { it in '\u0400'..'\u04FF' })
         }
+
+    @Test
+    fun invoke_providerReturnsNonDirectEmbed_delegatesToStreamExtractorSequentially() =
+        runTest {
+            var extractedUrl: String? = null
+            var extractedReferer: String? = null
+            val embedExtractor = object : StreamExtractor {
+                override val name = "kodik"
+                override suspend fun canExtract(url: String) = ProviderResult.Success(url.contains("kodikplayer.com"))
+                override suspend fun extract(url: String, referer: String?, context: ProviderContext?): ProviderResult<List<ProviderMediaStream>> {
+                    extractedUrl = url
+                    extractedReferer = referer
+                    return ProviderResult.Success(
+                        listOf(
+                            ProviderMediaStream(
+                                url = "https://cdn.example.com/720.m3u8",
+                                quality = "720p",
+                                isHls = true,
+                            ),
+                        ),
+                    )
+                }
+            }
+            val embedProvider = object : com.pilldev.zenith.provider.MediaSourceProvider {
+                override val manifest = com.pilldev.zenith.provider.model.PluginManifest(
+                    id = ProviderId("yummyanime"),
+                    name = "YummyAnime",
+                    version = "1.0.0",
+                    capabilities = setOf(com.pilldev.zenith.provider.model.ProviderCapability.MEDIA_SOURCE),
+                )
+                override suspend fun dispose() = Unit
+                override suspend fun getSources(mediaRef: com.pilldev.zenith.provider.model.MediaRef) =
+                    ProviderResult.Success(emptyList<com.pilldev.zenith.provider.model.ProviderVideoSource>())
+                override suspend fun resolveStream(episode: com.pilldev.zenith.provider.model.ProviderEpisode) =
+                    ProviderResult.Success(
+                        listOf(
+                            ProviderMediaStream(
+                                url = "https://kodikplayer.com/season/94795/hash/720p?episode=1",
+                                quality = "Auto",
+                                isHls = false,
+                                headers = mapOf("Referer" to "https://yani.tv/"),
+                            ),
+                        ),
+                    )
+            }
+            providerRegistry.register(embedProvider)
+            val twoStageUseCase = DefaultResolveEpisodeUrlUseCase(
+                repository = repository,
+                torrentEngine = torrentEngine,
+                appDispatchers = testAppDispatchers,
+                httpClient = HttpClient(),
+                providerRegistry = providerRegistry,
+                streamExtractorRegistry = DefaultStreamExtractorRegistry(listOf(embedExtractor)),
+            )
+
+            val result = twoStageUseCase(
+                mediaId = MediaId("52991"),
+                url = "//kodikplayer.com/season/94795/hash/720p?episode=1",
+                episodeNumber = 1,
+                providerId = ProviderId("yummyanime"),
+            )
+
+            assertTrue(result is ResolutionResult.Success)
+            val success = result as ResolutionResult.Success
+            assertEquals("https://cdn.example.com/720.m3u8", success.url)
+            assertEquals("https://kodikplayer.com/season/94795/hash/720p?episode=1", extractedUrl)
+            assertEquals("https://yani.tv/", extractedReferer)
+        }
+
+    @Test
+    fun invoke_dashMpdStream_isRecognizedAsDirectStream() =
+        runTest {
+            val result = useCase(
+                mediaId = MediaId("52991"),
+                url = "https://old.tut-video.net/static13/video/a10661/AniLibria/01/1080.mpd",
+                episodeNumber = 1,
+                providerId = ProviderId("yummyanime"),
+            )
+
+            assertTrue(result is ResolutionResult.Success)
+            val success = result as ResolutionResult.Success
+            assertEquals("https://old.tut-video.net/static13/video/a10661/AniLibria/01/1080.mpd", success.url)
+        }
 }

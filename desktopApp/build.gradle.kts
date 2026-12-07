@@ -31,7 +31,7 @@ nucleus.application {
             TargetFormat.Flatpak,
         )
         packageName = "Zenith"
-        packageVersion = "0.1.0"
+        packageVersion = "0.2.0"
         description = "Zenith Anime Media Player"
         vendor = "ZenithAnimeORG"
         copyright = "Copyright (c) 2026 ZenithAnimeORG"
@@ -39,14 +39,14 @@ nucleus.application {
         modules("java.sql", "java.naming", "java.management", "jdk.unsupported")
         protocol("Zenith", "zenith")
         linux {
-            packageVersion = "0.1.0"
+            packageVersion = "0.2.0"
             debMaintainer = "maintainers@zenithanime.org"
             menuGroup = "AudioVideo"
             appCategory = "AudioVideo"
             shortcut = true
         }
         windows {
-            packageVersion = "0.1.0"
+            packageVersion = "0.2.0"
             menuGroup = "Zenith"
             shortcut = true
             dirChooser = true

@@ -42,6 +42,26 @@ class ProviderCatalogEntryTest {
     }
 
     @Test
+    fun artifactFor_usesUnifiedArtifactForAllPlatforms() {
+        val unified = ArtifactDescriptor("https://github.com/org/repo/releases/download/v1.1.0/anilibria.zpk", "sha256-hash")
+        val json = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
+        val rawJson =
+            """
+            {
+                "id": "anilibria",
+                "name": "AniLibria",
+                "version": "1.1.0",
+                "capabilities": ["CATALOG"],
+                "artifact": {"url": "${unified.url}", "sha256": "${unified.sha256}"}
+            }
+            """.trimIndent()
+        val entry = json.decodeFromString(ProviderCatalogEntry.serializer(), rawJson)
+
+        assertEquals(unified, entry.artifactFor(ProviderPlatform.ANDROID))
+        assertEquals(unified, entry.artifactFor(ProviderPlatform.DESKTOP))
+    }
+
+    @Test
     fun deserialization_succeedsWithoutEntryClassForPortableProvider() {
         val json = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
         val rawJson =

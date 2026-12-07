@@ -31,6 +31,7 @@ import com.pilldev.zenith.data.repository.MirrorRepositoryImpl
 import com.pilldev.zenith.data.repository.NotificationSettingsRepositoryImpl
 import com.pilldev.zenith.data.repository.PersonRepositoryImpl
 import com.pilldev.zenith.data.subtitles.CompositeSubtitleRepository
+import com.pilldev.zenith.data.torrent.TorrentSearcher
 import com.pilldev.zenith.data.usecase.anime.DefaultCheckAnimeUpdatesUseCase
 import com.pilldev.zenith.data.usecase.player.DefaultResolveEpisodeUrlUseCase
 import com.pilldev.zenith.domain.model.ThemeSettingsDelegate
@@ -57,7 +58,9 @@ import com.pilldev.zenith.domain.repository.ProviderSettingsRepository
 import com.pilldev.zenith.domain.repository.ReportExportRepository
 import com.pilldev.zenith.domain.repository.StorageManager
 import com.pilldev.zenith.domain.repository.SubtitleRepository
+import com.pilldev.zenith.domain.repository.TorrentClient
 import com.pilldev.zenith.domain.service.LauncherIconManager
+import com.pilldev.zenith.domain.usecase.player.GroupSourcesUseCase
 import com.pilldev.zenith.domain.usecase.anime.CheckAnimeUpdatesUseCase
 import com.pilldev.zenith.domain.usecase.player.ResolveEpisodeUrlUseCase
 import com.pilldev.zenith.provider.DefaultStreamExtractorRegistry
@@ -292,7 +295,45 @@ public interface SharedRepositoriesComponent {
 
     @Provides
     @AppScope
-    public fun provideResolveEpisodeUrlUseCase(impl: DefaultResolveEpisodeUrlUseCase): ResolveEpisodeUrlUseCase = impl
+    public fun provideResolveEpisodeUrlUseCase(
+        repository: com.pilldev.zenith.domain.repository.AnimeRepository,
+        torrentEngine: TorrentClient,
+        appDispatchers: AppDispatchers,
+        httpClient: HttpClient,
+        providerRegistry: ProviderRegistry,
+        streamExtractorRegistry: StreamExtractorRegistry,
+    ): ResolveEpisodeUrlUseCase =
+        DefaultResolveEpisodeUrlUseCase(
+            repository = repository,
+            torrentEngine = torrentEngine,
+            appDispatchers = appDispatchers,
+            httpClient = httpClient,
+            providerRegistry = providerRegistry,
+            streamExtractorRegistry = streamExtractorRegistry,
+        )
+
+    @Provides
+    public fun provideGroupSourcesUseCase(
+        playerSettingsManager: PlayerSettingsRepository,
+        appDispatchers: AppDispatchers,
+        providerRegistry: ProviderRegistry,
+    ): GroupSourcesUseCase =
+        GroupSourcesUseCase(
+            playerSettingsManager = playerSettingsManager,
+            appDispatchers = appDispatchers,
+            providerRegistry = providerRegistry,
+        )
+
+    @Provides
+    @AppScope
+    public fun provideTorrentSearcher(
+        settings: PlayerSettingsRepository,
+        providerRegistry: ProviderRegistry,
+    ): TorrentSearcher =
+        TorrentSearcher(
+            settings = settings,
+            providerRegistry = providerRegistry,
+        )
 
     @Provides
     @AppScope
@@ -326,6 +367,7 @@ public interface SharedRepositoriesComponent {
         appDispatchers: AppDispatchers,
         settingsRepository: ProviderSettingsRepository,
         playerSettingsRepository: PlayerSettingsRepository,
+        streamExtractorRegistry: StreamExtractorRegistry,
     ): ProviderLoader =
         DefaultProviderLoader(
             platformContext = platformContext,
@@ -335,6 +377,7 @@ public interface SharedRepositoriesComponent {
             appDispatchers = appDispatchers,
             settingsRepository = settingsRepository,
             playerSettingsRepository = playerSettingsRepository,
+            streamExtractorRegistry = streamExtractorRegistry,
         )
 
     @Provides

@@ -162,11 +162,19 @@ internal class ProviderBrokerHttpExchange(
     private fun resolveRedirect(
         from: String,
         location: String,
-    ): String =
-        URLBuilder(Url(from))
-            .apply { takeFrom(location) }
-            .build()
+    ): String {
+        val trimmed = location.trim()
+        if (trimmed.startsWith("http://", ignoreCase = true) || trimmed.startsWith("https://", ignoreCase = true)) {
+            return Url(trimmed).toString()
+        }
+        return URLBuilder(Url(from))
+            .apply {
+                encodedParameters.clear()
+                fragment = ""
+                takeFrom(trimmed)
+            }.build()
             .toString()
+    }
 
     private fun sameOrigin(
         first: String,

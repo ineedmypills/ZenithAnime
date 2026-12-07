@@ -214,6 +214,12 @@ public fun PlayerContent(
         }
     }
 
+    LaunchedEffect(state.animeId, state.currentEpisodeNumber, state.malId, duration > 0L) {
+        if (state.animeId > 0 && duration > 0L) {
+            component.onIntent(PlayerStore.Intent.FetchSkipTimes(durationMs = duration))
+        }
+    }
+
     LaunchedEffect(currentPosition, duration, isPlaying, playbackState) {
         val isPausedOrEnded = !isPlaying || playbackState == PlaybackState.ENDED
         component.onIntent(

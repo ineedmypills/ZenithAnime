@@ -1,5 +1,6 @@
 package com.pilldev.zenith.provider.model
 
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -10,6 +11,7 @@ public sealed interface CatalogFilter {
     val unavailableReason: String?
 
     @Serializable
+    @SerialName("select")
     public data class Select(
         override val id: String,
         override val name: String,
@@ -21,6 +23,7 @@ public sealed interface CatalogFilter {
     ) : CatalogFilter
 
     @Serializable
+    @SerialName("multi_select")
     public data class MultiSelect(
         override val id: String,
         override val name: String,
@@ -32,6 +35,7 @@ public sealed interface CatalogFilter {
     ) : CatalogFilter
 
     @Serializable
+    @SerialName("text")
     public data class Text(
         override val id: String,
         override val name: String,
@@ -41,6 +45,7 @@ public sealed interface CatalogFilter {
     ) : CatalogFilter
 
     @Serializable
+    @SerialName("tri_state")
     public data class TriState(
         override val id: String,
         override val name: String,
@@ -50,6 +55,7 @@ public sealed interface CatalogFilter {
     ) : CatalogFilter
 
     @Serializable
+    @SerialName("sort")
     public data class Sort(
         override val id: String,
         override val name: String,

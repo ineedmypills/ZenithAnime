@@ -25,6 +25,7 @@ public data class ProviderCatalogEntry(
     val version: String,
     val capabilities: Set<ProviderCapability>,
     val entryClass: String = "",
+    val artifact: ArtifactDescriptor? = null,
     val androidArtifact: ArtifactDescriptor? = null,
     val desktopArtifact: ArtifactDescriptor? = null,
     val icon: String? = null,
@@ -44,7 +45,7 @@ public data class ProviderCatalogEntry(
     val supportedModes: List<String> = emptyList(),
 ) {
     public fun artifactFor(platform: ProviderPlatform): ArtifactDescriptor? =
-        when (platform) {
+        artifact ?: when (platform) {
             ProviderPlatform.ANDROID -> androidArtifact
             ProviderPlatform.DESKTOP -> desktopArtifact
         }

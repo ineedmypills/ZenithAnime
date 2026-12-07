@@ -3294,35 +3294,37 @@ public final class com/pilldev/zenith/domain/model/ProviderAvailabilityKt {
 
 public final class com/pilldev/zenith/domain/model/ProviderCatalogEntry {
 	public static final field Companion Lcom/pilldev/zenith/domain/model/ProviderCatalogEntry$Companion;
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Lcom/pilldev/zenith/domain/model/ArtifactDescriptor;Lcom/pilldev/zenith/domain/model/ArtifactDescriptor;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;ZLjava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Lcom/pilldev/zenith/domain/model/ArtifactDescriptor;Lcom/pilldev/zenith/domain/model/ArtifactDescriptor;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;ZLjava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Lcom/pilldev/zenith/domain/model/ArtifactDescriptor;Lcom/pilldev/zenith/domain/model/ArtifactDescriptor;Lcom/pilldev/zenith/domain/model/ArtifactDescriptor;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;ZLjava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Lcom/pilldev/zenith/domain/model/ArtifactDescriptor;Lcom/pilldev/zenith/domain/model/ArtifactDescriptor;Lcom/pilldev/zenith/domain/model/ArtifactDescriptor;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;ZLjava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun artifactFor (Lcom/pilldev/zenith/domain/model/ProviderPlatform;)Lcom/pilldev/zenith/domain/model/ArtifactDescriptor;
 	public final fun component1-iZLaWqc ()Ljava/lang/String;
 	public final fun component10 ()Ljava/lang/String;
-	public final fun component11 ()Ljava/util/List;
+	public final fun component11 ()Ljava/lang/String;
 	public final fun component12 ()Ljava/util/List;
 	public final fun component13 ()Ljava/util/List;
-	public final fun component14 ()Ljava/util/Set;
+	public final fun component14 ()Ljava/util/List;
 	public final fun component15 ()Ljava/util/Set;
-	public final fun component16 ()Ljava/util/List;
-	public final fun component17 ()Z
-	public final fun component18 ()Ljava/util/Map;
+	public final fun component16 ()Ljava/util/Set;
+	public final fun component17 ()Ljava/util/List;
+	public final fun component18 ()Z
 	public final fun component19 ()Ljava/util/Map;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component20 ()Ljava/util/Map;
-	public final fun component21 ()Ljava/lang/String;
-	public final fun component22 ()Ljava/util/List;
+	public final fun component21 ()Ljava/util/Map;
+	public final fun component22 ()Ljava/lang/String;
+	public final fun component23 ()Ljava/util/List;
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component4 ()Ljava/util/Set;
 	public final fun component5 ()Ljava/lang/String;
 	public final fun component6 ()Lcom/pilldev/zenith/domain/model/ArtifactDescriptor;
 	public final fun component7 ()Lcom/pilldev/zenith/domain/model/ArtifactDescriptor;
-	public final fun component8 ()Ljava/lang/String;
+	public final fun component8 ()Lcom/pilldev/zenith/domain/model/ArtifactDescriptor;
 	public final fun component9 ()Ljava/lang/String;
-	public final fun copy-5hJJ9tw (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Lcom/pilldev/zenith/domain/model/ArtifactDescriptor;Lcom/pilldev/zenith/domain/model/ArtifactDescriptor;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;ZLjava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/lang/String;Ljava/util/List;)Lcom/pilldev/zenith/domain/model/ProviderCatalogEntry;
-	public static synthetic fun copy-5hJJ9tw$default (Lcom/pilldev/zenith/domain/model/ProviderCatalogEntry;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Lcom/pilldev/zenith/domain/model/ArtifactDescriptor;Lcom/pilldev/zenith/domain/model/ArtifactDescriptor;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;ZLjava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/ProviderCatalogEntry;
+	public final fun copy-GNkHS_w (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Lcom/pilldev/zenith/domain/model/ArtifactDescriptor;Lcom/pilldev/zenith/domain/model/ArtifactDescriptor;Lcom/pilldev/zenith/domain/model/ArtifactDescriptor;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;ZLjava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/lang/String;Ljava/util/List;)Lcom/pilldev/zenith/domain/model/ProviderCatalogEntry;
+	public static synthetic fun copy-GNkHS_w$default (Lcom/pilldev/zenith/domain/model/ProviderCatalogEntry;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Lcom/pilldev/zenith/domain/model/ArtifactDescriptor;Lcom/pilldev/zenith/domain/model/ArtifactDescriptor;Lcom/pilldev/zenith/domain/model/ArtifactDescriptor;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;ZLjava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/ProviderCatalogEntry;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAndroidArtifact ()Lcom/pilldev/zenith/domain/model/ArtifactDescriptor;
+	public final fun getArtifact ()Lcom/pilldev/zenith/domain/model/ArtifactDescriptor;
 	public final fun getAuthor ()Ljava/lang/String;
 	public final fun getBadges ()Ljava/util/Set;
 	public final fun getCapabilities ()Ljava/util/Set;
