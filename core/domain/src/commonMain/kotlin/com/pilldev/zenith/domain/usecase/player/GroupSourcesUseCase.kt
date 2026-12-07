@@ -106,7 +106,7 @@ public open class GroupSourcesUseCase(
                         normalizedName + typeKey
                     }
                 }.map { (_, players) ->
-                    val sortedPlayers = players.sortedBy { it.name }
+                    val sortedPlayers = players
                     val first = sortedPlayers.first()
                     val balanced = balancedMap[first.translationName]?.studios?.takeIf { it.isNotEmpty() }
                     if (balanced != null && balancer != null) {

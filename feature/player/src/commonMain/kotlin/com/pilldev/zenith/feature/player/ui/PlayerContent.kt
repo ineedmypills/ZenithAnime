@@ -522,6 +522,23 @@ public fun PlayerContent(
             }
 
             if (!isMpvMissing) {
+                // Non-modal error card: centered over the video stage without blocking top/bottom HUD or side panels.
+                AnimatedVisibility(
+                    visible = state.error != null && selectionMode == SelectionMode.NONE && !platformBridge.isInPipMode,
+                    enter = fadeIn(motion.fastEffects()),
+                    exit = fadeOut(motion.fastEffects()),
+                    modifier = Modifier.align(Alignment.Center),
+                ) {
+                    PlayerErrorDialogHost(
+                        state = state,
+                        component = component,
+                        onBack = onBack,
+                        onOpenStore = onOpenStore,
+                        onSelectMode = { selectionMode = it },
+                        onShowControls = { showControls = true },
+                    )
+                }
+
                 PlayerPanelsOverlay(
                     selectionMode = selectionMode,
                     state = state,
@@ -533,15 +550,6 @@ public fun PlayerContent(
                     onSpeedSelected = { speed -> player.setPlaybackSpeed(speed) },
                     hazeState = playerHazeState,
                     onOpenStore = onOpenStore,
-                )
-
-                PlayerErrorDialogHost(
-                    state = state,
-                    component = component,
-                    onBack = onBack,
-                    onOpenStore = onOpenStore,
-                    onSelectMode = { selectionMode = it },
-                    onShowControls = { showControls = true },
                 )
             }
         }

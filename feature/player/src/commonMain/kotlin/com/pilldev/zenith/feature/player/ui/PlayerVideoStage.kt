@@ -170,6 +170,7 @@ internal fun PlayerErrorDialogHost(
     onOpenStore: (() -> Unit)?,
     onSelectMode: (SelectionMode) -> Unit,
     onShowControls: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val currentError = state.error ?: return
     val availableSourceCount =
@@ -182,6 +183,7 @@ internal fun PlayerErrorDialogHost(
         error = currentError,
         onRetry = { component.onIntent(PlayerStore.Intent.Retry) },
         onExit = onBack,
+        modifier = modifier,
         onChangeSource =
             if (availableSourceCount > 1) {
                 {

@@ -1542,12 +1542,11 @@ public final class com/pilldev/zenith/feature/player/ui/ComposableSingletons$Pla
 public final class com/pilldev/zenith/feature/player/ui/ComposableSingletons$PlayerErrorDialogKt {
 	public static final field INSTANCE Lcom/pilldev/zenith/feature/player/ui/ComposableSingletons$PlayerErrorDialogKt;
 	public fun <init> ()V
-	public final fun getLambda$-613546671$Zenith_feature_player ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-822771296$Zenith_feature_player ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$1824478705$Zenith_feature_player ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$688953000$Zenith_feature_player ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$8652812$Zenith_feature_player ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$991646189$Zenith_feature_player ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-601102715$Zenith_feature_player ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-910728795$Zenith_feature_player ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1590399116$Zenith_feature_player ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$721079086$Zenith_feature_player ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$908973866$Zenith_feature_player ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class com/pilldev/zenith/feature/player/ui/ComposableSingletons$PlayerSettingsSheetKt {
