@@ -1714,6 +1714,12 @@ public final class com/pilldev/zenith/data/paging/AnimeRemoteMediator : androidx
 	public fun load (Landroidx/paging/LoadType;Landroidx/paging/PagingState;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
+public final class com/pilldev/zenith/data/player/DynamicStreamProxy {
+	public fun <init> (Lio/ktor/client/HttpClient;Lcom/pilldev/zenith/domain/repository/AppDispatchers;)V
+	public final fun start (Ljava/lang/String;Ljava/util/Map;Lcom/pilldev/zenith/provider/model/StreamSessionConfig;)Ljava/lang/String;
+	public final fun stop ()V
+}
+
 public final class com/pilldev/zenith/data/preferences/AppPreferencesSerializer : androidx/datastore/core/okio/OkioSerializer {
 	public static final field INSTANCE Lcom/pilldev/zenith/data/preferences/AppPreferencesSerializer;
 	public fun getDefaultValue ()Lcom/pilldev/zenith/domain/model/AppPreferences;
@@ -2757,8 +2763,8 @@ public final class com/pilldev/zenith/data/usecase/anime/DefaultCheckAnimeUpdate
 }
 
 public final class com/pilldev/zenith/data/usecase/player/DefaultResolveEpisodeUrlUseCase : com/pilldev/zenith/domain/usecase/player/ResolveEpisodeUrlUseCase {
-	public fun <init> (Lcom/pilldev/zenith/domain/repository/AnimeRepository;Lcom/pilldev/zenith/domain/repository/TorrentClient;Lcom/pilldev/zenith/domain/repository/AppDispatchers;Lio/ktor/client/HttpClient;Lcom/pilldev/zenith/domain/repository/ProviderRegistry;Lcom/pilldev/zenith/provider/StreamExtractorRegistry;)V
-	public synthetic fun <init> (Lcom/pilldev/zenith/domain/repository/AnimeRepository;Lcom/pilldev/zenith/domain/repository/TorrentClient;Lcom/pilldev/zenith/domain/repository/AppDispatchers;Lio/ktor/client/HttpClient;Lcom/pilldev/zenith/domain/repository/ProviderRegistry;Lcom/pilldev/zenith/provider/StreamExtractorRegistry;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Lcom/pilldev/zenith/domain/repository/AnimeRepository;Lcom/pilldev/zenith/domain/repository/TorrentClient;Lcom/pilldev/zenith/domain/repository/AppDispatchers;Lio/ktor/client/HttpClient;Lcom/pilldev/zenith/domain/repository/ProviderRegistry;Lcom/pilldev/zenith/provider/StreamExtractorRegistry;Lcom/pilldev/zenith/data/player/DynamicStreamProxy;)V
+	public synthetic fun <init> (Lcom/pilldev/zenith/domain/repository/AnimeRepository;Lcom/pilldev/zenith/domain/repository/TorrentClient;Lcom/pilldev/zenith/domain/repository/AppDispatchers;Lio/ktor/client/HttpClient;Lcom/pilldev/zenith/domain/repository/ProviderRegistry;Lcom/pilldev/zenith/provider/StreamExtractorRegistry;Lcom/pilldev/zenith/data/player/DynamicStreamProxy;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun invoke-9o-Kysk (Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
@@ -2808,7 +2814,7 @@ public final class com/pilldev/zenith/di/SharedDataComponent$DefaultImpls {
 	public static fun provideProviderSettingsRepository (Lcom/pilldev/zenith/di/SharedDataComponent;Lcom/pilldev/zenith/data/repository/DefaultProviderSettingsRepository;)Lcom/pilldev/zenith/domain/repository/ProviderSettingsRepository;
 	public static fun provideQuickJsRuntimePool (Lcom/pilldev/zenith/di/SharedDataComponent;Lcom/pilldev/zenith/domain/repository/AppDispatchers;Lkotlinx/coroutines/CoroutineScope;)Lcom/pilldev/zenith/data/quickjs/QuickJsRuntimePool;
 	public static fun provideReportExportRepository (Lcom/pilldev/zenith/di/SharedDataComponent;Lcom/pilldev/zenith/data/repository/DefaultReportExportRepositoryImpl;)Lcom/pilldev/zenith/domain/repository/ReportExportRepository;
-	public static fun provideResolveEpisodeUrlUseCase (Lcom/pilldev/zenith/di/SharedDataComponent;Lcom/pilldev/zenith/domain/repository/AnimeRepository;Lcom/pilldev/zenith/domain/repository/TorrentClient;Lcom/pilldev/zenith/domain/repository/AppDispatchers;Lio/ktor/client/HttpClient;Lcom/pilldev/zenith/domain/repository/ProviderRegistry;Lcom/pilldev/zenith/provider/StreamExtractorRegistry;)Lcom/pilldev/zenith/domain/usecase/player/ResolveEpisodeUrlUseCase;
+	public static fun provideResolveEpisodeUrlUseCase (Lcom/pilldev/zenith/di/SharedDataComponent;Lcom/pilldev/zenith/domain/repository/AnimeRepository;Lcom/pilldev/zenith/domain/repository/TorrentClient;Lcom/pilldev/zenith/domain/repository/AppDispatchers;Lio/ktor/client/HttpClient;Lcom/pilldev/zenith/domain/repository/ProviderRegistry;Lcom/pilldev/zenith/provider/StreamExtractorRegistry;Lcom/pilldev/zenith/data/player/DynamicStreamProxy;)Lcom/pilldev/zenith/domain/usecase/player/ResolveEpisodeUrlUseCase;
 	public static fun provideSourceSettingsRepository (Lcom/pilldev/zenith/di/SharedDataComponent;Lcom/pilldev/zenith/domain/repository/PlayerSettingsRepository;)Lcom/pilldev/zenith/domain/repository/SourceSettingsRepository;
 	public static fun provideStreamExtractorRegistry (Lcom/pilldev/zenith/di/SharedDataComponent;)Lcom/pilldev/zenith/provider/StreamExtractorRegistry;
 	public static fun provideStreamProxy (Lcom/pilldev/zenith/di/SharedDataComponent;Lcom/pilldev/zenith/domain/repository/AppDispatchers;)Lcom/pilldev/zenith/data/torrent/proxy/StreamProxy;
@@ -2887,7 +2893,7 @@ public abstract interface class com/pilldev/zenith/di/SharedRepositoriesComponen
 	public fun provideProviderSettingsRepository (Lcom/pilldev/zenith/data/repository/DefaultProviderSettingsRepository;)Lcom/pilldev/zenith/domain/repository/ProviderSettingsRepository;
 	public fun provideQuickJsRuntimePool (Lcom/pilldev/zenith/domain/repository/AppDispatchers;Lkotlinx/coroutines/CoroutineScope;)Lcom/pilldev/zenith/data/quickjs/QuickJsRuntimePool;
 	public fun provideReportExportRepository (Lcom/pilldev/zenith/data/repository/DefaultReportExportRepositoryImpl;)Lcom/pilldev/zenith/domain/repository/ReportExportRepository;
-	public fun provideResolveEpisodeUrlUseCase (Lcom/pilldev/zenith/domain/repository/AnimeRepository;Lcom/pilldev/zenith/domain/repository/TorrentClient;Lcom/pilldev/zenith/domain/repository/AppDispatchers;Lio/ktor/client/HttpClient;Lcom/pilldev/zenith/domain/repository/ProviderRegistry;Lcom/pilldev/zenith/provider/StreamExtractorRegistry;)Lcom/pilldev/zenith/domain/usecase/player/ResolveEpisodeUrlUseCase;
+	public fun provideResolveEpisodeUrlUseCase (Lcom/pilldev/zenith/domain/repository/AnimeRepository;Lcom/pilldev/zenith/domain/repository/TorrentClient;Lcom/pilldev/zenith/domain/repository/AppDispatchers;Lio/ktor/client/HttpClient;Lcom/pilldev/zenith/domain/repository/ProviderRegistry;Lcom/pilldev/zenith/provider/StreamExtractorRegistry;Lcom/pilldev/zenith/data/player/DynamicStreamProxy;)Lcom/pilldev/zenith/domain/usecase/player/ResolveEpisodeUrlUseCase;
 	public fun provideSourceSettingsRepository (Lcom/pilldev/zenith/domain/repository/PlayerSettingsRepository;)Lcom/pilldev/zenith/domain/repository/SourceSettingsRepository;
 	public fun provideStreamExtractorRegistry ()Lcom/pilldev/zenith/provider/StreamExtractorRegistry;
 	public fun provideSubtitleRepository (Lcom/pilldev/zenith/data/subtitles/CompositeSubtitleRepository;)Lcom/pilldev/zenith/domain/repository/SubtitleRepository;
@@ -2934,7 +2940,7 @@ public final class com/pilldev/zenith/di/SharedRepositoriesComponent$DefaultImpl
 	public static fun provideProviderSettingsRepository (Lcom/pilldev/zenith/di/SharedRepositoriesComponent;Lcom/pilldev/zenith/data/repository/DefaultProviderSettingsRepository;)Lcom/pilldev/zenith/domain/repository/ProviderSettingsRepository;
 	public static fun provideQuickJsRuntimePool (Lcom/pilldev/zenith/di/SharedRepositoriesComponent;Lcom/pilldev/zenith/domain/repository/AppDispatchers;Lkotlinx/coroutines/CoroutineScope;)Lcom/pilldev/zenith/data/quickjs/QuickJsRuntimePool;
 	public static fun provideReportExportRepository (Lcom/pilldev/zenith/di/SharedRepositoriesComponent;Lcom/pilldev/zenith/data/repository/DefaultReportExportRepositoryImpl;)Lcom/pilldev/zenith/domain/repository/ReportExportRepository;
-	public static fun provideResolveEpisodeUrlUseCase (Lcom/pilldev/zenith/di/SharedRepositoriesComponent;Lcom/pilldev/zenith/domain/repository/AnimeRepository;Lcom/pilldev/zenith/domain/repository/TorrentClient;Lcom/pilldev/zenith/domain/repository/AppDispatchers;Lio/ktor/client/HttpClient;Lcom/pilldev/zenith/domain/repository/ProviderRegistry;Lcom/pilldev/zenith/provider/StreamExtractorRegistry;)Lcom/pilldev/zenith/domain/usecase/player/ResolveEpisodeUrlUseCase;
+	public static fun provideResolveEpisodeUrlUseCase (Lcom/pilldev/zenith/di/SharedRepositoriesComponent;Lcom/pilldev/zenith/domain/repository/AnimeRepository;Lcom/pilldev/zenith/domain/repository/TorrentClient;Lcom/pilldev/zenith/domain/repository/AppDispatchers;Lio/ktor/client/HttpClient;Lcom/pilldev/zenith/domain/repository/ProviderRegistry;Lcom/pilldev/zenith/provider/StreamExtractorRegistry;Lcom/pilldev/zenith/data/player/DynamicStreamProxy;)Lcom/pilldev/zenith/domain/usecase/player/ResolveEpisodeUrlUseCase;
 	public static fun provideSourceSettingsRepository (Lcom/pilldev/zenith/di/SharedRepositoriesComponent;Lcom/pilldev/zenith/domain/repository/PlayerSettingsRepository;)Lcom/pilldev/zenith/domain/repository/SourceSettingsRepository;
 	public static fun provideStreamExtractorRegistry (Lcom/pilldev/zenith/di/SharedRepositoriesComponent;)Lcom/pilldev/zenith/provider/StreamExtractorRegistry;
 	public static fun provideSubtitleRepository (Lcom/pilldev/zenith/di/SharedRepositoriesComponent;Lcom/pilldev/zenith/data/subtitles/CompositeSubtitleRepository;)Lcom/pilldev/zenith/domain/repository/SubtitleRepository;

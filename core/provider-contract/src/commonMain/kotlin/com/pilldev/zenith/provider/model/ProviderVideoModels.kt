@@ -12,6 +12,24 @@ public enum class ProviderTranslationType {
 }
 
 @Serializable
+public data class StreamHeaderUpdateRule(
+    val jsonPath: String,
+    val headerName: String,
+    val headerPrefix: String? = null,
+)
+
+@Serializable
+public data class StreamSessionConfig(
+    val wsUrl: String? = null,
+    val wsHeaders: Map<String, String> = emptyMap(),
+    val wsInitMessages: List<String> = emptyList(),
+    val wsHeartbeatMs: Long? = null,
+    val wsHeartbeatTemplate: String? = null,
+    val wsHeaderUpdates: List<StreamHeaderUpdateRule> = emptyList(),
+    val useLocalProxy: Boolean = false,
+)
+
+@Serializable
 public data class ProviderMediaStream(
     val url: String,
     val quality: String? = null,
@@ -21,6 +39,7 @@ public data class ProviderMediaStream(
     val videoCodec: String? = null,
     val audioCodec: String? = null,
     val subtitles: List<ProviderSubtitle> = emptyList(),
+    val session: StreamSessionConfig? = null,
 )
 
 @Serializable

@@ -2,6 +2,7 @@ package com.pilldev.zenith.data.usecase.player
 
 import co.touchlab.kermit.Logger
 import com.pilldev.zenith.data.network.NetworkErrorExplainer
+import com.pilldev.zenith.data.player.DynamicStreamProxy
 import com.pilldev.zenith.domain.model.ResolutionResult
 import com.pilldev.zenith.domain.model.parseQualityRank
 import com.pilldev.zenith.domain.repository.AnimeRepository
@@ -38,6 +39,7 @@ public class DefaultResolveEpisodeUrlUseCase(
     private val httpClient: HttpClient,
     private val providerRegistry: ProviderRegistry? = null,
     private val streamExtractorRegistry: StreamExtractorRegistry? = null,
+    private val dynamicStreamProxy: DynamicStreamProxy? = null,
 ) : ResolveEpisodeUrlUseCase {
     private val logger = Logger.withTag("ZenithResolver")
     private val cacheMutex = Mutex()
@@ -110,6 +112,18 @@ public class DefaultResolveEpisodeUrlUseCase(
                             bestStream.url.contains(".mpd") ||
                             bestStream.url.startsWith("file://")
                         if (isDirect) {
+                            val session = bestStream.session
+                            val needsProxy = session != null && (session.useLocalProxy || !session.wsUrl.isNullOrBlank())
+                            if (needsProxy && dynamicStreamProxy != null) {
+                                val proxiedUrl = dynamicStreamProxy.start(bestStream.url, bestStream.headers, session)
+                                return@withContext ResolutionResult.Success(
+                                    url = proxiedUrl,
+                                    qualities = mapOf((bestStream.quality ?: "Auto") to proxiedUrl),
+                                    headers = emptyMap(),
+                                    resolution = bestStream.quality,
+                                )
+                            }
+                            dynamicStreamProxy?.stop()
                             val qualitiesMap =
                                 sortedStreams
                                     .mapNotNull { s ->
@@ -153,6 +167,18 @@ public class DefaultResolveEpisodeUrlUseCase(
                             parseQualityRank(s.quality)
                         }
                         val best = sortedExtracted.first()
+                        val session = best.session
+                        val needsProxy = session != null && (session.useLocalProxy || !session.wsUrl.isNullOrBlank())
+                        if (needsProxy && dynamicStreamProxy != null) {
+                            val proxiedUrl = dynamicStreamProxy.start(best.url, best.headers, session)
+                            return@withContext ResolutionResult.Success(
+                                url = proxiedUrl,
+                                qualities = mapOf((best.quality ?: "Auto") to proxiedUrl),
+                                headers = emptyMap(),
+                                resolution = best.quality,
+                            )
+                        }
+                        dynamicStreamProxy?.stop()
                         val qualities: Map<String, String> = sortedExtracted
                             .mapNotNull { stream -> stream.quality?.let { q -> q to stream.url } }
                             .toMap()

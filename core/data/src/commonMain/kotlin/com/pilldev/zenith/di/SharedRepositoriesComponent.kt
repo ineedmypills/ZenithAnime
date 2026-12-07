@@ -13,6 +13,7 @@ import com.pilldev.zenith.data.local.dao.ZenithBookmarkDao
 import com.pilldev.zenith.data.local.dao.ZenithSettingsDao
 import com.pilldev.zenith.data.local.dao.ZenithWatchHistoryDao
 import com.pilldev.zenith.data.network.NetworkDiagnosticsManager
+import com.pilldev.zenith.data.player.DynamicStreamProxy
 import com.pilldev.zenith.data.quickjs.DefaultQuickJsRuntimePool
 import com.pilldev.zenith.data.quickjs.QuickJsRuntimePool
 import com.pilldev.zenith.data.repository.AnimeRepository
@@ -302,6 +303,7 @@ public interface SharedRepositoriesComponent {
         httpClient: HttpClient,
         providerRegistry: ProviderRegistry,
         streamExtractorRegistry: StreamExtractorRegistry,
+        dynamicStreamProxy: DynamicStreamProxy,
     ): ResolveEpisodeUrlUseCase =
         DefaultResolveEpisodeUrlUseCase(
             repository = repository,
@@ -310,6 +312,7 @@ public interface SharedRepositoriesComponent {
             httpClient = httpClient,
             providerRegistry = providerRegistry,
             streamExtractorRegistry = streamExtractorRegistry,
+            dynamicStreamProxy = dynamicStreamProxy,
         )
 
     @Provides
