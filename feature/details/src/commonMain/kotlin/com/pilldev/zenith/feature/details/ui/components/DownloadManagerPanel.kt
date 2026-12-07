@@ -152,6 +152,7 @@ public fun DownloadManagerPanel(
         overrideQualities: Map<String, String> = emptyMap(),
         skippedEpisodes: Set<String> = emptySet(),
     ) {
+        if (checkedEpisodes.isEmpty()) return
         DownloadStarter.executeDownloads(
             scope = scope,
             seasons = seasons,
@@ -242,6 +243,32 @@ public fun DownloadManagerPanel(
 
             Spacer(modifier = Modifier.height(16.dp))
 
+            val deviceCapabilities = com.pilldev.zenith.ui.compatibility.LocalDeviceCapabilities.current
+            val downloadCompat = remember(deviceCapabilities) {
+                com.pilldev.zenith.domain.model.OptionCompatibilityValidator.evaluate(
+                    optionId = com.pilldev.zenith.domain.model.AppOptionId.DOWNLOAD_START,
+                    capabilities = deviceCapabilities,
+                    providers = com.pilldev.zenith.domain.model.ProviderAvailability.NONE,
+                    input = com.pilldev.zenith.domain.model.OptionCompatibilityInput(),
+                )
+            }
+            val downloadAllowed = downloadCompat is com.pilldev.zenith.domain.model.OptionAvailability.Available
+            if (downloadCompat is com.pilldev.zenith.domain.model.OptionAvailability.Blocked) {
+                com.pilldev.zenith.ui.compatibility.OptionBlockNotice(
+                    availability = downloadCompat,
+                    modifier = Modifier.padding(bottom = 10.dp),
+                    testTag = "download_blocked_notice",
+                )
+            } else if (downloadCompat is com.pilldev.zenith.domain.model.OptionAvailability.Available &&
+                downloadCompat.advisories.isNotEmpty()
+            ) {
+                com.pilldev.zenith.ui.compatibility.OptionAdvisoryBanner(
+                    advisories = downloadCompat.advisories,
+                    modifier = Modifier.padding(bottom = 10.dp),
+                    testTag = "download_advisory_banner",
+                )
+            }
+
             DownloadManagerBulkBar(
                 seasons = seasons,
                 checkedEpisodes = checkedEpisodes,
@@ -252,7 +279,7 @@ public fun DownloadManagerPanel(
                     activeConflicts = it
                     showConflictDialog = true
                 },
-                startDownloads = { startDownloads() },
+                startDownloads = { if (downloadAllowed) startDownloads() },
                 primaryColor = primaryColor,
             )
 

@@ -1,5 +1,6 @@
 package com.pilldev.zenith.feature.player.player.mpv
 
+import com.pilldev.zenith.domain.model.InterpolationAvailabilityValidator
 import com.pilldev.zenith.domain.model.InterpolationEngine
 import com.pilldev.zenith.domain.model.MpvTemporalConfig
 import com.pilldev.zenith.domain.model.MpvTemporalTscale
@@ -252,8 +253,20 @@ internal object MpvOptions {
             addAll(options)
             add("hwdec" to hwdec(settings.decoderType.value, platform.isMobile))
             if (settings.mpvHighQualityScaling.value) addAll(scaling(true))
-            if (settings.activeInterpolationEngine.value != InterpolationEngine.OFF) {
-                addAll(interpolation(settings.activeInterpolationEngine.value, settings.mpvTemporalConfig.value))
+            val activeInterp = settings.activeInterpolationEngine.value
+            if (activeInterp != InterpolationEngine.OFF) {
+                val interpAvailability =
+                    InterpolationAvailabilityValidator.checkEngine(
+                        engine = activeInterp,
+                        decoderType = settings.decoderType.value,
+                        isMobile = platform.isMobile,
+                        vsStatus = settings.vapourSynthStatus.value,
+                        isVulkanHardwareSupported = platform.isVulkanHardwareSupported,
+                        isSoftwareRenderTier = platform.isSoftwareRenderTier,
+                    )
+                if (interpAvailability.isAvailable) {
+                    addAll(interpolation(activeInterp, settings.mpvTemporalConfig.value))
+                }
             }
             if (settings.mpvAntiRinging.value) addAll(antiRinging(true))
             val shaders = settings.defaultShaders.value

@@ -101,31 +101,43 @@ public fun HomeScreen(
         },
     ) { scaffoldPadding ->
         Box(modifier = Modifier.fillMaxSize()) {
-            if (state.isCatalogMissing) {
-                CatalogProviderMissingPlaceholder(
-                    onOpenStore = component::onOpenSettings,
-                    modifier = Modifier.fillMaxSize(),
-                    onOpenMedia = component::onOpenDirectMedia,
-                )
-            } else {
-                Crossfade(
-                    targetState = state.isLoading && state.heroAnime == null && state.seasonalAnime.isEmpty() && state.trendingAnime.isEmpty(),
-                    animationSpec = motion.defaultEffects(),
-                    modifier = Modifier.fillMaxSize(),
-                    label = "home_crossfade",
-                ) { isInitialLoading ->
-                    val isDataEmpty =
-                        state.heroAnime == null && state.seasonalAnime.isEmpty() && state.trendingAnime.isEmpty()
-                    if (isInitialLoading) {
+            val isInitialLoading =
+                state.isLoading && state.heroAnime == null && state.seasonalAnime.isEmpty() && state.trendingAnime.isEmpty()
+            val isDataEmpty =
+                state.heroAnime == null && state.seasonalAnime.isEmpty() && state.trendingAnime.isEmpty()
+            val homeDisplayMode =
+                when {
+                    state.isCatalogMissing -> 0
+                    isInitialLoading -> 1
+                    isDataEmpty -> 2
+                    else -> 3
+                }
+            Crossfade(
+                targetState = homeDisplayMode,
+                animationSpec = motion.defaultEffects(),
+                modifier = Modifier.fillMaxSize(),
+                label = "home_crossfade",
+            ) { mode ->
+                when (mode) {
+                    0 -> {
+                        CatalogProviderMissingPlaceholder(
+                            onOpenStore = component::onOpenSettings,
+                            modifier = Modifier.fillMaxSize(),
+                            onOpenMedia = component::onOpenDirectMedia,
+                        )
+                    }
+                    1 -> {
                         HomeScreenSkeleton(isLowPerf = isLowPerf)
-                    } else if (isDataEmpty) {
+                    }
+                    2 -> {
                         HomeEmptyOrErrorState(
                             error = state.error,
                             onRetry = { component.onIntent(HomeStore.Intent.LoadInitialData) },
                             onBrowseCatalog = component::onSearchClick,
                             modifier = Modifier.fillMaxSize().padding(bottom = 24.dp),
                         )
-                    } else {
+                    }
+                    else -> {
                         val gridState = rememberLazyGridState()
                         val shouldLoadMore =
                             remember {
@@ -147,9 +159,8 @@ public fun HomeScreen(
                                 }
                         }
 
-                        val isNavRail = rememberNavigationSuiteType() == NavigationSuiteType.NavigationRail
                         val bottomPadding by animateDpAsState(
-                            targetValue = if (isNavRail) 24.dp else 100.dp,
+                            targetValue = com.pilldev.zenith.ui.layout.zenithBottomContentPadding(),
                             animationSpec = motion.defaultSpatial(),
                             label = "home_grid_bottom_padding",
                         )

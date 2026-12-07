@@ -1,7 +1,6 @@
 package com.pilldev.zenith
 
 import com.pilldev.zenith.domain.model.DarkModeConfig
-import com.pilldev.zenith.domain.model.ThemeMode
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -9,18 +8,13 @@ import org.junit.Test
 
 class ThemeResolutionTest {
     @Test
-    fun resolveIsDarkTheme_zenithModeForcesDarkRegardlessOfConfigOrSystem() {
-        assertTrue(resolveIsDarkTheme(ThemeMode.ZENITH, DarkModeConfig.LIGHT, isSystemDark = false))
-        assertTrue(resolveIsDarkTheme(ThemeMode.ZENITH, DarkModeConfig.SYSTEM, isSystemDark = false))
-        assertTrue(resolveIsDarkTheme(ThemeMode.ZENITH, DarkModeConfig.DARK, isSystemDark = false))
-    }
-
-    @Test
-    fun resolveIsDarkTheme_standardAndExpressiveFollowDarkModeConfigAndSystem() {
-        assertTrue(resolveIsDarkTheme(ThemeMode.STANDARD, DarkModeConfig.DARK, isSystemDark = false))
-        assertFalse(resolveIsDarkTheme(ThemeMode.STANDARD, DarkModeConfig.LIGHT, isSystemDark = true))
-        assertTrue(resolveIsDarkTheme(ThemeMode.EXPRESSIVE, DarkModeConfig.SYSTEM, isSystemDark = true))
-        assertFalse(resolveIsDarkTheme(ThemeMode.EXPRESSIVE, DarkModeConfig.SYSTEM, isSystemDark = false))
+    fun resolveIsDarkTheme_followsDarkModeConfigAndSystem() {
+        assertTrue(resolveIsDarkTheme(DarkModeConfig.DARK, isSystemDark = false))
+        assertTrue(resolveIsDarkTheme(DarkModeConfig.DARK, isSystemDark = true))
+        assertFalse(resolveIsDarkTheme(DarkModeConfig.LIGHT, isSystemDark = true))
+        assertFalse(resolveIsDarkTheme(DarkModeConfig.LIGHT, isSystemDark = false))
+        assertTrue(resolveIsDarkTheme(DarkModeConfig.SYSTEM, isSystemDark = true))
+        assertFalse(resolveIsDarkTheme(DarkModeConfig.SYSTEM, isSystemDark = false))
     }
 
     @Test

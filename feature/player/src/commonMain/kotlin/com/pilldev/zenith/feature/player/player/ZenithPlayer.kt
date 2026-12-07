@@ -1,5 +1,7 @@
 package com.pilldev.zenith.feature.player.player
 
+import com.pilldev.zenith.domain.model.InterpolationAvailability
+import com.pilldev.zenith.domain.model.ShaderAvailability
 import com.pilldev.zenith.feature.player.player.mpv.MpvLogEntry
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -48,6 +50,9 @@ public interface ZenithPlayer {
     public val availableShaders: List<String>
     public val activeShaders: StateFlow<List<String>>
     public val isAnime4KBlocked: StateFlow<Boolean>
+    public val shaderConflict: StateFlow<ShaderAvailability?> get() = MutableStateFlow(null)
+    public val interpolationConflict: StateFlow<InterpolationAvailability?> get() = MutableStateFlow(null)
+    public val isSoftwareRenderTier: StateFlow<Boolean> get() = MutableStateFlow(false)
     public val ambientColors: StateFlow<List<androidx.compose.ui.graphics.Color>>
     public val ambientImage: StateFlow<androidx.compose.ui.graphics.ImageBitmap?>
         get() = kotlinx.coroutines.flow.MutableStateFlow(null)

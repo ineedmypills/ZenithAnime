@@ -91,6 +91,15 @@ android {
         }
     }
 
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
+            isUniversalApk = false
+        }
+    }
+
     lint {
         checkReleaseBuilds = false
         abortOnError = false
@@ -115,7 +124,7 @@ dependencies {
     implementation(project(path = ":core:data"))
     implementation(project(path = ":core:ui"))
     implementation(project(path = ":core:di"))
-    implementation(libs.zenith.provider.sdk)
+    implementation(project(path = ":core:provider-contract"))
     implementation(project(path = ":feature:onboarding"))
     implementation(project(path = ":feature:home"))
     implementation(project(path = ":feature:bookmarks"))

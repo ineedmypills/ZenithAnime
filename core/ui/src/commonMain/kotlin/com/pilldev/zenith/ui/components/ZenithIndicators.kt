@@ -3,7 +3,7 @@ package com.pilldev.zenith.ui.components
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
@@ -33,8 +33,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import com.pilldev.zenith.ui.theme.LocalEmphasizedTypography
+import com.pilldev.zenith.ui.theme.LocalIsLowPerf
+import com.pilldev.zenith.ui.theme.zenithMotion
 import org.jetbrains.compose.resources.stringResource
 import zenith.core.ui.generated.resources.Res
 import zenith.core.ui.generated.resources.rate_limit_cooldown_generic
@@ -48,14 +51,20 @@ fun ZenithBadge(
     containerColor: Color = MaterialTheme.colorScheme.primaryContainer,
     contentColor: Color = MaterialTheme.colorScheme.onPrimaryContainer,
 ) {
+    val motion = MaterialTheme.zenithMotion
+    val reduceMotion = LocalIsLowPerf.current || motion.isReducedMotion
+    val colorSpec = if (reduceMotion) snap() else motion.fastEffects<Color>()
+    val fadeSpec = if (reduceMotion) snap() else motion.fastEffects<Float>()
+    val slideSpec = if (reduceMotion) snap() else motion.fastSpatial<IntOffset>()
+
     val animatedContainerColor by animateColorAsState(
         targetValue = containerColor,
-        animationSpec = spring(dampingRatio = 1.0f, stiffness = 1600f),
+        animationSpec = colorSpec,
         label = "BadgeContainerColor",
     )
     val animatedContentColor by animateColorAsState(
         targetValue = contentColor,
-        animationSpec = spring(dampingRatio = 1.0f, stiffness = 1600f),
+        animationSpec = colorSpec,
         label = "BadgeContentColor",
     )
 
@@ -76,16 +85,19 @@ fun ZenithBadge(
             AnimatedContent(
                 targetState = text,
                 transitionSpec = {
-                    (slideInVertically(spring(dampingRatio = 0.8f, stiffness = 380f)) { it / 2 } + fadeIn(spring(dampingRatio = 1.0f, stiffness = 1600f)))
-                        .togetherWith(slideOutVertically(spring(dampingRatio = 0.8f, stiffness = 380f)) { -it / 2 } + fadeOut(spring(dampingRatio = 1.0f, stiffness = 1600f)))
-                        .using(SizeTransform(clip = false))
+                    if (reduceMotion) {
+                        fadeIn(fadeSpec) togetherWith fadeOut(fadeSpec)
+                    } else {
+                        (slideInVertically(slideSpec) { it / 2 } + fadeIn(fadeSpec))
+                            .togetherWith(slideOutVertically(slideSpec) { -it / 2 } + fadeOut(fadeSpec))
+                            .using(SizeTransform(clip = false))
+                    }
                 },
                 label = "BadgeTextTransition",
             ) { targetText ->
                 Text(
                     text = targetText,
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold,
+                    style = LocalEmphasizedTypography.current.labelSmall,
                     color = animatedContentColor,
                 )
             }
@@ -98,23 +110,29 @@ fun ZenithInfoPlaque(
     text: String,
     modifier: Modifier = Modifier,
     icon: ImageVector = Icons.Outlined.Info,
-    containerColor: Color = MaterialTheme.colorScheme.primary.copy(alpha = 0.05f),
+    containerColor: Color = MaterialTheme.colorScheme.surfaceContainer,
     contentColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
     iconColor: Color = MaterialTheme.colorScheme.primary,
 ) {
+    val motion = MaterialTheme.zenithMotion
+    val reduceMotion = LocalIsLowPerf.current || motion.isReducedMotion
+    val colorSpec = if (reduceMotion) snap() else motion.defaultEffects<Color>()
+    val fadeSpec = if (reduceMotion) snap() else motion.defaultEffects<Float>()
+    val slideSpec = if (reduceMotion) snap() else motion.defaultSpatial<IntOffset>()
+
     val animatedContainerColor by animateColorAsState(
         targetValue = containerColor,
-        animationSpec = spring(dampingRatio = 1.0f, stiffness = 1600f),
+        animationSpec = colorSpec,
         label = "PlaqueContainerColor",
     )
     val animatedContentColor by animateColorAsState(
         targetValue = contentColor,
-        animationSpec = spring(dampingRatio = 1.0f, stiffness = 1600f),
+        animationSpec = colorSpec,
         label = "PlaqueContentColor",
     )
     val animatedIconColor by animateColorAsState(
         targetValue = iconColor,
-        animationSpec = spring(dampingRatio = 1.0f, stiffness = 1600f),
+        animationSpec = colorSpec,
         label = "PlaqueIconColor",
     )
 
@@ -140,17 +158,20 @@ fun ZenithInfoPlaque(
             AnimatedContent(
                 targetState = text,
                 transitionSpec = {
-                    (slideInVertically(spring(dampingRatio = 0.8f, stiffness = 380f)) { it / 2 } + fadeIn(spring(dampingRatio = 1.0f, stiffness = 1600f)))
-                        .togetherWith(slideOutVertically(spring(dampingRatio = 0.8f, stiffness = 380f)) { -it / 2 } + fadeOut(spring(dampingRatio = 1.0f, stiffness = 1600f)))
-                        .using(SizeTransform(clip = false))
+                    if (reduceMotion) {
+                        fadeIn(fadeSpec) togetherWith fadeOut(fadeSpec)
+                    } else {
+                        (slideInVertically(slideSpec) { it / 2 } + fadeIn(fadeSpec))
+                            .togetherWith(slideOutVertically(slideSpec) { -it / 2 } + fadeOut(fadeSpec))
+                            .using(SizeTransform(clip = false))
+                    }
                 },
                 label = "PlaqueTextTransition",
             ) { targetText ->
                 Text(
                     text = targetText,
-                    style = MaterialTheme.typography.bodySmall,
+                    style = LocalEmphasizedTypography.current.bodySmall,
                     color = animatedContentColor,
-                    fontWeight = FontWeight.Medium,
                 )
             }
         }
@@ -163,14 +184,20 @@ fun ZenithRateLimitCountdownIndicator(
     modifier: Modifier = Modifier,
     providerName: String? = null,
 ) {
+    val motion = MaterialTheme.zenithMotion
+    val reduceMotion = LocalIsLowPerf.current || motion.isReducedMotion
+    val colorSpec = if (reduceMotion) snap() else motion.defaultEffects<Color>()
+    val fadeSpec = if (reduceMotion) snap() else motion.fastEffects<Float>()
+    val slideSpec = if (reduceMotion) snap() else motion.fastSpatial<IntOffset>()
+
     val animatedContainerColor by animateColorAsState(
         targetValue = MaterialTheme.colorScheme.errorContainer,
-        animationSpec = spring(dampingRatio = 1.0f, stiffness = 1600f),
+        animationSpec = colorSpec,
         label = "RateLimitCountdownContainerColor",
     )
     val animatedContentColor by animateColorAsState(
         targetValue = MaterialTheme.colorScheme.onErrorContainer,
-        animationSpec = spring(dampingRatio = 1.0f, stiffness = 1600f),
+        animationSpec = colorSpec,
         label = "RateLimitCountdownContentColor",
     )
 
@@ -200,17 +227,20 @@ fun ZenithRateLimitCountdownIndicator(
             AnimatedContent(
                 targetState = text,
                 transitionSpec = {
-                    (slideInVertically(spring(dampingRatio = 0.8f, stiffness = 380f)) { it / 2 } + fadeIn(spring(dampingRatio = 1.0f, stiffness = 1600f)))
-                        .togetherWith(slideOutVertically(spring(dampingRatio = 0.8f, stiffness = 380f)) { -it / 2 } + fadeOut(spring(dampingRatio = 1.0f, stiffness = 1600f)))
-                        .using(SizeTransform(clip = false))
+                    if (reduceMotion) {
+                        fadeIn(fadeSpec) togetherWith fadeOut(fadeSpec)
+                    } else {
+                        (slideInVertically(slideSpec) { it / 2 } + fadeIn(fadeSpec))
+                            .togetherWith(slideOutVertically(slideSpec) { -it / 2 } + fadeOut(fadeSpec))
+                            .using(SizeTransform(clip = false))
+                    }
                 },
                 label = "RateLimitCountdownTextTransition",
             ) { targetText ->
                 Text(
                     text = targetText,
-                    style = MaterialTheme.typography.bodySmall,
+                    style = LocalEmphasizedTypography.current.bodySmall,
                     color = animatedContentColor,
-                    fontWeight = FontWeight.Medium,
                 )
             }
         }

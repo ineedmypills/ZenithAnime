@@ -216,21 +216,25 @@ public abstract interface class com/pilldev/zenith/feature/search/store/SearchSt
 public final class com/pilldev/zenith/feature/search/store/SearchStore$State {
 	public static final field $stable I
 	public fun <init> ()V
-	public fun <init> (Lkotlinx/collections/immutable/ImmutableList;Lkotlinx/collections/immutable/ImmutableMap;ZLcom/pilldev/zenith/feature/search/SearchFilters;Ljava/lang/String;Ljava/lang/String;ZZZLjava/lang/String;)V
-	public synthetic fun <init> (Lkotlinx/collections/immutable/ImmutableList;Lkotlinx/collections/immutable/ImmutableMap;ZLcom/pilldev/zenith/feature/search/SearchFilters;Ljava/lang/String;Ljava/lang/String;ZZZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Lkotlinx/collections/immutable/ImmutableList;Lkotlinx/collections/immutable/ImmutableMap;ZLcom/pilldev/zenith/feature/search/SearchFilters;Ljava/lang/String;Ljava/lang/String;ZLkotlinx/collections/immutable/ImmutableList;Lcom/pilldev/zenith/provider/model/CatalogContentPolicy;ZZLjava/lang/String;)V
+	public synthetic fun <init> (Lkotlinx/collections/immutable/ImmutableList;Lkotlinx/collections/immutable/ImmutableMap;ZLcom/pilldev/zenith/feature/search/SearchFilters;Ljava/lang/String;Ljava/lang/String;ZLkotlinx/collections/immutable/ImmutableList;Lcom/pilldev/zenith/provider/model/CatalogContentPolicy;ZZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Lkotlinx/collections/immutable/ImmutableList;
-	public final fun component10 ()Ljava/lang/String;
+	public final fun component10 ()Z
+	public final fun component11 ()Z
+	public final fun component12 ()Ljava/lang/String;
 	public final fun component2 ()Lkotlinx/collections/immutable/ImmutableMap;
 	public final fun component3 ()Z
 	public final fun component4 ()Lcom/pilldev/zenith/feature/search/SearchFilters;
 	public final fun component5 ()Ljava/lang/String;
 	public final fun component6 ()Ljava/lang/String;
 	public final fun component7 ()Z
-	public final fun component8 ()Z
-	public final fun component9 ()Z
-	public final fun copy (Lkotlinx/collections/immutable/ImmutableList;Lkotlinx/collections/immutable/ImmutableMap;ZLcom/pilldev/zenith/feature/search/SearchFilters;Ljava/lang/String;Ljava/lang/String;ZZZLjava/lang/String;)Lcom/pilldev/zenith/feature/search/store/SearchStore$State;
-	public static synthetic fun copy$default (Lcom/pilldev/zenith/feature/search/store/SearchStore$State;Lkotlinx/collections/immutable/ImmutableList;Lkotlinx/collections/immutable/ImmutableMap;ZLcom/pilldev/zenith/feature/search/SearchFilters;Ljava/lang/String;Ljava/lang/String;ZZZLjava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/feature/search/store/SearchStore$State;
+	public final fun component8 ()Lkotlinx/collections/immutable/ImmutableList;
+	public final fun component9 ()Lcom/pilldev/zenith/provider/model/CatalogContentPolicy;
+	public final fun copy (Lkotlinx/collections/immutable/ImmutableList;Lkotlinx/collections/immutable/ImmutableMap;ZLcom/pilldev/zenith/feature/search/SearchFilters;Ljava/lang/String;Ljava/lang/String;ZLkotlinx/collections/immutable/ImmutableList;Lcom/pilldev/zenith/provider/model/CatalogContentPolicy;ZZLjava/lang/String;)Lcom/pilldev/zenith/feature/search/store/SearchStore$State;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/feature/search/store/SearchStore$State;Lkotlinx/collections/immutable/ImmutableList;Lkotlinx/collections/immutable/ImmutableMap;ZLcom/pilldev/zenith/feature/search/SearchFilters;Ljava/lang/String;Ljava/lang/String;ZLkotlinx/collections/immutable/ImmutableList;Lcom/pilldev/zenith/provider/model/CatalogContentPolicy;ZZLjava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/feature/search/store/SearchStore$State;
 	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCatalogContentPolicy ()Lcom/pilldev/zenith/provider/model/CatalogContentPolicy;
+	public final fun getCatalogFilters ()Lkotlinx/collections/immutable/ImmutableList;
 	public final fun getError ()Ljava/lang/String;
 	public final fun getFilters ()Lcom/pilldev/zenith/feature/search/SearchFilters;
 	public final fun getHasSearched ()Z

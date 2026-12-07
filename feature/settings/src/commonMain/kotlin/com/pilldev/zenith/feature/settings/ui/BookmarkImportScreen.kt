@@ -116,7 +116,7 @@ public fun BookmarkImportScreen(
                     start = widthSizeClass.horizontalMargin,
                     top = 16.dp,
                     end = widthSizeClass.horizontalMargin,
-                    bottom = if (isNavRail) 24.dp else 100.dp,
+                    bottom = com.pilldev.zenith.ui.layout.zenithBottomContentPadding(),
                 ),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
@@ -147,7 +147,7 @@ public fun BookmarkImportScreen(
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp),
                     )
-                    ZenithGlassCard(systemStatusManager = null) {
+                    ZenithGlassCard {
                         Column(
                             modifier = Modifier.padding(16.dp),
                             verticalArrangement = Arrangement.spacedBy(12.dp),

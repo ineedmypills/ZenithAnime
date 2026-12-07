@@ -30,7 +30,7 @@ public data class SettingsDto(
     val filterGarbagePlayers: Boolean = true,
     val userAgent: String = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
     val isLegalAccepted: Boolean = false,
-    val maxRating: String = "pg_13",
+    val maxRating: String = "r_plus",
     val showHentai: Boolean = false,
     val isAdultConfirmed: Boolean = false,
     val playerHorizontalOnly: Boolean = true,

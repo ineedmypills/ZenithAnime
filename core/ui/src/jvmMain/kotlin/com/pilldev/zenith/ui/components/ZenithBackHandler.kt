@@ -9,3 +9,9 @@ public actual fun ZenithBackHandler(
 ) {
     // Desktop JVM does not have system touch back events
 }
+
+@Composable
+public actual fun rememberZenithPredictiveBackState(
+    enabled: Boolean,
+    onBackCompleted: () -> Unit,
+): PredictiveBackState = PredictiveBackState()

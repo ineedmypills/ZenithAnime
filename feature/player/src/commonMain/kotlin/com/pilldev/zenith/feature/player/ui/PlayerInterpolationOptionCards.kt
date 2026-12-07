@@ -148,24 +148,6 @@ internal fun MpvTemporalOptionsCard(
                     onCheckedChange = null,
                 )
             }
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            val antiringText = stringResource(
-                Res.string.interpolation_tscale_antiring_title,
-                (config.tscaleAntiring * 100).toInt().toString() + "%",
-            )
-            Text(
-                text = antiringText,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Slider(
-                value = config.tscaleAntiring,
-                onValueChange = { onConfigChanged(config.copy(tscaleAntiring = it)) },
-                valueRange = 0.0f..1.0f,
-                modifier = Modifier.fillMaxWidth(),
-            )
         }
     }
 }

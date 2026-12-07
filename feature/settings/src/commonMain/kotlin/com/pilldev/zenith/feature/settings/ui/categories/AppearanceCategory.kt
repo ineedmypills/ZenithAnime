@@ -1,13 +1,8 @@
 package com.pilldev.zenith.feature.settings.ui.categories
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -37,6 +32,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -75,14 +71,13 @@ import zenith.core.ui.generated.resources.setting_blur
 import zenith.core.ui.generated.resources.setting_blur_cards
 import zenith.core.ui.generated.resources.setting_blur_cards_desc
 import zenith.core.ui.generated.resources.setting_blur_desc
-import zenith.core.ui.generated.resources.setting_blur_details
-import zenith.core.ui.generated.resources.setting_blur_details_desc
 import zenith.core.ui.generated.resources.setting_blur_panels
 import zenith.core.ui.generated.resources.setting_blur_panels_desc
 import zenith.core.ui.generated.resources.setting_blur_power_save
 import zenith.core.ui.generated.resources.setting_color_scheme
 import zenith.core.ui.generated.resources.settings_amoled_desc
 import zenith.core.ui.generated.resources.settings_amoled_title
+import zenith.core.ui.generated.resources.settings_amoled_zenith_recommended
 import zenith.core.ui.generated.resources.settings_immersive_desc
 import zenith.core.ui.generated.resources.settings_immersive_title
 import zenith.core.ui.generated.resources.settings_theme_mode
@@ -107,52 +102,103 @@ public fun AppearanceCategory(
     val isBlurEnabled by themeManager.isBlurEnabled.collectAsState()
     val isBlurPanels by themeManager.isBlurPanelsEnabled.collectAsState()
     val isBlurCards by themeManager.isBlurCardsEnabled.collectAsState()
-    val isBlurDetails by themeManager.isBlurDetailsEnabled.collectAsState()
     val isPowerSave by systemStatusManager.isPowerSaveMode.collectAsState()
     val isDarkThemeActive = LocalIsDarkTheme.current
+    val baseCapabilities = com.pilldev.zenith.ui.compatibility.LocalDeviceCapabilities.current
+    val deviceCapabilities = remember(baseCapabilities, isPowerSave) {
+        baseCapabilities.copy(isPowerSaveMode = isPowerSave || baseCapabilities.isPowerSaveMode)
+    }
+    val compatInput = remember(
+        currentThemeMode,
+        currentDarkConfig,
+        isDarkThemeActive,
+        isAmoled,
+        isImmersive,
+        isBlurEnabled,
+    ) {
+        com.pilldev.zenith.domain.model.OptionCompatibilityInput(
+            themeMode = currentThemeMode,
+            darkModeConfig = currentDarkConfig,
+            systemDarkTheme = isDarkThemeActive,
+            isAmoledEnabled = isAmoled,
+            isImmersiveEnabled = isImmersive,
+            isBlurEnabled = isBlurEnabled,
+        )
+    }
+    val effectiveSettings = remember(deviceCapabilities, compatInput) {
+        com.pilldev.zenith.domain.model.OptionCompatibilityValidator.computeEffectiveSettings(
+            capabilities = deviceCapabilities,
+            providers = com.pilldev.zenith.domain.model.ProviderAvailability.NONE,
+            input = compatInput,
+        )
+    }
+    val expressiveAvailability = remember(deviceCapabilities, compatInput) {
+        com.pilldev.zenith.domain.model.OptionCompatibilityValidator.evaluate(
+            optionId = com.pilldev.zenith.domain.model.AppOptionId.THEME_EXPRESSIVE,
+            capabilities = deviceCapabilities,
+            providers = com.pilldev.zenith.domain.model.ProviderAvailability.NONE,
+            input = compatInput,
+        )
+    }
+    val amoledAvailability = remember(deviceCapabilities, compatInput) {
+        com.pilldev.zenith.domain.model.OptionCompatibilityValidator.evaluate(
+            optionId = com.pilldev.zenith.domain.model.AppOptionId.AMOLED_DARK,
+            capabilities = deviceCapabilities,
+            providers = com.pilldev.zenith.domain.model.ProviderAvailability.NONE,
+            input = compatInput,
+        )
+    }
+    val immersiveAvailability = remember(deviceCapabilities, compatInput) {
+        com.pilldev.zenith.domain.model.OptionCompatibilityValidator.evaluate(
+            optionId = com.pilldev.zenith.domain.model.AppOptionId.IMMERSIVE_THEME,
+            capabilities = deviceCapabilities,
+            providers = com.pilldev.zenith.domain.model.ProviderAvailability.NONE,
+            input = compatInput,
+        )
+    }
+    val blurAvailability = remember(deviceCapabilities, compatInput) {
+        com.pilldev.zenith.domain.model.OptionCompatibilityValidator.evaluate(
+            optionId = com.pilldev.zenith.domain.model.AppOptionId.BLUR_GLASS,
+            capabilities = deviceCapabilities,
+            providers = com.pilldev.zenith.domain.model.ProviderAvailability.NONE,
+            input = compatInput,
+        )
+    }
+    val handleResolution: (com.pilldev.zenith.domain.model.OptionResolution) -> Unit = { res ->
+        if (res is com.pilldev.zenith.domain.model.OptionResolution.EnableDarkTheme) {
+            themeManager.setDarkModeConfig(DarkModeConfig.DARK)
+        }
+    }
     val widthSizeClass = LocalZenithWidthSizeClass.current
     val isNavRail = rememberNavigationSuiteType() == NavigationSuiteType.NavigationRail
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
     val bottomSpacerHeight by animateDpAsState(
-        targetValue = if (isNavRail) 24.dp else 100.dp,
+        targetValue = com.pilldev.zenith.ui.layout.zenithBottomContentPadding(),
         animationSpec = MaterialTheme.zenithMotion.defaultSpatial(),
         label = "appearance_bottom_spacer",
     )
 
     val isZenithMode = currentThemeMode == ThemeMode.ZENITH
-    val isExpressiveMode = currentThemeMode == ThemeMode.EXPRESSIVE
     val zenithName = stringResource(Res.string.theme_zenith)
     val materialName = stringResource(Res.string.theme_material)
     val standardName = stringResource(Res.string.theme_standard)
-    val currentThemeName =
-        when (currentThemeMode) {
-            ThemeMode.ZENITH -> zenithName
-            ThemeMode.EXPRESSIVE -> materialName
-            ThemeMode.STANDARD -> standardName
-        }
 
-    val darkConfigEnabled = !isZenithMode
-    val darkConfigAlpha by animateFloatAsState(
-        targetValue = if (darkConfigEnabled) 1f else 0.38f,
-        animationSpec = MaterialTheme.zenithMotion.fastEffects(),
-        label = "dark_config_alpha",
-    )
-
-    val amoledEnabled = !isZenithMode && isDarkThemeActive
+    val amoledEnabled = amoledAvailability is com.pilldev.zenith.domain.model.OptionAvailability.Available
     val amoledAlpha by animateFloatAsState(
         targetValue = if (amoledEnabled) 1f else 0.38f,
         animationSpec = MaterialTheme.zenithMotion.fastEffects(),
         label = "amoled_alpha",
     )
 
-    val immersiveEnabled = isExpressiveMode
+    val immersiveEnabled = immersiveAvailability is com.pilldev.zenith.domain.model.OptionAvailability.Available
     val immersiveAlpha by animateFloatAsState(
         targetValue = if (immersiveEnabled) 1f else 0.38f,
         animationSpec = MaterialTheme.zenithMotion.fastEffects(),
         label = "immersive_alpha",
     )
 
-    val blurChildrenEnabled = isBlurEnabled && !isPowerSave
+    val blurMasterEnabled = blurAvailability is com.pilldev.zenith.domain.model.OptionAvailability.Available
+    val blurChildrenEnabled = effectiveSettings.effectiveBlur && blurMasterEnabled
     val blurChildrenAlpha by animateFloatAsState(
         targetValue = if (blurChildrenEnabled) 1f else 0.38f,
         animationSpec = MaterialTheme.zenithMotion.fastEffects(),
@@ -224,14 +270,25 @@ public fun AppearanceCategory(
 
                         SettingsSegmentedButtonGroup(
                             options =
-                                listOf(
+                                listOfNotNull(
                                     ThemeMode.ZENITH to zenithName,
-                                    ThemeMode.EXPRESSIVE to materialName,
+                                    if (expressiveAvailability is com.pilldev.zenith.domain.model.OptionAvailability.Available) {
+                                        ThemeMode.EXPRESSIVE to materialName
+                                    } else {
+                                        null
+                                    },
                                     ThemeMode.STANDARD to standardName,
                                 ),
-                            selectedOption = currentThemeMode,
+                            selectedOption = effectiveSettings.effectiveThemeMode,
                             onOptionSelected = { themeManager.setThemeMode(it) },
                         )
+                        if (expressiveAvailability is com.pilldev.zenith.domain.model.OptionAvailability.Blocked) {
+                            Spacer(modifier = Modifier.height(8.dp))
+                            com.pilldev.zenith.ui.compatibility.OptionBlockNotice(
+                                availability = expressiveAvailability,
+                                testTag = "notice_theme_expressive",
+                            )
+                        }
 
                         Spacer(modifier = Modifier.height(12.dp))
 
@@ -255,22 +312,7 @@ public fun AppearanceCategory(
                                 ),
                             selectedOption = currentDarkConfig,
                             onOptionSelected = { themeManager.setDarkModeConfig(it) },
-                            isOptionEnabled = { darkConfigEnabled },
-                            modifier = Modifier.alpha(darkConfigAlpha),
                         )
-
-                        AnimatedVisibility(
-                            visible = !darkConfigEnabled,
-                            enter = fadeIn(motion.fastEffects()) + expandVertically(motion.defaultSpatial()),
-                            exit = fadeOut(motion.fastEffects()) + shrinkVertically(motion.defaultSpatial()),
-                        ) {
-                            Text(
-                                text = stringResource(Res.string.disabled_because_format, zenithName),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(top = 4.dp),
-                            )
-                        }
                     }
                 }
 
@@ -279,91 +321,103 @@ public fun AppearanceCategory(
                 ) {
                     val amoledShape = segmentedItemShape(0, 2)
                     Surface(
-                        modifier = Modifier.fillMaxWidth().alpha(amoledAlpha),
+                        modifier = Modifier.fillMaxWidth(),
                         shape = amoledShape,
                         color = MaterialTheme.colorScheme.surfaceContainerLow,
                     ) {
-                        ListItem(
-                            modifier =
-                                Modifier
-                                    .clip(amoledShape)
-                                    .zenithPointerHand(enabled = amoledEnabled)
-                                    .toggleable(
-                                        value = isAmoled,
+                        Column {
+                            ListItem(
+                                modifier =
+                                    Modifier
+                                        .alpha(amoledAlpha)
+                                        .clip(amoledShape)
+                                        .zenithPointerHand(enabled = amoledEnabled)
+                                        .toggleable(
+                                            value = effectiveSettings.effectiveAmoled,
+                                            enabled = amoledEnabled,
+                                            role = Role.Switch,
+                                            onValueChange = { themeManager.setAmoledMode(it) },
+                                        ),
+                                trailingContent = {
+                                    Switch(
+                                        checked = effectiveSettings.effectiveAmoled,
+                                        onCheckedChange = null,
                                         enabled = amoledEnabled,
-                                        role = Role.Switch,
-                                        onValueChange = { themeManager.setAmoledMode(it) },
-                                    ),
-                            trailingContent = {
-                                Switch(
-                                    checked = isAmoled,
-                                    onCheckedChange = null,
-                                    enabled = amoledEnabled,
+                                    )
+                                },
+                                supportingContent = {
+                                    val amoledDesc =
+                                        if (isZenithMode) {
+                                            stringResource(Res.string.settings_amoled_zenith_recommended)
+                                        } else {
+                                            stringResource(Res.string.settings_amoled_desc)
+                                        }
+                                    Text(
+                                        text = amoledDesc,
+                                        style = MaterialTheme.typography.bodySmall,
+                                    )
+                                },
+                                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                                headlineContent = {
+                                    Text(stringResource(Res.string.settings_amoled_title))
+                                },
+                            )
+                            if (amoledAvailability is com.pilldev.zenith.domain.model.OptionAvailability.Blocked) {
+                                com.pilldev.zenith.ui.compatibility.OptionBlockNotice(
+                                    availability = amoledAvailability,
+                                    onResolve = handleResolution,
+                                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
+                                    testTag = "notice_amoled",
                                 )
-                            },
-                            supportingContent = {
-                                val amoledReason =
-                                    when {
-                                        isZenithMode -> stringResource(Res.string.disabled_because_format, zenithName)
-                                        !isDarkThemeActive ->
-                                            stringResource(
-                                                Res.string.disabled_because_format,
-                                                stringResource(Res.string.color_light),
-                                            )
-                                        else -> stringResource(Res.string.settings_amoled_desc)
-                                    }
-                                Text(
-                                    text = amoledReason,
-                                    style = MaterialTheme.typography.bodySmall,
-                                )
-                            },
-                            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                            headlineContent = {
-                                Text(stringResource(Res.string.settings_amoled_title))
-                            },
-                        )
+                            }
+                        }
                     }
 
                     val immersiveShape = segmentedItemShape(1, 2)
                     Surface(
-                        modifier = Modifier.fillMaxWidth().alpha(immersiveAlpha),
+                        modifier = Modifier.fillMaxWidth(),
                         shape = immersiveShape,
                         color = MaterialTheme.colorScheme.surfaceContainerLow,
                     ) {
-                        ListItem(
-                            modifier =
-                                Modifier
-                                    .clip(immersiveShape)
-                                    .zenithPointerHand(enabled = immersiveEnabled)
-                                    .toggleable(
-                                        value = isImmersive,
+                        Column {
+                            ListItem(
+                                modifier =
+                                    Modifier
+                                        .alpha(immersiveAlpha)
+                                        .clip(immersiveShape)
+                                        .zenithPointerHand(enabled = immersiveEnabled)
+                                        .toggleable(
+                                            value = effectiveSettings.effectiveImmersive,
+                                            enabled = immersiveEnabled,
+                                            role = Role.Switch,
+                                            onValueChange = { themeManager.setImmersiveModeEnabled(it) },
+                                        ),
+                                trailingContent = {
+                                    Switch(
+                                        checked = effectiveSettings.effectiveImmersive,
+                                        onCheckedChange = null,
                                         enabled = immersiveEnabled,
-                                        role = Role.Switch,
-                                        onValueChange = { themeManager.setImmersiveModeEnabled(it) },
-                                    ),
-                            trailingContent = {
-                                Switch(
-                                    checked = isImmersive,
-                                    onCheckedChange = null,
-                                    enabled = immersiveEnabled,
+                                    )
+                                },
+                                supportingContent = {
+                                    Text(
+                                        text = stringResource(Res.string.settings_immersive_desc),
+                                        style = MaterialTheme.typography.bodySmall,
+                                    )
+                                },
+                                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                                headlineContent = {
+                                    Text(stringResource(Res.string.settings_immersive_title))
+                                },
+                            )
+                            if (immersiveAvailability is com.pilldev.zenith.domain.model.OptionAvailability.Blocked) {
+                                com.pilldev.zenith.ui.compatibility.OptionBlockNotice(
+                                    availability = immersiveAvailability,
+                                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
+                                    testTag = "notice_immersive",
                                 )
-                            },
-                            supportingContent = {
-                                Text(
-                                    text =
-                                        if (immersiveEnabled) {
-                                            stringResource(Res.string.settings_immersive_desc)
-                                        } else {
-                                            stringResource(Res.string.disabled_because_format, currentThemeName)
-                                        },
-                                    style = MaterialTheme.typography.bodySmall,
-                                )
-                            },
-                            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                            headlineContent = {
-                                Text(stringResource(Res.string.settings_immersive_title))
-                            },
-                        )
+                            }
+                        }
                     }
                 }
 
@@ -380,39 +434,27 @@ public fun AppearanceCategory(
                         text = stringResource(Res.string.setting_blur),
                     )
 
-                    val disabledReasonText =
-                        when {
-                            isPowerSave ->
-                                stringResource(
-                                    Res.string.disabled_because_format,
-                                    stringResource(Res.string.setting_blur_power_save),
-                                )
-                            !isBlurEnabled ->
-                                stringResource(
-                                    Res.string.disabled_because_format,
-                                    stringResource(Res.string.setting_blur),
-                                )
-                            else -> null
-                        }
+                    if (blurAvailability is com.pilldev.zenith.domain.model.OptionAvailability.Blocked) {
+                        com.pilldev.zenith.ui.compatibility.GroupBlockBanner(
+                            availability = blurAvailability,
+                            modifier = Modifier.padding(bottom = 8.dp),
+                            testTag = "notice_blur",
+                        )
+                    }
 
                     SettingsGroupCard {
                         SettingsToggleRow(
                             title = stringResource(Res.string.setting_blur),
-                            subtitle =
-                                if (isPowerSave) {
-                                    stringResource(Res.string.setting_blur_power_save)
-                                } else {
-                                    stringResource(Res.string.setting_blur_desc)
-                                },
+                            subtitle = stringResource(Res.string.setting_blur_desc),
                             icon = Icons.Outlined.BlurOn,
-                            checked = isBlurEnabled && !isPowerSave,
-                            enabled = !isPowerSave,
+                            checked = effectiveSettings.effectiveBlur,
+                            enabled = blurMasterEnabled,
                             onCheckedChange = { themeManager.setBlurEnabled(it) },
                         )
                         SettingsGroupDivider()
                         SettingsToggleRow(
                             title = stringResource(Res.string.setting_blur_panels),
-                            subtitle = disabledReasonText ?: stringResource(Res.string.setting_blur_panels_desc),
+                            subtitle = stringResource(Res.string.setting_blur_panels_desc),
                             checked = isBlurPanels,
                             enabled = blurChildrenEnabled,
                             onCheckedChange = { themeManager.setBlurPanelsEnabled(it) },
@@ -421,19 +463,10 @@ public fun AppearanceCategory(
                         SettingsGroupDivider()
                         SettingsToggleRow(
                             title = stringResource(Res.string.setting_blur_cards),
-                            subtitle = disabledReasonText ?: stringResource(Res.string.setting_blur_cards_desc),
+                            subtitle = stringResource(Res.string.setting_blur_cards_desc),
                             checked = isBlurCards,
                             enabled = blurChildrenEnabled,
                             onCheckedChange = { themeManager.setBlurCardsEnabled(it) },
-                            modifier = Modifier.alpha(blurChildrenAlpha),
-                        )
-                        SettingsGroupDivider()
-                        SettingsToggleRow(
-                            title = stringResource(Res.string.setting_blur_details),
-                            subtitle = disabledReasonText ?: stringResource(Res.string.setting_blur_details_desc),
-                            checked = isBlurDetails,
-                            enabled = blurChildrenEnabled,
-                            onCheckedChange = { themeManager.setBlurDetailsEnabled(it) },
                             modifier = Modifier.alpha(blurChildrenAlpha),
                         )
                     }

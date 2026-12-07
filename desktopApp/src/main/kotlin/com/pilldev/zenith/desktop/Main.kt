@@ -356,8 +356,22 @@ private fun DesktopWindowScope(
         val isBlurDetailsEnabled by themeManager.isBlurDetailsEnabled.collectAsState()
         val isDynamicIconColorEnabled by themeManager.isDynamicIconColorEnabled.collectAsState()
         val isLowPerf by component.systemStatusManager.isPowerSaveMode.collectAsState()
+        val isOfflineModeUserEnabled by component.playerSettingsManager.isOfflineMode.collectAsState()
+        val vsStatus by component.playerSettingsManager.vapourSynthStatus.collectAsState()
+        val hasMpv = remember { com.pilldev.zenith.feature.player.player.mpv.MpvDetector.getGuide().isInstalled }
+        val desktopCapabilities = com.pilldev.zenith.ui.compatibility.rememberPlatformDeviceCapabilities(
+            isPowerSaveMode = isLowPerf,
+            isOffline = isOfflineModeUserEnabled,
+            isOfflineModeUserEnabled = isOfflineModeUserEnabled,
+            hasMpvEngine = hasMpv,
+            hasVapourSynth = vsStatus.isVapourSynthInstalled,
+            vapourSynthMissingDetail = vsStatus.diagnosticMessage,
+        )
 
-        ZenithTheme(
+        CompositionLocalProvider(
+            com.pilldev.zenith.ui.compatibility.LocalDeviceCapabilities provides desktopCapabilities,
+        ) {
+            ZenithTheme(
             darkModeConfig = darkModeConfig,
             themeMode = currentThemeMode,
             amoledMode = isAmoled,
@@ -381,6 +395,7 @@ private fun DesktopWindowScope(
                     onToggleTheme = toggleTheme,
                 )
             }
+        }
         }
     }
 }

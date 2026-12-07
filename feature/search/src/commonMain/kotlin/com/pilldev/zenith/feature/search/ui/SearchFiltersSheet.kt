@@ -254,6 +254,29 @@ private fun SearchFiltersSheetContent(
         }
         Spacer(modifier = Modifier.height(16.dp))
 
+        val deviceCapabilities = com.pilldev.zenith.ui.compatibility.LocalDeviceCapabilities.current
+        if (deviceCapabilities.isOffline) {
+            com.pilldev.zenith.ui.compatibility.OptionBlockNotice(
+                availability = com.pilldev.zenith.domain.model.OptionAvailability.Blocked(
+                    reason = com.pilldev.zenith.domain.model.OptionBlockReason.OfflineActive,
+                ),
+                modifier = Modifier.padding(bottom = 12.dp),
+                testTag = "search_filters_offline_notice",
+            )
+        }
+        val unavailableGroup = state.catalogFilters.firstOrNull { !it.isAvailable }
+        if (unavailableGroup != null) {
+            com.pilldev.zenith.ui.compatibility.GroupBlockBanner(
+                availability = com.pilldev.zenith.domain.model.OptionAvailability.Blocked(
+                    reason = com.pilldev.zenith.domain.model.OptionBlockReason.ProviderPolicyUnsupported(
+                        unavailableGroup.unavailableReason,
+                    ),
+                ),
+                modifier = Modifier.padding(bottom = 12.dp),
+                testTag = "search_filters_provider_unavailable",
+            )
+        }
+
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),

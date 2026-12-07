@@ -10,7 +10,7 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
-                api(libs.zenith.provider.sdk)
+                api(project(path = ":core:provider-contract"))
                 api(libs.kotlinx.collections.immutable)
                 implementation(libs.kotlin.inject.runtime)
                 api(libs.kermit)

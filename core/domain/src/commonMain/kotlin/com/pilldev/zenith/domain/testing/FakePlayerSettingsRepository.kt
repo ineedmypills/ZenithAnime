@@ -114,7 +114,7 @@ public class FakePlayerSettingsRepository : PlayerSettingsRepository {
     public val _isLegalAccepted: MutableStateFlow<Boolean> = MutableStateFlow(true)
     override val isLegalAccepted: StateFlow<Boolean> = _isLegalAccepted.asStateFlow()
 
-    public val _maxRating: MutableStateFlow<String> = MutableStateFlow("r17")
+    public val _maxRating: MutableStateFlow<String> = MutableStateFlow("r_plus")
     override val maxRating: StateFlow<String> = _maxRating.asStateFlow()
 
     public val _showHentai: MutableStateFlow<Boolean> = MutableStateFlow(false)

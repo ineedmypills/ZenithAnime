@@ -65,6 +65,11 @@ internal sealed interface SearchMessage {
     data class SetError(
         val error: String?,
     ) : SearchMessage
+
+    data class SetCatalogCapabilities(
+        val filters: List<com.pilldev.zenith.provider.model.FilterGroup>,
+        val policy: com.pilldev.zenith.provider.model.CatalogContentPolicy,
+    ) : SearchMessage
 }
 
 internal class SearchStoreExecutor(
@@ -104,6 +109,9 @@ internal class SearchStoreExecutor(
 
     private fun observeSettings() {
         scope.launch {
+            loadCatalogCapabilities()
+        }
+        scope.launch {
             playerSettings.maxRating.collect { rating ->
                 dispatch(SearchMessage.SetMaxRating(rating))
             }
@@ -117,6 +125,7 @@ internal class SearchStoreExecutor(
             playerSettings.metadataProvider
                 .drop(1)
                 .collect {
+                    loadCatalogCapabilities()
                     dispatch(SearchMessage.ClearResolvedPosters)
                     executeSearch(explicitSearch = state().hasSearched, forceRefresh = true)
                 }
@@ -132,6 +141,14 @@ internal class SearchStoreExecutor(
                     prefetchPosters(state().searchResults, activeChain, force = true)
                 }
         }
+    }
+
+    private suspend fun loadCatalogCapabilities() {
+        val filters = runCatching { withContext(appDispatchers.io) { repository.getCatalogFilters() } }
+            .getOrDefault(emptyList())
+        val policy = runCatching { withContext(appDispatchers.io) { repository.getCatalogContentPolicy() } }
+            .getOrDefault(com.pilldev.zenith.provider.model.CatalogContentPolicy())
+        dispatch(SearchMessage.SetCatalogCapabilities(filters = filters, policy = policy))
     }
 
     override fun executeIntent(intent: SearchStore.Intent) {
@@ -215,7 +232,7 @@ internal class SearchStoreExecutor(
                 if (query.isNotBlank()) delay(500.milliseconds)
 
                 val providerKey = playerSettings.metadataProvider.value
-                val cacheKey = "$providerKey|$query|${activeFilters.selectedGenres.sorted().joinToString(
+                val cacheKey = "$providerKey|$query|$maxRatingVal|$showHentaiVal|${activeFilters.selectedGenres.sorted().joinToString(
                     ",",
                 )}|${activeFilters.rating}|${activeFilters.kind}|${activeFilters.status}|${activeFilters.order}"
                 val cached =
@@ -365,5 +382,9 @@ internal object SearchStoreReducer : Reducer<SearchStore.State, SearchMessage> {
             is SearchMessage.SetShowHentai -> copy(showHentai = msg.showHentai)
             is SearchMessage.SetHasSearched -> copy(hasSearched = msg.hasSearched)
             is SearchMessage.SetError -> copy(error = msg.error)
+            is SearchMessage.SetCatalogCapabilities -> copy(
+                catalogFilters = msg.filters.toImmutableList(),
+                catalogContentPolicy = msg.policy,
+            )
         }
 }

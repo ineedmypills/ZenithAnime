@@ -351,7 +351,7 @@ public fun AboutFeedbackCategory(
 
                 Spacer(
                     modifier = Modifier.height(
-                        paddingValues.calculateBottomPadding() + if (isNavRail) 24.dp else 100.dp,
+                        paddingValues.calculateBottomPadding() + com.pilldev.zenith.ui.layout.zenithBottomContentPadding(),
                     ),
                 )
             }

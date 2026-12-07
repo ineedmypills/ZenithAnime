@@ -56,7 +56,14 @@ public class ScreenMatrixScreenshotTest {
 
     private val themes =
         listOf(
-            ThemeSpec(id = "zenith", themeMode = ThemeMode.ZENITH, darkModeConfig = DarkModeConfig.DARK),
+            ThemeSpec(id = "zenith-dark", themeMode = ThemeMode.ZENITH, darkModeConfig = DarkModeConfig.DARK),
+            ThemeSpec(
+                id = "zenith-amoled",
+                themeMode = ThemeMode.ZENITH,
+                darkModeConfig = DarkModeConfig.DARK,
+                amoledMode = true,
+            ),
+            ThemeSpec(id = "zenith-light", themeMode = ThemeMode.ZENITH, darkModeConfig = DarkModeConfig.LIGHT),
             ThemeSpec(id = "expressive-dark", themeMode = ThemeMode.EXPRESSIVE, darkModeConfig = DarkModeConfig.DARK),
             ThemeSpec(
                 id = "expressive-amoled",

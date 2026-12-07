@@ -100,8 +100,23 @@ public enum class NavigationSuiteType {
 public val LocalNavigationSuiteType: ProvidableCompositionLocal<NavigationSuiteType> =
     compositionLocalOf { NavigationSuiteType.NavigationBar }
 
+public val LocalBottomBarHeight: ProvidableCompositionLocal<Dp> =
+    compositionLocalOf { Dp.Unspecified }
+
 @Composable
 public fun rememberNavigationSuiteType(): NavigationSuiteType = LocalNavigationSuiteType.current
+
+/**
+ * Computes the real bottom content clearance above the floating bottom navigation bar
+ * (or [extra] alone when using a navigation rail or when the bottom bar is hidden).
+ */
+@Composable
+public fun zenithBottomContentPadding(extra: Dp = 24.dp): Dp {
+    val isNavRail = LocalNavigationSuiteType.current == NavigationSuiteType.NavigationRail
+    if (isNavRail) return extra
+    val measured = LocalBottomBarHeight.current
+    return if (measured == Dp.Unspecified) 80.dp + extra else measured + extra
+}
 
 @Composable
 public fun rememberIsExpandedScreen(): Boolean = LocalWindowSizeClass.current.isExpandedWidth

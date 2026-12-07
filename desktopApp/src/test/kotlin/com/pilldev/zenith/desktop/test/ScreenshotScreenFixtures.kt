@@ -121,12 +121,11 @@ internal object ScreenshotScreenFixtures {
     private fun sampleList(
         isRu: Boolean,
         minified: Boolean = false,
-    ) =
-        persistentListOf(
-            localizeAnime(CanonicalAnimeFixtures.HORIMIYA, isRu, minified),
-            localizeAnime(CanonicalAnimeFixtures.NEVERLAND, isRu, minified),
-            localizeAnime(CanonicalAnimeFixtures.BOCCHI, isRu, minified),
-        )
+    ) = persistentListOf(
+        localizeAnime(CanonicalAnimeFixtures.HORIMIYA, isRu, minified),
+        localizeAnime(CanonicalAnimeFixtures.NEVERLAND, isRu, minified),
+        localizeAnime(CanonicalAnimeFixtures.BOCCHI, isRu, minified),
+    )
 
     private fun homeSpec(
         isRu: Boolean,

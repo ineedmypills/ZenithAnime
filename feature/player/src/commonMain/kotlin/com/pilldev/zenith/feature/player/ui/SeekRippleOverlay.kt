@@ -1,7 +1,7 @@
 package com.pilldev.zenith.feature.player.ui
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -25,6 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import com.pilldev.zenith.ui.components.ZenithRollingDigits
 import com.pilldev.zenith.ui.theme.LocalEmphasizedTypography
 import com.pilldev.zenith.ui.theme.ZenithPlayerTextPrimary
+import com.pilldev.zenith.ui.theme.zenithMotion
 import org.jetbrains.compose.resources.stringResource
 import zenith.core.ui.generated.resources.Res
 import zenith.core.ui.generated.resources.player_seek_forward_format
@@ -40,12 +41,15 @@ internal fun SeekRippleOverlay(
         displayedSession = seekSession
     }
 
+    val motion = MaterialTheme.zenithMotion
+    val reduceMotion = com.pilldev.zenith.ui.theme.LocalIsLowPerf.current || motion.isReducedMotion
+    val fadeSpec = if (reduceMotion) snap() else motion.defaultEffects<Float>()
+    val scaleSpec = if (reduceMotion) snap() else motion.defaultSpatial<Float>()
+
     AnimatedVisibility(
         visible = seekSession != null,
-        enter = fadeIn(animationSpec = spring(dampingRatio = 1.0f, stiffness = 1600f)) +
-            scaleIn(initialScale = 0.90f, animationSpec = spring(dampingRatio = 0.8f, stiffness = 380f)),
-        exit = fadeOut(animationSpec = spring(dampingRatio = 1.0f, stiffness = 1600f)) +
-            scaleOut(targetScale = 0.90f, animationSpec = spring(dampingRatio = 0.8f, stiffness = 380f)),
+        enter = fadeIn(animationSpec = fadeSpec) + scaleIn(initialScale = 0.90f, animationSpec = scaleSpec),
+        exit = fadeOut(animationSpec = fadeSpec) + scaleOut(targetScale = 0.90f, animationSpec = scaleSpec),
         modifier = modifier.fillMaxSize(),
     ) {
         val currentSession = displayedSession ?: return@AnimatedVisibility

@@ -1,7 +1,6 @@
 package com.pilldev.zenith.feature.settings.ui.categories.providers
 
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
@@ -43,6 +42,7 @@ import com.pilldev.zenith.ui.components.DialogOption
 import com.pilldev.zenith.ui.components.ZenithRadioDialog
 import com.pilldev.zenith.ui.components.zenithPointerHand
 import com.pilldev.zenith.ui.theme.LocalEmphasizedTypography
+import com.pilldev.zenith.ui.theme.zenithMotion
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
@@ -296,17 +296,35 @@ public fun InstalledProvidersView(
         }
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
 
+        val tabMotion = MaterialTheme.zenithMotion
         AnimatedContent(
             targetState = selectedTab,
             transitionSpec = {
-                fadeIn(animationSpec = spring(dampingRatio = 1.0f, stiffness = 1600f)) togetherWith
-                    fadeOut(animationSpec = spring(dampingRatio = 1.0f, stiffness = 1600f))
+                fadeIn(animationSpec = tabMotion.defaultEffects()) togetherWith
+                    fadeOut(animationSpec = tabMotion.defaultEffects())
             },
             modifier = Modifier.weight(1f).fillMaxWidth().clipToBounds(),
             label = "installed_provider_tabs_transition",
         ) { tab ->
             when (tab) {
                 ProviderTypeTab.CATALOG -> {
+                    var catalogContentPolicy by remember {
+                        mutableStateOf<com.pilldev.zenith.provider.model.CatalogContentPolicy?>(null)
+                    }
+                    val activeModeForCatalog = activeModes[activeCatalogId]
+                    LaunchedEffect(activeCatalogId, activeModeForCatalog, catalogProviders) {
+                        val provider = catalogProviders.firstOrNull { it.manifest.id.value == activeCatalogId }
+                            ?: catalogProviders.firstOrNull()
+                        val catalog = provider as? com.pilldev.zenith.provider.CatalogProvider
+                        catalogContentPolicy = if (catalog != null) {
+                            when (val res = runCatching { catalog.getContentPolicy() }.getOrNull()) {
+                                is com.pilldev.zenith.provider.model.ProviderResult.Success -> res.data
+                                else -> null
+                            }
+                        } else {
+                            null
+                        }
+                    }
                     CatalogProvidersTabContent(
                         providers = catalogProviders,
                         selectedId = activeCatalogId,
@@ -325,6 +343,11 @@ public fun InstalledProvidersView(
                             showDirectInstallDialog = true
                         },
                         activeModes = activeModes,
+                        currentRatingId = currentRating,
+                        contentPolicy = catalogContentPolicy,
+                        onSwitchProviderApiMode = { providerId ->
+                            component.setProviderMode(providerId, "API")
+                        },
                     )
                 }
                 ProviderTypeTab.STREAMING -> {

@@ -2,7 +2,7 @@ package com.pilldev.zenith.ui.components
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
-import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
@@ -10,6 +10,7 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -19,7 +20,10 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.IntOffset
 import com.pilldev.zenith.ui.format.formatPlayerTime
+import com.pilldev.zenith.ui.theme.LocalIsLowPerf
+import com.pilldev.zenith.ui.theme.zenithMotion
 
 /**
  * A per-character animated rolling number composable where static delimiters
@@ -34,6 +38,11 @@ public fun ZenithRollingDigits(
     color: Color = Color.Unspecified,
     fontWeight: FontWeight? = null,
 ) {
+    val motion = MaterialTheme.zenithMotion
+    val reduceMotion = LocalIsLowPerf.current || motion.isReducedMotion
+    val slideSpec = if (reduceMotion) snap() else motion.fastSpatial<IntOffset>()
+    val fadeSpec = if (reduceMotion) snap() else motion.fastEffects<Float>()
+
     Row(
         modifier = modifier.semantics(mergeDescendants = true) {
             contentDescription = text
@@ -45,25 +54,29 @@ public fun ZenithRollingDigits(
                 AnimatedContent(
                     targetState = char,
                     transitionSpec = {
-                        val isIncreasing = targetState >= initialState
-                        val slideInOffset: (Int) -> Int = if (isIncreasing) {
-                            { it / 2 }
+                        if (reduceMotion) {
+                            fadeIn(fadeSpec) togetherWith fadeOut(fadeSpec)
                         } else {
-                            { -it / 2 }
-                        }
-                        val slideOutOffset: (Int) -> Int = if (isIncreasing) {
-                            { -it / 2 }
-                        } else {
-                            { it / 2 }
-                        }
+                            val isIncreasing = targetState >= initialState
+                            val slideInOffset: (Int) -> Int = if (isIncreasing) {
+                                { it / 2 }
+                            } else {
+                                { -it / 2 }
+                            }
+                            val slideOutOffset: (Int) -> Int = if (isIncreasing) {
+                                { -it / 2 }
+                            } else {
+                                { it / 2 }
+                            }
 
-                        (
-                            slideInVertically(spring(dampingRatio = 0.8f, stiffness = 380f), slideInOffset) +
-                                fadeIn(spring(dampingRatio = 1.0f, stiffness = 1600f))
-                        ).togetherWith(
-                            slideOutVertically(spring(dampingRatio = 0.8f, stiffness = 380f), slideOutOffset) +
-                                fadeOut(spring(dampingRatio = 1.0f, stiffness = 1600f)),
-                        ).using(SizeTransform(clip = false))
+                            (
+                                slideInVertically(slideSpec, slideInOffset) +
+                                    fadeIn(fadeSpec)
+                            ).togetherWith(
+                                slideOutVertically(slideSpec, slideOutOffset) +
+                                    fadeOut(fadeSpec),
+                            ).using(SizeTransform(clip = false))
+                        }
                     },
                     label = "rolling_digit_$index",
                 ) { digitChar ->

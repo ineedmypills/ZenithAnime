@@ -33,6 +33,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.remember
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -117,14 +118,108 @@ public fun PlayerGesturesCategory(
     val availability by component.providerRegistry.availability.collectAsState()
     val hasSkipTimings = availability.hasSkipTimings
     val effectiveSkipType = if (!hasSkipTimings && skipType == "smart") "fixed" else skipType
-    val platform = LocalPlatformInfoProvider.current.platform
-    val isDesktop = platform == AppPlatform.Desktop
+    val deviceCapabilities = com.pilldev.zenith.ui.compatibility.LocalDeviceCapabilities.current
+    val compatInput = remember(
+        autoPip,
+        preloadNext,
+        showSegments,
+        skipType,
+        gestureBrightness,
+        gestureVolume,
+        gestureSeekDoubleTap,
+        gestureSeekDrag,
+        gestureHoldRequired,
+    ) {
+        com.pilldev.zenith.domain.model.OptionCompatibilityInput(
+            autoPipEnabled = autoPip,
+            preloadNextEpisode = preloadNext,
+            showSkipSegmentsOnTimeline = showSegments,
+            skipOpeningMode = skipType,
+            gestureBrightness = gestureBrightness,
+            gestureVolume = gestureVolume,
+            gestureSeekDoubleTap = gestureSeekDoubleTap,
+            gestureSeekDrag = gestureSeekDrag,
+            gestureHoldRequired = gestureHoldRequired,
+        )
+    }
+    val effectiveSettings = remember(deviceCapabilities, availability, compatInput) {
+        com.pilldev.zenith.domain.model.OptionCompatibilityValidator.computeEffectiveSettings(
+            capabilities = deviceCapabilities,
+            providers = availability,
+            input = compatInput,
+        )
+    }
+    val autoPipAvail = remember(deviceCapabilities, availability, compatInput) {
+        com.pilldev.zenith.domain.model.OptionCompatibilityValidator.evaluate(
+            com.pilldev.zenith.domain.model.AppOptionId.AUTO_PIP,
+            deviceCapabilities,
+            availability,
+            compatInput,
+        )
+    }
+    val horizontalOnlyAvail = remember(deviceCapabilities, availability, compatInput) {
+        com.pilldev.zenith.domain.model.OptionCompatibilityValidator.evaluate(
+            com.pilldev.zenith.domain.model.AppOptionId.PLAYER_HORIZONTAL_ONLY,
+            deviceCapabilities,
+            availability,
+            compatInput,
+        )
+    }
+    val preloadAvail = remember(deviceCapabilities, availability, compatInput) {
+        com.pilldev.zenith.domain.model.OptionCompatibilityValidator.evaluate(
+            com.pilldev.zenith.domain.model.AppOptionId.PRELOAD_NEXT_EPISODE,
+            deviceCapabilities,
+            availability,
+            compatInput,
+        )
+    }
+    val segmentsAvail = remember(deviceCapabilities, availability, compatInput) {
+        com.pilldev.zenith.domain.model.OptionCompatibilityValidator.evaluate(
+            com.pilldev.zenith.domain.model.AppOptionId.SHOW_SKIP_SEGMENTS_TIMELINE,
+            deviceCapabilities,
+            availability,
+            compatInput,
+        )
+    }
+    val touchGestureAvail = remember(deviceCapabilities, availability, compatInput) {
+        com.pilldev.zenith.domain.model.OptionCompatibilityValidator.evaluate(
+            com.pilldev.zenith.domain.model.AppOptionId.GESTURE_BRIGHTNESS,
+            deviceCapabilities,
+            availability,
+            compatInput,
+        )
+    }
+    val holdAvail = remember(deviceCapabilities, availability, compatInput) {
+        com.pilldev.zenith.domain.model.OptionCompatibilityValidator.evaluate(
+            com.pilldev.zenith.domain.model.AppOptionId.GESTURE_HOLD_REQUIRED,
+            deviceCapabilities,
+            availability,
+            compatInput,
+        )
+    }
+    val handleResolution: (com.pilldev.zenith.domain.model.OptionResolution) -> Unit = { res ->
+        when (res) {
+            com.pilldev.zenith.domain.model.OptionResolution.OpenProvidersCatalog ->
+                component.onSelectSection(SettingsSection.PROVIDERS_FILTRATION)
+            com.pilldev.zenith.domain.model.OptionResolution.SwitchSkipModeSmart ->
+                playerSettingsManager.setSkipType("smart")
+            com.pilldev.zenith.domain.model.OptionResolution.EnableAnySwipeGesture -> {
+                playerSettingsManager.setGestureBrightnessEnabled(true)
+                playerSettingsManager.setGestureVolumeEnabled(true)
+            }
+            com.pilldev.zenith.domain.model.OptionResolution.DisableOfflineMode ->
+                playerSettingsManager.setOfflineMode(false)
+            com.pilldev.zenith.domain.model.OptionResolution.OpenMemoryManagement ->
+                component.onSelectSection(SettingsSection.ACCOUNT_STORAGE)
+            else -> Unit
+        }
+    }
     val widthSizeClass = LocalZenithWidthSizeClass.current
     val isNavRail = rememberNavigationSuiteType() == NavigationSuiteType.NavigationRail
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
     val motion = MaterialTheme.zenithMotion
     val bottomSpacerHeight by animateDpAsState(
-        targetValue = if (isNavRail) 24.dp else 100.dp,
+        targetValue = com.pilldev.zenith.ui.layout.zenithBottomContentPadding(),
         animationSpec = motion.defaultSpatial(),
         label = "gestures_bottom_spacer",
     )
@@ -323,20 +418,26 @@ public fun PlayerGesturesCategory(
                 }
 
                 val toggleItems = buildList {
-                    if (!isDesktop) {
+                    if (autoPipAvail !is com.pilldev.zenith.domain.model.OptionAvailability.Hidden) {
                         add(
                             GestureToggleItem(
                                 title = stringResource(Res.string.setting_auto_pip_title),
                                 description = stringResource(Res.string.setting_auto_pip_desc),
-                                checked = autoPip,
+                                checked = effectiveSettings.effectiveAutoPip,
+                                enabled = autoPipAvail is com.pilldev.zenith.domain.model.OptionAvailability.Available,
+                                blocked = autoPipAvail as? com.pilldev.zenith.domain.model.OptionAvailability.Blocked,
                                 onCheckedChange = { playerSettingsManager.setAutoPipEnabled(it) },
                             ),
                         )
+                    }
+                    if (horizontalOnlyAvail !is com.pilldev.zenith.domain.model.OptionAvailability.Hidden) {
                         add(
                             GestureToggleItem(
                                 title = stringResource(Res.string.setting_horizontal_only),
                                 description = stringResource(Res.string.setting_horizontal_only_desc),
                                 checked = horizontalOnly,
+                                enabled = horizontalOnlyAvail is com.pilldev.zenith.domain.model.OptionAvailability.Available,
+                                blocked = horizontalOnlyAvail as? com.pilldev.zenith.domain.model.OptionAvailability.Blocked,
                                 onCheckedChange = { playerSettingsManager.setPlayerHorizontalOnly(it) },
                             ),
                         )
@@ -345,7 +446,10 @@ public fun PlayerGesturesCategory(
                         GestureToggleItem(
                             title = stringResource(Res.string.setting_preload_next_title),
                             description = stringResource(Res.string.setting_preload_next_desc),
-                            checked = preloadNext,
+                            checked = effectiveSettings.effectivePreloadNextEpisode,
+                            enabled = preloadAvail is com.pilldev.zenith.domain.model.OptionAvailability.Available,
+                            blocked = preloadAvail as? com.pilldev.zenith.domain.model.OptionAvailability.Blocked,
+                            advisories = (preloadAvail as? com.pilldev.zenith.domain.model.OptionAvailability.Available)?.advisories.orEmpty(),
                             onCheckedChange = { playerSettingsManager.setPreloadNextEpisode(it) },
                         ),
                     )
@@ -353,11 +457,13 @@ public fun PlayerGesturesCategory(
                         GestureToggleItem(
                             title = stringResource(Res.string.setting_segments),
                             description = stringResource(Res.string.setting_segments_desc),
-                            checked = showSegments,
+                            checked = effectiveSettings.effectiveShowSkipTimeline,
+                            enabled = segmentsAvail is com.pilldev.zenith.domain.model.OptionAvailability.Available,
+                            blocked = segmentsAvail as? com.pilldev.zenith.domain.model.OptionAvailability.Blocked,
                             onCheckedChange = { playerSettingsManager.setShowSkipSegmentsOnTimeline(it) },
                         ),
                     )
-                    if (!isDesktop) {
+                    if (touchGestureAvail !is com.pilldev.zenith.domain.model.OptionAvailability.Hidden) {
                         add(
                             GestureToggleItem(
                                 title = stringResource(Res.string.setting_brightness_title),
@@ -366,39 +472,43 @@ public fun PlayerGesturesCategory(
                                 onCheckedChange = { playerSettingsManager.setGestureBrightnessEnabled(it) },
                             ),
                         )
+                        add(
+                            GestureToggleItem(
+                                title = stringResource(Res.string.setting_volume_title),
+                                description = stringResource(Res.string.setting_volume_desc),
+                                checked = gestureVolume,
+                                onCheckedChange = { playerSettingsManager.setGestureVolumeEnabled(it) },
+                            ),
+                        )
+                        add(
+                            GestureToggleItem(
+                                title = stringResource(Res.string.setting_gesture_seek_double_tap_title),
+                                description = stringResource(Res.string.setting_gesture_seek_double_tap_desc),
+                                checked = gestureSeekDoubleTap,
+                                onCheckedChange = { playerSettingsManager.setGestureSeekDoubleTapEnabled(it) },
+                            ),
+                        )
+                        add(
+                            GestureToggleItem(
+                                title = stringResource(Res.string.setting_gesture_seek_drag_title),
+                                description = stringResource(Res.string.setting_gesture_seek_drag_desc),
+                                checked = gestureSeekDrag,
+                                onCheckedChange = { playerSettingsManager.setGestureSeekDragEnabled(it) },
+                            ),
+                        )
                     }
-                    add(
-                        GestureToggleItem(
-                            title = stringResource(Res.string.setting_volume_title),
-                            description = stringResource(Res.string.setting_volume_desc),
-                            checked = gestureVolume,
-                            onCheckedChange = { playerSettingsManager.setGestureVolumeEnabled(it) },
-                        ),
-                    )
-                    add(
-                        GestureToggleItem(
-                            title = stringResource(Res.string.setting_gesture_seek_double_tap_title),
-                            description = stringResource(Res.string.setting_gesture_seek_double_tap_desc),
-                            checked = gestureSeekDoubleTap,
-                            onCheckedChange = { playerSettingsManager.setGestureSeekDoubleTapEnabled(it) },
-                        ),
-                    )
-                    add(
-                        GestureToggleItem(
-                            title = stringResource(Res.string.setting_gesture_seek_drag_title),
-                            description = stringResource(Res.string.setting_gesture_seek_drag_desc),
-                            checked = gestureSeekDrag,
-                            onCheckedChange = { playerSettingsManager.setGestureSeekDragEnabled(it) },
-                        ),
-                    )
-                    add(
-                        GestureToggleItem(
-                            title = stringResource(Res.string.setting_gesture_hold_required_title),
-                            description = stringResource(Res.string.setting_gesture_hold_required_desc),
-                            checked = gestureHoldRequired,
-                            onCheckedChange = { playerSettingsManager.setGestureHoldRequired(it) },
-                        ),
-                    )
+                    if (holdAvail !is com.pilldev.zenith.domain.model.OptionAvailability.Hidden) {
+                        add(
+                            GestureToggleItem(
+                                title = stringResource(Res.string.setting_gesture_hold_required_title),
+                                description = stringResource(Res.string.setting_gesture_hold_required_desc),
+                                checked = gestureHoldRequired,
+                                enabled = holdAvail is com.pilldev.zenith.domain.model.OptionAvailability.Available,
+                                blocked = holdAvail as? com.pilldev.zenith.domain.model.OptionAvailability.Blocked,
+                                onCheckedChange = { playerSettingsManager.setGestureHoldRequired(it) },
+                            ),
+                        )
+                    }
                 }
 
                 SettingsGroupCard {
@@ -410,8 +520,23 @@ public fun PlayerGesturesCategory(
                             title = item.title,
                             subtitle = item.description,
                             checked = item.checked,
+                            enabled = item.enabled,
                             onCheckedChange = item.onCheckedChange,
                         )
+                        if (item.blocked != null) {
+                            com.pilldev.zenith.ui.compatibility.OptionBlockNotice(
+                                availability = item.blocked,
+                                onResolve = handleResolution,
+                                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 10.dp),
+                            )
+                        }
+                        if (item.advisories.isNotEmpty()) {
+                            com.pilldev.zenith.ui.compatibility.OptionAdvisoryBanner(
+                                advisories = item.advisories,
+                                onResolve = handleResolution,
+                                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 10.dp),
+                            )
+                        }
                     }
                 }
 
@@ -425,5 +550,8 @@ private data class GestureToggleItem(
     val title: String,
     val description: String,
     val checked: Boolean,
+    val enabled: Boolean = true,
+    val blocked: com.pilldev.zenith.domain.model.OptionAvailability.Blocked? = null,
+    val advisories: List<com.pilldev.zenith.domain.model.OptionAdvisory> = emptyList(),
     val onCheckedChange: (Boolean) -> Unit,
 )

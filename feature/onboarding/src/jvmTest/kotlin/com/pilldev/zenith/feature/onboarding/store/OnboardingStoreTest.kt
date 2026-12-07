@@ -102,6 +102,12 @@ class OnboardingStoreTest {
             val store = storeFactory.create()
             assertEquals("hw", store.state.decoderType, "Expected $hwVariant to normalize to hw")
         }
+
+        for (swVariant in listOf("no", "sw", "SW", "software", "Программный")) {
+            playerSettingsRepository.setDecoderType(swVariant)
+            val store = storeFactory.create()
+            assertEquals("no", store.state.decoderType, "Expected $swVariant to normalize to no")
+        }
     }
 
     @Test
@@ -160,9 +166,21 @@ class OnboardingStoreTest {
     fun `player and playback configuration intents update store and repository`() {
         val store = storeFactory.create()
 
+        store.accept(OnboardingStore.Intent.SetDecoderType("no"))
+        assertEquals("no", store.state.decoderType)
+        assertEquals("no", playerSettingsRepository.decoderType.value)
+
         store.accept(OnboardingStore.Intent.SetDecoderType("hw"))
         assertEquals("hw", store.state.decoderType)
         assertEquals("hw", playerSettingsRepository.decoderType.value)
+
+        store.accept(OnboardingStore.Intent.SetUseGpuNext(true))
+        assertTrue(store.state.useGpuNext)
+        assertTrue(playerSettingsRepository.useGpuNext.value)
+
+        store.accept(OnboardingStore.Intent.SetUseVulkan(true))
+        assertTrue(store.state.useVulkan)
+        assertTrue(playerSettingsRepository.useVulkan.value)
 
         store.accept(OnboardingStore.Intent.SetAnime4kType("GAN"))
         assertEquals("GAN", store.state.anime4kType)

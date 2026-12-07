@@ -2,6 +2,8 @@ package com.pilldev.zenith.feature.search.store
 import com.arkivanov.mvikotlin.core.store.Store
 import com.pilldev.zenith.domain.model.Anime
 import com.pilldev.zenith.feature.search.SearchFilters
+import com.pilldev.zenith.provider.model.CatalogContentPolicy
+import com.pilldev.zenith.provider.model.FilterGroup
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentListOf
@@ -42,8 +44,10 @@ public interface SearchStore : Store<SearchStore.Intent, SearchStore.State, Sear
         val isLoading: Boolean = false,
         val filters: SearchFilters = SearchFilters(),
         val query: String = "",
-        val maxRating: String = "rx",
+        val maxRating: String = "r_plus",
         val showHentai: Boolean = false,
+        val catalogFilters: ImmutableList<FilterGroup> = persistentListOf(),
+        val catalogContentPolicy: CatalogContentPolicy = CatalogContentPolicy(),
         val isCatalogMissing: Boolean = false,
         val hasSearched: Boolean = false,
         val error: String? = null,

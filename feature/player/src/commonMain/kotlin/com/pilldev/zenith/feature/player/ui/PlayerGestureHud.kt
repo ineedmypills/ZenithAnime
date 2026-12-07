@@ -1,7 +1,7 @@
 package com.pilldev.zenith.feature.player.ui
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -33,6 +33,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -42,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import com.pilldev.zenith.ui.components.ZenithRollingDigits
 import com.pilldev.zenith.ui.theme.CornerLargeIncreased
 import com.pilldev.zenith.ui.theme.LocalEmphasizedTypography
+import com.pilldev.zenith.ui.theme.zenithMotion
 import org.jetbrains.compose.resources.stringResource
 import zenith.core.ui.generated.resources.Res
 import zenith.core.ui.generated.resources.player_hud_brightness
@@ -60,15 +65,25 @@ public fun PlayerGestureHud(
     valuePercent: Float,
     modifier: Modifier = Modifier,
 ) {
+    var displayedHudType by androidx.compose.runtime.remember {
+        androidx.compose.runtime.mutableStateOf<GestureHudType?>(null)
+    }
+    if (hudType != null) {
+        displayedHudType = hudType
+    }
+
+    val motion = MaterialTheme.zenithMotion
+    val reduceMotion = com.pilldev.zenith.ui.theme.LocalIsLowPerf.current || motion.isReducedMotion
+    val fadeSpec = if (reduceMotion) snap() else motion.defaultEffects<Float>()
+    val scaleSpec = if (reduceMotion) snap() else motion.defaultSpatial<Float>()
+
     AnimatedVisibility(
         visible = hudType != null,
-        enter = fadeIn(spring(dampingRatio = 1.0f, stiffness = 1600f)) +
-            scaleIn(initialScale = 0.85f, animationSpec = spring(dampingRatio = 0.8f, stiffness = 380f)),
-        exit = fadeOut(spring(dampingRatio = 1.0f, stiffness = 1600f)) +
-            scaleOut(targetScale = 0.85f, animationSpec = spring(dampingRatio = 0.8f, stiffness = 380f)),
+        enter = fadeIn(fadeSpec) + scaleIn(initialScale = 0.85f, animationSpec = scaleSpec),
+        exit = fadeOut(fadeSpec) + scaleOut(targetScale = 0.85f, animationSpec = scaleSpec),
         modifier = modifier,
     ) {
-        val currentType = hudType ?: return@AnimatedVisibility
+        val currentType = displayedHudType ?: return@AnimatedVisibility
 
         val specularOutline = BorderStroke(
             width = 1.dp,

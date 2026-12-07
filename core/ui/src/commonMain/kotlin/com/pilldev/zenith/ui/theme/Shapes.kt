@@ -1,5 +1,11 @@
 package com.pilldev.zenith.ui.theme
 
+import androidx.compose.animation.core.animateDp
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.updateTransition
+import androidx.compose.foundation.interaction.InteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.shape.ZeroCornerSize
@@ -9,8 +15,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
@@ -53,6 +63,69 @@ public fun segmentedItemShape(
                 bottomEnd = 16.dp,
             )
         else -> CornerExtraSmall
+    }
+
+/**
+ * M3 Expressive animated shape morph for segmented list items.
+ * Synchronizes top and bottom corner radii inside a single [updateTransition] using the
+ * spatial spring token (`fastSpatial`), snapping cleanly when reduced motion is active.
+ */
+@Composable
+public fun animateSegmentedItemShape(
+    index: Int,
+    count: Int,
+    selected: Boolean,
+): RoundedCornerShape {
+    val motion = MaterialTheme.zenithMotion
+    val reduceMotion = LocalIsLowPerf.current || motion.isReducedMotion
+    val spec = if (reduceMotion) snap() else motion.fastSpatial<Dp>()
+    val transition = updateTransition(targetState = selected, label = "segmentedItemShape_$index")
+
+    val topRadius by transition.animateDp(
+        transitionSpec = { spec },
+        label = "segmentedTopRadius",
+    ) { isSelected ->
+        if (isSelected || count <= 1 || index == 0) 16.dp else 4.dp
+    }
+    val bottomRadius by transition.animateDp(
+        transitionSpec = { spec },
+        label = "segmentedBottomRadius",
+    ) { isSelected ->
+        if (isSelected || count <= 1 || index == count - 1) 16.dp else 4.dp
+    }
+
+    return RoundedCornerShape(
+        topStart = topRadius,
+        topEnd = topRadius,
+        bottomStart = bottomRadius,
+        bottomEnd = bottomRadius,
+    )
+}
+
+/**
+ * Subtle M3 Expressive tactile press scale applied strictly in the graphics layer
+ * (no layout invalidation during animation frames), respecting reduced-motion settings.
+ */
+public fun Modifier.zenithExpressivePress(
+    interactionSource: InteractionSource,
+    enabled: Boolean = true,
+    pressedScale: Float = 0.97f,
+): Modifier =
+    composed {
+        val isPressed by interactionSource.collectIsPressedAsState()
+        val motion = MaterialTheme.zenithMotion
+        val reduceMotion = LocalIsLowPerf.current || motion.isReducedMotion
+        val scaleState =
+            animateFloatAsState(
+                targetValue = if (enabled && isPressed && !reduceMotion) pressedScale else 1f,
+                animationSpec = if (reduceMotion) snap() else motion.fastSpatial(),
+                label = "zenithExpressivePressScale",
+            )
+        graphicsLayer {
+            val s = scaleState.value
+            scaleX = s
+            scaleY = s
+        }
     }
 
 // Common asymmetric shapes composed via ZeroCornerSize

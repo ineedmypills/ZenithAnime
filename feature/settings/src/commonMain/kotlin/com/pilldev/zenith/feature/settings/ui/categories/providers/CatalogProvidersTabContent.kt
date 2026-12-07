@@ -1,5 +1,10 @@
 package com.pilldev.zenith.feature.settings.ui.categories.providers
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,7 +26,8 @@ import androidx.compose.material.icons.outlined.AddLink
 import androidx.compose.material.icons.outlined.ExtensionOff
 import androidx.compose.material.icons.outlined.Storefront
 import androidx.compose.material3.Button
-import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.Surface
+import com.pilldev.zenith.ui.theme.zenithShapes
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
@@ -31,19 +37,33 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.pilldev.zenith.domain.model.AppOptionId
+import com.pilldev.zenith.domain.model.OptionAvailability
+import com.pilldev.zenith.domain.model.OptionCompatibilityInput
+import com.pilldev.zenith.domain.model.OptionCompatibilityValidator
+import com.pilldev.zenith.domain.model.OptionResolution
+import com.pilldev.zenith.domain.model.ProviderAvailability
 import com.pilldev.zenith.provider.ZenithProvider
+import com.pilldev.zenith.provider.model.CatalogContentPolicy
+import com.pilldev.zenith.ui.compatibility.GroupBlockBanner
+import com.pilldev.zenith.ui.compatibility.LocalDeviceCapabilities
+import com.pilldev.zenith.ui.compatibility.OptionBlockNotice
 import com.pilldev.zenith.ui.components.ZenithGlassCard
 import com.pilldev.zenith.ui.layout.LocalZenithWidthSizeClass
 import com.pilldev.zenith.ui.layout.NavigationSuiteType
 import com.pilldev.zenith.ui.layout.horizontalMargin
 import com.pilldev.zenith.ui.layout.rememberNavigationSuiteType
+import com.pilldev.zenith.ui.theme.zenithMotion
 import org.jetbrains.compose.resources.stringResource
 import zenith.core.ui.generated.resources.Res
 import zenith.core.ui.generated.resources.provider_catalog_metadata_count_format
@@ -74,6 +94,9 @@ public fun CatalogProvidersTabContent(
     activeModes: Map<String, String> = emptyMap(),
     showCatalogFilters: Boolean = true,
     emptyTextOverride: String? = null,
+    currentRatingId: String = "r_plus",
+    contentPolicy: CatalogContentPolicy? = null,
+    onSwitchProviderApiMode: ((String) -> Unit)? = null,
 ) {
     val isNavRail = rememberNavigationSuiteType() == NavigationSuiteType.NavigationRail
     val widthSizeClass = LocalZenithWidthSizeClass.current
@@ -185,7 +208,58 @@ public fun CatalogProvidersTabContent(
             }
 
             if (showCatalogFilters) {
-                ElevatedCard(modifier = Modifier.fillMaxWidth()) {
+                val deviceCapabilities = LocalDeviceCapabilities.current
+                val isScraping = activeModes[selectedId].equals("SCRAPING", ignoreCase = true)
+                val compatInput = remember(currentRatingId, showHentai, selectedId, isScraping, contentPolicy) {
+                    OptionCompatibilityInput(
+                        maxRating = currentRatingId,
+                        showHentai = showHentai,
+                        activeCatalogProviderId = selectedId.ifBlank { null },
+                        activeCatalogIsScraping = isScraping,
+                        catalogContentPolicy = contentPolicy,
+                    )
+                }
+                val ageRatingAvail = remember(deviceCapabilities, compatInput) {
+                    OptionCompatibilityValidator.evaluate(
+                        AppOptionId.CATALOG_AGE_RATING,
+                        deviceCapabilities,
+                        ProviderAvailability.NONE,
+                        compatInput,
+                    )
+                }
+                val adultToggleAvail = remember(deviceCapabilities, compatInput) {
+                    OptionCompatibilityValidator.evaluate(
+                        AppOptionId.CATALOG_ADULT_TOGGLE,
+                        deviceCapabilities,
+                        ProviderAvailability.NONE,
+                        compatInput,
+                    )
+                }
+                val ageRatingEnabled = ageRatingAvail is OptionAvailability.Available
+                val adultToggleEnabled = adultToggleAvail is OptionAvailability.Available
+                val bothBlocked = ageRatingAvail is OptionAvailability.Blocked && adultToggleAvail is OptionAvailability.Blocked
+                val motion = MaterialTheme.zenithMotion
+                val adultVisibleByPolicy =
+                    if (contentPolicy?.supportsAgeRating == true && contentPolicy.supportsAdultToggle) {
+                        val tierAllows = contentPolicy.ratingTiers
+                            .firstOrNull { it.id == currentRatingId }
+                            ?.allowsAdultToggle
+                            ?: (currentRatingId == "r_plus")
+                        tierAllows
+                    } else {
+                        true
+                    }
+                val handlePolicyResolution: (OptionResolution) -> Unit = { res ->
+                    if (res is OptionResolution.SwitchProviderApiMode) {
+                        onSwitchProviderApiMode?.invoke(res.providerId)
+                    }
+                }
+
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = MaterialTheme.zenithShapes.largeIncreased,
+                    color = MaterialTheme.colorScheme.surfaceContainerLow,
+                ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
                             text = stringResource(Res.string.provider_filtering_and_censorship),
@@ -194,10 +268,20 @@ public fun CatalogProvidersTabContent(
                             color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.padding(bottom = 12.dp),
                         )
+                        if (bothBlocked) {
+                            GroupBlockBanner(
+                                availability = ageRatingAvail,
+                                onResolve = if (onSwitchProviderApiMode != null) handlePolicyResolution else null,
+                                modifier = Modifier.padding(bottom = 10.dp),
+                                testTag = "notice_catalog_censorship_group",
+                            )
+                        }
                         ListItem(
                             modifier = Modifier
+                                .alpha(if (ageRatingEnabled) 1f else 0.38f)
                                 .clip(MaterialTheme.shapes.medium)
-                                .clickable { onRatingClick() },
+                                .clickable(enabled = ageRatingEnabled) { onRatingClick() }
+                                .testTag("catalog_max_rating_row"),
                             headlineContent = {
                                 Text(
                                     text = stringResource(Res.string.setting_max_rating),
@@ -212,40 +296,68 @@ public fun CatalogProvidersTabContent(
                             },
                             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                         )
-                        HorizontalDivider(
-                            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f),
-                            modifier = Modifier.padding(vertical = 8.dp),
-                        )
-                        ListItem(
-                            modifier = Modifier
-                                .clip(MaterialTheme.shapes.medium)
-                                .toggleable(
-                                    value = showHentai,
-                                    role = Role.Switch,
-                                    onValueChange = onToggleShowHentai,
-                                ),
-                            headlineContent = {
-                                Text(stringResource(Res.string.provider_show_hentai_title), fontWeight = FontWeight.Bold)
-                            },
-                            supportingContent = {
-                                Text(
-                                    text = stringResource(Res.string.provider_show_hentai_desc),
-                                    style = MaterialTheme.typography.bodySmall,
+                        if (!bothBlocked && ageRatingAvail is OptionAvailability.Blocked) {
+                            OptionBlockNotice(
+                                availability = ageRatingAvail,
+                                onResolve = if (onSwitchProviderApiMode != null) handlePolicyResolution else null,
+                                modifier = Modifier.padding(top = 6.dp, bottom = 4.dp),
+                                testTag = "notice_catalog_age_rating",
+                            )
+                        }
+                        AnimatedVisibility(
+                            visible = adultVisibleByPolicy,
+                            enter = expandVertically(motion.defaultSpatial()) + fadeIn(motion.defaultEffects()),
+                            exit = shrinkVertically(motion.defaultSpatial()) + fadeOut(motion.defaultEffects()),
+                        ) {
+                            Column {
+                                HorizontalDivider(
+                                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f),
+                                    modifier = Modifier.padding(vertical = 8.dp),
                                 )
-                            },
-                            trailingContent = {
-                                Switch(
-                                    checked = showHentai,
-                                    onCheckedChange = null,
+                                ListItem(
+                                    modifier = Modifier
+                                        .alpha(if (adultToggleEnabled) 1f else 0.38f)
+                                        .clip(MaterialTheme.shapes.medium)
+                                        .toggleable(
+                                            value = showHentai && adultToggleEnabled,
+                                            enabled = adultToggleEnabled,
+                                            role = Role.Switch,
+                                            onValueChange = onToggleShowHentai,
+                                        )
+                                        .testTag("catalog_show_hentai_row"),
+                                    headlineContent = {
+                                        Text(stringResource(Res.string.provider_show_hentai_title), fontWeight = FontWeight.Bold)
+                                    },
+                                    supportingContent = {
+                                        Text(
+                                            text = stringResource(Res.string.provider_show_hentai_desc),
+                                            style = MaterialTheme.typography.bodySmall,
+                                        )
+                                    },
+                                    trailingContent = {
+                                        Switch(
+                                            checked = showHentai && adultToggleEnabled,
+                                            enabled = adultToggleEnabled,
+                                            onCheckedChange = null,
+                                        )
+                                    },
+                                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                                 )
-                            },
-                            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        )
+                                if (!bothBlocked && adultToggleAvail is OptionAvailability.Blocked) {
+                                    OptionBlockNotice(
+                                        availability = adultToggleAvail,
+                                        onResolve = if (onSwitchProviderApiMode != null) handlePolicyResolution else null,
+                                        modifier = Modifier.padding(top = 6.dp),
+                                        testTag = "notice_catalog_adult_toggle",
+                                    )
+                                }
+                            }
+                        }
                     }
                 }
             }
 
-            Spacer(modifier = Modifier.height(if (isNavRail) 24.dp else 100.dp))
+            Spacer(modifier = Modifier.height(com.pilldev.zenith.ui.layout.zenithBottomContentPadding()))
         }
     }
 }

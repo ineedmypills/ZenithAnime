@@ -145,12 +145,51 @@ internal fun ColorCorrectionSettingsSection(
 
         if (currentColorPreset == MpvRxColorPreset.CUSTOM.displayNameRu) {
             val useGpuNext by playerSettingsManager.useGpuNext.collectAsState()
+            val decoderType by playerSettingsManager.decoderType.collectAsState()
+            val deviceCapabilities = com.pilldev.zenith.ui.compatibility.LocalDeviceCapabilities.current
+            val compatInput = androidx.compose.runtime.remember(decoderType, useGpuNext) {
+                com.pilldev.zenith.domain.model.OptionCompatibilityInput(
+                    hwdec = decoderType,
+                    videoRenderer = if (useGpuNext) "gpu-next" else "gpu",
+                )
+            }
+            val hwdecAvail = androidx.compose.runtime.remember(deviceCapabilities, compatInput) {
+                com.pilldev.zenith.domain.model.OptionCompatibilityValidator.evaluate(
+                    com.pilldev.zenith.domain.model.AppOptionId.HWDEC_POST_PROCESSING,
+                    deviceCapabilities,
+                    com.pilldev.zenith.domain.model.ProviderAvailability.NONE,
+                    compatInput,
+                )
+            }
+            val sharpnessAvail = androidx.compose.runtime.remember(deviceCapabilities, compatInput) {
+                com.pilldev.zenith.domain.model.OptionCompatibilityValidator.evaluate(
+                    com.pilldev.zenith.domain.model.AppOptionId.SHARPNESS_SLIDER,
+                    deviceCapabilities,
+                    com.pilldev.zenith.domain.model.ProviderAvailability.NONE,
+                    compatInput,
+                )
+            }
+            val postProcessingEnabled = hwdecAvail is com.pilldev.zenith.domain.model.OptionAvailability.Available
+            val sharpnessEnabled = sharpnessAvail is com.pilldev.zenith.domain.model.OptionAvailability.Available
             Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
+                if (hwdecAvail is com.pilldev.zenith.domain.model.OptionAvailability.Blocked) {
+                    com.pilldev.zenith.ui.compatibility.GroupBlockBanner(
+                        availability = hwdecAvail,
+                        onResolve = { res ->
+                            if (res is com.pilldev.zenith.domain.model.OptionResolution.SwitchHwdecCopy) {
+                                playerSettingsManager.setDecoderType("mediacodec-copy")
+                            }
+                        },
+                        modifier = Modifier.padding(bottom = 8.dp),
+                        testTag = "notice_color_hwdec",
+                    )
+                }
                 ColorParamSlider(
                     currentValue = playerSettingsManager.brightnessVal.collectAsState().value,
                     formatRes = Res.string.settings_player_brightness_format,
                     label = "color_brightness_val",
                     valueRange = -100f..100f,
+                    enabled = postProcessingEnabled,
                     onValueChanged = playerSettingsManager::setBrightnessVal,
                 )
                 ColorParamSlider(
@@ -158,6 +197,7 @@ internal fun ColorCorrectionSettingsSection(
                     formatRes = Res.string.settings_player_saturation_format,
                     label = "color_saturation_val",
                     valueRange = -100f..100f,
+                    enabled = postProcessingEnabled,
                     onValueChanged = playerSettingsManager::setSaturationVal,
                 )
                 ColorParamSlider(
@@ -165,6 +205,7 @@ internal fun ColorCorrectionSettingsSection(
                     formatRes = Res.string.settings_player_contrast_format,
                     label = "color_contrast_val",
                     valueRange = -100f..100f,
+                    enabled = postProcessingEnabled,
                     onValueChanged = playerSettingsManager::setContrastVal,
                 )
                 ColorParamSlider(
@@ -172,6 +213,7 @@ internal fun ColorCorrectionSettingsSection(
                     formatRes = Res.string.settings_player_gamma_format,
                     label = "color_gamma_val",
                     valueRange = -100f..100f,
+                    enabled = postProcessingEnabled,
                     onValueChanged = playerSettingsManager::setGammaVal,
                 )
                 ColorParamSlider(
@@ -179,6 +221,7 @@ internal fun ColorCorrectionSettingsSection(
                     formatRes = Res.string.settings_player_hue_format,
                     label = "color_hue_val",
                     valueRange = -100f..100f,
+                    enabled = postProcessingEnabled,
                     onValueChanged = playerSettingsManager::setHueVal,
                 )
                 ColorParamSlider(
@@ -190,9 +233,21 @@ internal fun ColorCorrectionSettingsSection(
                     label = "color_sharpness_val",
                     valueRange = -5f..5f,
                     steps = 9,
-                    enabled = !useGpuNext,
+                    enabled = sharpnessEnabled,
                     onValueChanged = playerSettingsManager::setSharpnessVal,
                 )
+                if (postProcessingEnabled && sharpnessAvail is com.pilldev.zenith.domain.model.OptionAvailability.Blocked) {
+                    com.pilldev.zenith.ui.compatibility.OptionBlockNotice(
+                        availability = sharpnessAvail,
+                        onResolve = { res ->
+                            if (res is com.pilldev.zenith.domain.model.OptionResolution.SwitchRendererGpu) {
+                                playerSettingsManager.setUseGpuNext(false)
+                            }
+                        },
+                        modifier = Modifier.padding(top = 6.dp),
+                        testTag = "notice_sharpness_gpu_next",
+                    )
+                }
             }
         }
     }

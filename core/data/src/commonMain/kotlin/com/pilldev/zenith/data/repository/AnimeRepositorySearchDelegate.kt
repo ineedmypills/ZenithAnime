@@ -60,6 +60,7 @@ internal suspend fun searchAnimesDelegate(
     query: String,
     limit: Int,
     page: Int,
+    filters: Map<String, String> = emptyMap(),
 ): List<Anime> {
     if (catalogs.isEmpty()) {
         logger.w { "No catalog providers available for searchAnimes('$query')" }
@@ -67,7 +68,7 @@ internal suspend fun searchAnimesDelegate(
     }
     for (catalog in catalogs) {
         try {
-            val result = catalog.search(query = query, page = page, pageSize = limit)
+            val result = catalog.search(query = query, page = page, pageSize = limit, filters = filters)
             when (result) {
                 is ProviderResult.Success -> {
                     if (result.data.items.isNotEmpty()) {

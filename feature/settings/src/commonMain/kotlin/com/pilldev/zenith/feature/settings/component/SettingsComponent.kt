@@ -137,6 +137,12 @@ public interface SettingsComponent : BackHandlerOwner {
         defaultMode: String = "API",
     ): Flow<String>
 
+    /** Updates configured provider mode ("API", "SCRAPING", etc.). */
+    public fun setProviderMode(
+        providerId: String,
+        mode: String,
+    ) {}
+
     /** Accepts user intent to store. */
     public fun onIntent(intent: SettingsStore.Intent)
 }
@@ -253,6 +259,18 @@ public class DefaultSettingsComponent
                     "providerMode",
                     defaultMode,
                 ).map { it ?: defaultMode }
+
+        override fun setProviderMode(
+            providerId: String,
+            mode: String,
+        ) {
+            deps.providerSettingsRepository.setSetting(
+                com.pilldev.zenith.provider.model
+                    .ProviderId(providerId),
+                "providerMode",
+                mode,
+            )
+        }
 
         override fun copyToClipboard(
             text: String,

@@ -1,15 +1,30 @@
 package com.pilldev.zenith.feature.player.player
 
+import com.pilldev.zenith.domain.model.Anime4kUltraPreset
+
+public data class Anime4kPassSizes(
+    val primary: String,
+    val secondary: String,
+)
+
 public object VideoEnhancerPipelineBuilder {
-    public fun mapQualitySuffix(gpuProfile: String): String =
+    /**
+     * Canonical bloc97/Anime4K v4.x two-stage pass sizes:
+     * - Light / Power saving: S + S
+     * - Optimal (Fast): M + S
+     * - High: L + M
+     * - Maximum (HQ): VL + M
+     */
+    public fun mapPassSizes(gpuProfile: String): Anime4kPassSizes =
         when (gpuProfile.trim()) {
-            "Энергосбережение", "UL", "UltraLight" -> "UL"
-            "Легко", "VL", "VeryLight" -> "VL"
-            "Оптимально", "S", "Fast" -> "S"
-            "Высокое", "M", "Medium" -> "M"
-            "Максимум", "L", "HQ", "Ultra" -> "L"
-            else -> "M"
+            "Энергосбережение", "Легко", "S", "Small", "Light" -> Anime4kPassSizes(primary = "S", secondary = "S")
+            "Оптимально", "Fast", "M", "Medium" -> Anime4kPassSizes(primary = "M", secondary = "S")
+            "Высокое", "L", "Large" -> Anime4kPassSizes(primary = "L", secondary = "M")
+            "Максимум", "HQ", "VL", "Ultra" -> Anime4kPassSizes(primary = "VL", secondary = "M")
+            else -> Anime4kPassSizes(primary = "M", secondary = "S")
         }
+
+    public fun mapQualitySuffix(gpuProfile: String): String = mapPassSizes(gpuProfile).primary
 
     public fun buildPipeline(
         presetType: String,
@@ -27,8 +42,8 @@ public object VideoEnhancerPipelineBuilder {
         if (isDirectMediaCodec) {
             return emptyList()
         }
-        if (presetType == "Выкл") {
-            return buildPostOnly(krigBilateral, darken, thin, deblur, casSharpen, presetMode, anamorphicStretch)
+        if (presetType.equals("Выкл", ignoreCase = true) || presetType.equals("off", ignoreCase = true)) {
+            return buildPostOnly(krigBilateral, casSharpen, anamorphicStretch)
         }
 
         val shaders = mutableListOf<String>()
@@ -38,162 +53,139 @@ public object VideoEnhancerPipelineBuilder {
             shaders.add("KrigBilateral")
         }
 
-        val q = mapQualitySuffix(presetMode)
-        val isLightProfile = q == "UL" || q == "VL" || q == "S"
+        val passes = mapPassSizes(presetMode)
+        val p1 = passes.primary
+        val p2 = passes.secondary
 
         // 2. Main Upscaler / Enhancer Engine
         when {
-            presetType.startsWith("ArtCNN") || presetType.startsWith("C4F") || presetType == "Современное аниме (ArtCNN)" || presetType == "Современное аниме" -> {
+            presetType.startsWith("Anime4K-Ultra", ignoreCase = true) -> {
+                val preset =
+                    if (presetType.equals("Anime4K-Ultra", ignoreCase = true)) {
+                        Anime4kUltraPreset.fromRawId(presetMode)
+                    } else {
+                        Anime4kUltraPreset.entries.find {
+                            it.rawId.equals(presetType, ignoreCase = true) ||
+                                it.shaderKey.equals(presetType, ignoreCase = true)
+                        } ?: Anime4kUltraPreset.fromRawId(presetMode)
+                    }
+                shaders.add(preset.shaderKey)
+            }
+            presetType.startsWith("ArtCNN", ignoreCase = true) ||
+                presetType.startsWith("C4F", ignoreCase = true) ||
+                presetType == "Современное аниме (ArtCNN)" ||
+                presetType == "Современное аниме" -> {
                 shaders.add("Anime4K_Clamp_Highlights")
-                val useC4f32 = when {
-                    presetMode.contains("C4F32") || presetType.contains("C4F32") -> true
-                    presetMode.contains("C4F16") || presetType.contains("C4F16") -> false
-                    isMobilePlatform -> false
-                    else -> q != "UL" && q != "VL"
-                }
-                if (useC4f32) {
-                    shaders.add("Ani4Kv2_ArtCNN_C4F32_i2_CMP")
-                } else {
-                    shaders.add("Ani4Kv2_ArtCNN_C4F16_i2_CMP")
-                }
+                val useC4f32 =
+                    when {
+                        presetMode.contains("C4F32") || presetType.contains("C4F32") -> true
+                        presetMode.contains("C4F16") || presetType.contains("C4F16") -> false
+                        isMobilePlatform -> false
+                        else -> p1 == "L" || p1 == "VL"
+                    }
+                shaders.add(if (useC4f32) "Ani4Kv2_ArtCNN_C4F32_i2_CMP" else "Ani4Kv2_ArtCNN_C4F16_i2_CMP")
                 if (!is4kVideo) {
                     shaders.add("Anime4K_AutoDownscalePre_x2")
                 }
             }
-            presetType == "Anime4K" || presetType == "Чёткость" || presetType == "Четкие контуры (Anime4K)" || presetType == "Mode A" || presetType == "Режим A (Восстановление)" -> {
+            presetType == "Anime4K" ||
+                presetType == "Чёткость" ||
+                presetType == "Четкие контуры (Anime4K)" ||
+                presetType == "Mode A" ||
+                presetType == "Режим A (Восстановление)" -> {
                 shaders.add("Anime4K_Clamp_Highlights")
-                shaders.add("Anime4K_Restore_CNN_$q")
+                shaders.add("Anime4K_Restore_CNN_$p1")
                 if (!is4kVideo) {
-                    shaders.add("Anime4K_Upscale_CNN_x2_$q")
+                    shaders.add("Anime4K_Upscale_CNN_x2_$p1")
                     shaders.add("Anime4K_AutoDownscalePre_x2")
                     shaders.add("Anime4K_AutoDownscalePre_x4")
-                    shaders.add("Anime4K_Upscale_CNN_x2_$q")
+                    shaders.add("Anime4K_Upscale_CNN_x2_$p2")
                 }
             }
-            presetType == "Баланс" || presetType == "Мягкие контуры (Anime4K Soft)" || presetType == "Mode B" || presetType == "Режим B (Мягкое)" -> {
+            presetType == "Баланс" ||
+                presetType == "Мягкие контуры (Anime4K Soft)" ||
+                presetType == "Mode B" ||
+                presetType == "Режим B (Мягкое)" -> {
                 shaders.add("Anime4K_Clamp_Highlights")
-                shaders.add("Anime4K_Restore_CNN_Soft_$q")
+                shaders.add("Anime4K_Restore_CNN_Soft_$p1")
                 if (!is4kVideo) {
-                    shaders.add("Anime4K_Upscale_CNN_x2_$q")
+                    shaders.add("Anime4K_Upscale_CNN_x2_$p1")
                     shaders.add("Anime4K_AutoDownscalePre_x2")
                     shaders.add("Anime4K_AutoDownscalePre_x4")
-                    shaders.add("Anime4K_Upscale_CNN_x2_$q")
+                    shaders.add("Anime4K_Upscale_CNN_x2_$p2")
                 }
             }
-            presetType == "Очистка" || presetType == "Устранение шума (Denoise)" || presetType == "Mode C" || presetType == "Режим C (Шумоподавление)" -> {
+            presetType == "Очистка" ||
+                presetType == "Устранение шума (Denoise)" ||
+                presetType == "Mode C" ||
+                presetType == "Режим C (Шумоподавление)" -> {
                 shaders.add("Anime4K_Clamp_Highlights")
                 if (!is4kVideo) {
-                    shaders.add("Anime4K_Upscale_Denoise_CNN_x2_$q")
+                    shaders.add("Anime4K_Upscale_Denoise_CNN_x2_$p1")
                     shaders.add("Anime4K_AutoDownscalePre_x2")
                     shaders.add("Anime4K_AutoDownscalePre_x4")
-                    shaders.add("Anime4K_Upscale_CNN_x2_$q")
+                    shaders.add("Anime4K_Upscale_CNN_x2_$p2")
                 } else {
                     shaders.add("Anime4K_Denoise_Bilateral_Mode")
                 }
             }
-            presetType == "Чёткость+" || presetType == "Усиленная чёткость (A+A)" || presetType == "Mode A+A" || presetType == "Режим A+A" -> {
+            presetType == "Чёткость+" ||
+                presetType == "Усиленная чёткость (A+A)" ||
+                presetType == "Mode A+A" ||
+                presetType == "Режим A+A" -> {
                 shaders.add("Anime4K_Clamp_Highlights")
-                shaders.add("Anime4K_Restore_CNN_$q")
+                shaders.add("Anime4K_Restore_CNN_$p1")
                 if (!is4kVideo) {
-                    shaders.add("Anime4K_Upscale_CNN_x2_$q")
+                    shaders.add("Anime4K_Upscale_CNN_x2_$p1")
                     shaders.add("Anime4K_AutoDownscalePre_x2")
                     shaders.add("Anime4K_AutoDownscalePre_x4")
-                    shaders.add("Anime4K_Restore_CNN_$q")
-                    shaders.add("Anime4K_Upscale_CNN_x2_$q")
+                    shaders.add("Anime4K_Restore_CNN_$p2")
+                    shaders.add("Anime4K_Upscale_CNN_x2_$p2")
                 }
             }
-            presetType == "Баланс+" || presetType == "Усиленный баланс (B+B)" || presetType == "Mode B+B" || presetType == "Режим B+B" -> {
+            presetType == "Баланс+" ||
+                presetType == "Усиленный баланс (B+B)" ||
+                presetType == "Mode B+B" ||
+                presetType == "Режим B+B" -> {
                 shaders.add("Anime4K_Clamp_Highlights")
-                shaders.add("Anime4K_Restore_CNN_Soft_$q")
+                shaders.add("Anime4K_Restore_CNN_Soft_$p1")
                 if (!is4kVideo) {
-                    shaders.add("Anime4K_Upscale_CNN_x2_$q")
+                    shaders.add("Anime4K_Upscale_CNN_x2_$p1")
                     shaders.add("Anime4K_AutoDownscalePre_x2")
                     shaders.add("Anime4K_AutoDownscalePre_x4")
-                    shaders.add("Anime4K_Restore_CNN_Soft_$q")
-                    shaders.add("Anime4K_Upscale_CNN_x2_$q")
+                    shaders.add("Anime4K_Restore_CNN_Soft_$p2")
+                    shaders.add("Anime4K_Upscale_CNN_x2_$p2")
                 }
             }
-            presetType == "Восстановление" || presetType == "Реставрация классики (C+A)" || presetType == "Mode C+A" || presetType == "Режим C+A" -> {
+            presetType == "Восстановление" ||
+                presetType == "Реставрация классики (C+A)" ||
+                presetType == "Mode C+A" ||
+                presetType == "Режим C+A" -> {
                 shaders.add("Anime4K_Clamp_Highlights")
                 if (!is4kVideo) {
-                    shaders.add("Anime4K_Upscale_Denoise_CNN_x2_$q")
+                    shaders.add("Anime4K_Upscale_Denoise_CNN_x2_$p1")
                     shaders.add("Anime4K_AutoDownscalePre_x2")
                     shaders.add("Anime4K_AutoDownscalePre_x4")
-                    shaders.add("Anime4K_Restore_CNN_$q")
-                    shaders.add("Anime4K_Upscale_CNN_x2_$q")
+                    shaders.add("Anime4K_Restore_CNN_$p2")
+                    shaders.add("Anime4K_Upscale_CNN_x2_$p2")
                 } else {
-                    shaders.add("Anime4K_Restore_CNN_$q")
+                    shaders.add("Anime4K_Restore_CNN_$p1")
                 }
             }
-            presetType.startsWith("GAN") || presetType == "Anime4K GAN" || presetType == "Реставрация классики (GAN)" || presetType == "Реставрация GAN" -> {
-                shaders.add("Anime4K_Clamp_Highlights")
-                val combinedMode = "$presetType $presetMode"
-                val wantsHqGan = combinedMode.contains("Высокое") || combinedMode.contains("Максимум") || combinedMode.contains("HQ")
-                if (combinedMode.contains("UUL")) {
-                    shaders.add("Anime4K_Restore_GAN_UUL")
-                } else if (combinedMode.contains("Upscale x4") || combinedMode.contains("x4")) {
-                    shaders.add(if (wantsHqGan) "Anime4K_Upscale_GAN_x4_UUL" else "Anime4K_Upscale_GAN_x4_UL")
-                } else if (combinedMode.contains("Upscale x3") || combinedMode.contains("x3")) {
-                    shaders.add(if (wantsHqGan) "Anime4K_Upscale_GAN_x3_L" else "Anime4K_Upscale_GAN_x3_VL")
-                } else if (combinedMode.contains("Upscale x2") || combinedMode.contains("x2")) {
-                    shaders.add(if (wantsHqGan) "Anime4K_Upscale_GAN_x2_M" else "Anime4K_Upscale_GAN_x2_S")
-                } else {
-                    shaders.add("Anime4K_Restore_GAN_UL")
-                }
-                if (!is4kVideo && !combinedMode.contains("Upscale") && !combinedMode.contains("x2") && !combinedMode.contains("x3") && !combinedMode.contains("x4")) {
-                    shaders.add("Anime4K_Upscale_CNN_x2_$q")
-                    shaders.add("Anime4K_AutoDownscalePre_x2")
-                }
-            }
-            presetType == "RAVU" || presetType == "Энергосбережение (RAVU)" -> {
+            presetType.equals("RAVU", ignoreCase = true) || presetType == "Энергосбережение (RAVU)" -> {
                 shaders.add("RAVU_Lite_r3")
                 if (!is4kVideo) {
                     shaders.add("Anime4K_AutoDownscalePre_x2")
                 }
             }
-            presetType == "3D CGI" || presetType == "3D CGI Анимация" -> {
-                shaders.add("Anime4K_Clamp_Highlights")
-                shaders.add("Anime4K_3DGraphics_AA_Upscale_x2_US")
-                if (!is4kVideo) {
-                    shaders.add("Anime4K_AutoDownscalePre_x2")
-                }
-            }
-            presetType == "CAS" || presetType == "Быстрая резкость (AMD CAS)" -> {
-                if (!casSharpen) {
-                    shaders.add("AMD_CAS")
-                }
-            }
         }
 
-        // 3. Post-processing line filters
-        if (darken) {
-            shaders.add(
-                when {
-                    q == "UL" -> "Anime4K_Darken_VeryFast"
-                    isLightProfile -> "Anime4K_Darken_Fast"
-                    else -> "Anime4K_Darken_HQ"
-                },
-            )
-        }
-        if (thin) {
-            shaders.add(
-                when {
-                    q == "UL" -> "Anime4K_Thin_VeryFast"
-                    isLightProfile -> "Anime4K_Thin_Fast"
-                    else -> "Anime4K_Thin_HQ"
-                },
-            )
-        }
-        if (deblur) {
-            shaders.add("Anime4K_Deblur_DoG")
-        }
-
-        // 4. Adaptive post-sharpening (AMD FidelityFX CAS)
+        // 3. Adaptive post-sharpening (AMD FidelityFX CAS)
         if (casSharpen && !shaders.contains("AMD_CAS")) {
             shaders.add("AMD_CAS")
         }
 
-        // 5. Anamorphic non-linear edge stretch
+        // 4. Anamorphic non-linear edge stretch
         if (anamorphicStretch && !shaders.contains("Anamorphic_Edge_Stretch")) {
             shaders.add("Anamorphic_Edge_Stretch")
         }
@@ -203,36 +195,11 @@ public object VideoEnhancerPipelineBuilder {
 
     private fun buildPostOnly(
         krigBilateral: Boolean,
-        darken: Boolean,
-        thin: Boolean,
-        deblur: Boolean,
         casSharpen: Boolean,
-        presetMode: String,
         anamorphicStretch: Boolean = false,
     ): List<String> {
         val shaders = mutableListOf<String>()
         if (krigBilateral) shaders.add("KrigBilateral")
-        val q = mapQualitySuffix(presetMode)
-        val isLight = q == "UL" || q == "VL" || q == "S"
-        if (darken) {
-            shaders.add(
-                when {
-                    q == "UL" -> "Anime4K_Darken_VeryFast"
-                    isLight -> "Anime4K_Darken_Fast"
-                    else -> "Anime4K_Darken_HQ"
-                },
-            )
-        }
-        if (thin) {
-            shaders.add(
-                when {
-                    q == "UL" -> "Anime4K_Thin_VeryFast"
-                    isLight -> "Anime4K_Thin_Fast"
-                    else -> "Anime4K_Thin_HQ"
-                },
-            )
-        }
-        if (deblur) shaders.add("Anime4K_Deblur_DoG")
         if (casSharpen) shaders.add("AMD_CAS")
         if (anamorphicStretch) shaders.add("Anamorphic_Edge_Stretch")
         return shaders

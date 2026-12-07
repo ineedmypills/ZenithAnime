@@ -193,6 +193,20 @@ public final class com/pilldev/zenith/feature/player/player/AmbientFrame$Default
 	public static fun toImageBitmap (Lcom/pilldev/zenith/feature/player/player/AmbientFrame;)Landroidx/compose/ui/graphics/ImageBitmap;
 }
 
+public final class com/pilldev/zenith/feature/player/player/Anime4kPassSizes {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcom/pilldev/zenith/feature/player/player/Anime4kPassSizes;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/feature/player/player/Anime4kPassSizes;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/feature/player/player/Anime4kPassSizes;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPrimary ()Ljava/lang/String;
+	public final fun getSecondary ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class com/pilldev/zenith/feature/player/player/DesktopPlayerBridgeKt {
 	public static final fun rememberPlatformPlayerBridge (Lcom/pilldev/zenith/feature/player/player/ZenithPlayer;Landroidx/compose/runtime/Composer;I)Lcom/pilldev/zenith/feature/player/player/PlatformPlayerBridge;
 }
@@ -213,6 +227,7 @@ public final class com/pilldev/zenith/feature/player/player/DesktopZenithPlayer 
 	public fun getVolume ()Lkotlinx/coroutines/flow/StateFlow;
 	public final fun isMuted ()Lkotlinx/coroutines/flow/StateFlow;
 	public final fun isRenderApiActive ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun isSoftwareRenderTier ()Lkotlinx/coroutines/flow/StateFlow;
 	public fun release ()V
 	public final fun renderFrame (II)Z
 	public fun setVolume (I)V
@@ -232,6 +247,7 @@ public final class com/pilldev/zenith/feature/player/player/FakeZenithPlayer : c
 	public fun getAvailableShaders ()Ljava/util/List;
 	public fun getCurrentPosition ()Lkotlinx/coroutines/flow/StateFlow;
 	public fun getDuration ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun getInterpolationConflict ()Lkotlinx/coroutines/flow/StateFlow;
 	public final fun getLastCommand ()Ljava/util/List;
 	public final fun getLastHeaders ()Ljava/util/Map;
 	public final fun getLastHqScaling ()Ljava/lang/Boolean;
@@ -264,6 +280,7 @@ public final class com/pilldev/zenith/feature/player/player/FakeZenithPlayer : c
 	public fun getPlaybackState ()Lkotlinx/coroutines/flow/StateFlow;
 	public fun getPlaybackStats ()Lkotlinx/coroutines/flow/StateFlow;
 	public fun getRecentLogs ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun getShaderConflict ()Lkotlinx/coroutines/flow/StateFlow;
 	public final fun getStopCount ()I
 	public fun getSubtitleDelay ()Lkotlinx/coroutines/flow/StateFlow;
 	public fun getSubtitleScale ()Lkotlinx/coroutines/flow/StateFlow;
@@ -273,6 +290,7 @@ public final class com/pilldev/zenith/feature/player/player/FakeZenithPlayer : c
 	public fun isAnime4KBlocked ()Lkotlinx/coroutines/flow/StateFlow;
 	public fun isBuffering ()Lkotlinx/coroutines/flow/StateFlow;
 	public fun isPlaying ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun isSoftwareRenderTier ()Lkotlinx/coroutines/flow/StateFlow;
 	public fun pause ()V
 	public fun play ()V
 	public fun release ()V
@@ -328,11 +346,13 @@ public abstract class com/pilldev/zenith/feature/player/player/MpvZenithPlayer :
 	public fun getAvailableShaders ()Ljava/util/List;
 	public fun getCurrentPosition ()Lkotlinx/coroutines/flow/StateFlow;
 	public fun getDuration ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun getInterpolationConflict ()Lkotlinx/coroutines/flow/StateFlow;
 	public fun getPlaybackError ()Lkotlinx/coroutines/flow/StateFlow;
 	public fun getPlaybackSpeed ()Lkotlinx/coroutines/flow/StateFlow;
 	public fun getPlaybackState ()Lkotlinx/coroutines/flow/StateFlow;
 	public fun getPlaybackStats ()Lkotlinx/coroutines/flow/StateFlow;
 	public fun getRecentLogs ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun getShaderConflict ()Lkotlinx/coroutines/flow/StateFlow;
 	public fun getSubtitleDelay ()Lkotlinx/coroutines/flow/StateFlow;
 	public fun getSubtitleScale ()Lkotlinx/coroutines/flow/StateFlow;
 	public fun getSubtitleTracks ()Lkotlinx/coroutines/flow/StateFlow;
@@ -341,6 +361,7 @@ public abstract class com/pilldev/zenith/feature/player/player/MpvZenithPlayer :
 	public fun isAnime4KBlocked ()Lkotlinx/coroutines/flow/StateFlow;
 	public fun isBuffering ()Lkotlinx/coroutines/flow/StateFlow;
 	public fun isPlaying ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun isSoftwareRenderTier ()Lkotlinx/coroutines/flow/StateFlow;
 	public fun pause ()V
 	public fun play ()V
 	public fun release ()V
@@ -465,6 +486,7 @@ public final class com/pilldev/zenith/feature/player/player/VideoEnhancerPipelin
 	public static final field INSTANCE Lcom/pilldev/zenith/feature/player/player/VideoEnhancerPipelineBuilder;
 	public final fun buildPipeline (Ljava/lang/String;Ljava/lang/String;ZZZZZZZZZ)Ljava/util/List;
 	public static synthetic fun buildPipeline$default (Lcom/pilldev/zenith/feature/player/player/VideoEnhancerPipelineBuilder;Ljava/lang/String;Ljava/lang/String;ZZZZZZZZZILjava/lang/Object;)Ljava/util/List;
+	public final fun mapPassSizes (Ljava/lang/String;)Lcom/pilldev/zenith/feature/player/player/Anime4kPassSizes;
 	public final fun mapQualitySuffix (Ljava/lang/String;)Ljava/lang/String;
 }
 
@@ -479,11 +501,13 @@ public abstract interface class com/pilldev/zenith/feature/player/player/ZenithP
 	public abstract fun getAvailableShaders ()Ljava/util/List;
 	public abstract fun getCurrentPosition ()Lkotlinx/coroutines/flow/StateFlow;
 	public abstract fun getDuration ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun getInterpolationConflict ()Lkotlinx/coroutines/flow/StateFlow;
 	public fun getPlaybackError ()Lkotlinx/coroutines/flow/StateFlow;
 	public abstract fun getPlaybackSpeed ()Lkotlinx/coroutines/flow/StateFlow;
 	public abstract fun getPlaybackState ()Lkotlinx/coroutines/flow/StateFlow;
 	public abstract fun getPlaybackStats ()Lkotlinx/coroutines/flow/StateFlow;
 	public fun getRecentLogs ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun getShaderConflict ()Lkotlinx/coroutines/flow/StateFlow;
 	public abstract fun getSubtitleDelay ()Lkotlinx/coroutines/flow/StateFlow;
 	public abstract fun getSubtitleScale ()Lkotlinx/coroutines/flow/StateFlow;
 	public abstract fun getSubtitleTracks ()Lkotlinx/coroutines/flow/StateFlow;
@@ -492,6 +516,7 @@ public abstract interface class com/pilldev/zenith/feature/player/player/ZenithP
 	public abstract fun isAnime4KBlocked ()Lkotlinx/coroutines/flow/StateFlow;
 	public abstract fun isBuffering ()Lkotlinx/coroutines/flow/StateFlow;
 	public abstract fun isPlaying ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun isSoftwareRenderTier ()Lkotlinx/coroutines/flow/StateFlow;
 	public abstract fun pause ()V
 	public abstract fun play ()V
 	public abstract fun release ()V
@@ -531,10 +556,13 @@ public final class com/pilldev/zenith/feature/player/player/ZenithPlayer$Default
 	public static fun clearPlaybackError (Lcom/pilldev/zenith/feature/player/player/ZenithPlayer;)V
 	public static fun command (Lcom/pilldev/zenith/feature/player/player/ZenithPlayer;[Ljava/lang/String;)Z
 	public static fun getAmbientImage (Lcom/pilldev/zenith/feature/player/player/ZenithPlayer;)Lkotlinx/coroutines/flow/StateFlow;
+	public static fun getInterpolationConflict (Lcom/pilldev/zenith/feature/player/player/ZenithPlayer;)Lkotlinx/coroutines/flow/StateFlow;
 	public static fun getPlaybackError (Lcom/pilldev/zenith/feature/player/player/ZenithPlayer;)Lkotlinx/coroutines/flow/StateFlow;
 	public static fun getRecentLogs (Lcom/pilldev/zenith/feature/player/player/ZenithPlayer;)Lkotlinx/coroutines/flow/StateFlow;
+	public static fun getShaderConflict (Lcom/pilldev/zenith/feature/player/player/ZenithPlayer;)Lkotlinx/coroutines/flow/StateFlow;
 	public static fun getVideoSize (Lcom/pilldev/zenith/feature/player/player/ZenithPlayer;)Lkotlinx/coroutines/flow/StateFlow;
 	public static fun getVolume (Lcom/pilldev/zenith/feature/player/player/ZenithPlayer;)Lkotlinx/coroutines/flow/StateFlow;
+	public static fun isSoftwareRenderTier (Lcom/pilldev/zenith/feature/player/player/ZenithPlayer;)Lkotlinx/coroutines/flow/StateFlow;
 	public static fun setAmbientColors (Lcom/pilldev/zenith/feature/player/player/ZenithPlayer;Ljava/util/List;)V
 	public static synthetic fun setMediaUrl$default (Lcom/pilldev/zenith/feature/player/player/ZenithPlayer;Ljava/lang/String;Ljava/util/Map;JILjava/lang/Object;)V
 	public static fun setPreferredSubtitleLanguage (Lcom/pilldev/zenith/feature/player/player/ZenithPlayer;Ljava/lang/String;)V
@@ -1522,28 +1550,10 @@ public final class com/pilldev/zenith/feature/player/ui/ComposableSingletons$Pla
 	public final fun getLambda$991646189$Zenith_feature_player ()Lkotlin/jvm/functions/Function2;
 }
 
-public final class com/pilldev/zenith/feature/player/ui/ComposableSingletons$PlayerInterpolationEngineSectionKt {
-	public static final field INSTANCE Lcom/pilldev/zenith/feature/player/ui/ComposableSingletons$PlayerInterpolationEngineSectionKt;
-	public fun <init> ()V
-	public final fun getLambda$-1767283884$Zenith_feature_player ()Lkotlin/jvm/functions/Function3;
-}
-
 public final class com/pilldev/zenith/feature/player/ui/ComposableSingletons$PlayerSettingsSheetKt {
 	public static final field INSTANCE Lcom/pilldev/zenith/feature/player/ui/ComposableSingletons$PlayerSettingsSheetKt;
 	public fun <init> ()V
 	public final fun getLambda$-1085837193$Zenith_feature_player ()Lkotlin/jvm/functions/Function2;
-}
-
-public final class com/pilldev/zenith/feature/player/ui/ComposableSingletons$PlayerShaderEngineSectionKt {
-	public static final field INSTANCE Lcom/pilldev/zenith/feature/player/ui/ComposableSingletons$PlayerShaderEngineSectionKt;
-	public fun <init> ()V
-	public final fun getLambda$1198560874$Zenith_feature_player ()Lkotlin/jvm/functions/Function3;
-}
-
-public final class com/pilldev/zenith/feature/player/ui/ComposableSingletons$PlayerShaderPostProcessingSectionKt {
-	public static final field INSTANCE Lcom/pilldev/zenith/feature/player/ui/ComposableSingletons$PlayerShaderPostProcessingSectionKt;
-	public fun <init> ()V
-	public final fun getLambda$1914239052$Zenith_feature_player ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class com/pilldev/zenith/feature/player/ui/ComposableSingletons$PlayerSpeedSheetKt {

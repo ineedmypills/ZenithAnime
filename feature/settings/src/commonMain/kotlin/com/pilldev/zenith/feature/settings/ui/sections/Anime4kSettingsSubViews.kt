@@ -41,9 +41,10 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.pilldev.zenith.domain.model.Anime4kPreset
+import com.pilldev.zenith.domain.model.Anime4kUltraMode
+import com.pilldev.zenith.domain.model.Anime4kUltraPreset
 import com.pilldev.zenith.domain.model.ArtCnnModel
 import com.pilldev.zenith.domain.model.EnhancerEngine
-import com.pilldev.zenith.domain.model.GanPreset
 import com.pilldev.zenith.domain.model.GpuProfile
 import com.pilldev.zenith.domain.model.ShaderAvailabilityValidator
 import com.pilldev.zenith.feature.settings.component.SettingsComponent
@@ -69,24 +70,28 @@ import zenith.core.ui.generated.resources.anime4k_preset_mode_c_desc
 import zenith.core.ui.generated.resources.anime4k_preset_mode_ca
 import zenith.core.ui.generated.resources.anime4k_preset_mode_ca_desc
 import zenith.core.ui.generated.resources.anime4k_preset_title
+import zenith.core.ui.generated.resources.anime4k_ultra_chip_dbh
+import zenith.core.ui.generated.resources.anime4k_ultra_chip_dbh_sharp
+import zenith.core.ui.generated.resources.anime4k_ultra_chip_dbl
+import zenith.core.ui.generated.resources.anime4k_ultra_chip_dbm
+import zenith.core.ui.generated.resources.anime4k_ultra_chip_sh
+import zenith.core.ui.generated.resources.anime4k_ultra_chip_ssh
+import zenith.core.ui.generated.resources.anime4k_ultra_mode_base
+import zenith.core.ui.generated.resources.anime4k_ultra_mode_base_desc
+import zenith.core.ui.generated.resources.anime4k_ultra_mode_deblur
+import zenith.core.ui.generated.resources.anime4k_ultra_mode_deblur_desc
+import zenith.core.ui.generated.resources.anime4k_ultra_mode_sharp
+import zenith.core.ui.generated.resources.anime4k_ultra_mode_sharp_desc
+import zenith.core.ui.generated.resources.anime4k_ultra_preset_current_format
+import zenith.core.ui.generated.resources.anime4k_ultra_preset_title
+import zenith.core.ui.generated.resources.anime4k_ultra_sub_deblur_title
+import zenith.core.ui.generated.resources.anime4k_ultra_sub_sharp_title
 import zenith.core.ui.generated.resources.artcnn_model_c4f16
 import zenith.core.ui.generated.resources.artcnn_model_c4f16_desc
 import zenith.core.ui.generated.resources.artcnn_model_c4f32
 import zenith.core.ui.generated.resources.artcnn_model_c4f32_desc
 import zenith.core.ui.generated.resources.artcnn_model_current_format
 import zenith.core.ui.generated.resources.artcnn_model_title
-import zenith.core.ui.generated.resources.gan_preset_current_format
-import zenith.core.ui.generated.resources.gan_preset_title
-import zenith.core.ui.generated.resources.gan_restore_ul
-import zenith.core.ui.generated.resources.gan_restore_ul_desc
-import zenith.core.ui.generated.resources.gan_restore_uul
-import zenith.core.ui.generated.resources.gan_restore_uul_desc
-import zenith.core.ui.generated.resources.gan_upscale_x2
-import zenith.core.ui.generated.resources.gan_upscale_x2_desc
-import zenith.core.ui.generated.resources.gan_upscale_x3
-import zenith.core.ui.generated.resources.gan_upscale_x3_desc
-import zenith.core.ui.generated.resources.gan_upscale_x4
-import zenith.core.ui.generated.resources.gan_upscale_x4_desc
 import zenith.core.ui.generated.resources.gpu_profile_high
 import zenith.core.ui.generated.resources.gpu_profile_light
 import zenith.core.ui.generated.resources.gpu_profile_maximum
@@ -95,13 +100,10 @@ import zenith.core.ui.generated.resources.gpu_profile_title
 import zenith.core.ui.generated.resources.player_shader_engine_hw_disabled_warning
 import zenith.core.ui.generated.resources.post_cas_sharpen
 import zenith.core.ui.generated.resources.post_cas_sharpen_desc
-import zenith.core.ui.generated.resources.post_darken
-import zenith.core.ui.generated.resources.post_deblur
 import zenith.core.ui.generated.resources.post_krig_bilateral
 import zenith.core.ui.generated.resources.post_krig_bilateral_desc
 import zenith.core.ui.generated.resources.post_processing_title
 import zenith.core.ui.generated.resources.post_sharpen_strength_format
-import zenith.core.ui.generated.resources.post_thin_lines
 import kotlin.math.roundToInt
 
 @Composable
@@ -119,6 +121,7 @@ internal fun Anime4kAdvancedConfig(
     val isVulkanHardwareSupported = rememberVulkanSupported()
 
     var showPresetDialog by rememberSaveable { mutableStateOf(false) }
+    var showUltraDialog by rememberSaveable { mutableStateOf(false) }
     var showArtCnnDialog by rememberSaveable { mutableStateOf(false) }
     var showGanDialog by rememberSaveable { mutableStateOf(false) }
 
@@ -181,6 +184,89 @@ internal fun Anime4kAdvancedConfig(
                     onOptionSelected = { playerSettingsManager.setAnime4kMode(it) },
                     modifier = Modifier.padding(vertical = 6.dp),
                 )
+            }
+            EnhancerEngine.ANIME4K_ULTRA -> {
+                val selectedUltra = Anime4kUltraPreset.fromRawId(currentMode)
+                val selectedModeLabel =
+                    when (selectedUltra.mode) {
+                        Anime4kUltraMode.BASE -> stringResource(Res.string.anime4k_ultra_mode_base)
+                        Anime4kUltraMode.DEBLUR -> stringResource(Res.string.anime4k_ultra_mode_deblur)
+                        Anime4kUltraMode.SHARP -> stringResource(Res.string.anime4k_ultra_mode_sharp)
+                    }
+                Spacer(modifier = Modifier.height(8.dp))
+                ListItem(
+                    modifier = Modifier.clip(MaterialTheme.shapes.medium).zenithPointerHand().clickable { showUltraDialog = true },
+                    leadingContent = null,
+                    trailingContent = null,
+                    overlineContent = null,
+                    supportingContent = { Text(stringResource(Res.string.anime4k_ultra_preset_current_format, selectedModeLabel)) },
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                    headlineContent = {
+                        Text(
+                            text = stringResource(Res.string.anime4k_ultra_preset_title),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontWeight = FontWeight.Bold,
+                        )
+                    },
+                )
+
+                if (showUltraDialog) {
+                    val ultraModeOptions = listOf(
+                        DialogOption(Anime4kUltraMode.BASE.name, stringResource(Res.string.anime4k_ultra_mode_base), stringResource(Res.string.anime4k_ultra_mode_base_desc)),
+                        DialogOption(Anime4kUltraMode.DEBLUR.name, stringResource(Res.string.anime4k_ultra_mode_deblur), stringResource(Res.string.anime4k_ultra_mode_deblur_desc)),
+                        DialogOption(Anime4kUltraMode.SHARP.name, stringResource(Res.string.anime4k_ultra_mode_sharp), stringResource(Res.string.anime4k_ultra_mode_sharp_desc)),
+                    )
+                    ZenithRadioDialog(
+                        title = stringResource(Res.string.anime4k_ultra_preset_title),
+                        options = ultraModeOptions,
+                        selectedOptionId = selectedUltra.mode.name,
+                        onOptionSelected = { modeName ->
+                            val mode = Anime4kUltraMode.valueOf(modeName)
+                            val target = if (selectedUltra.mode == mode) selectedUltra else Anime4kUltraPreset.defaultFor(mode)
+                            playerSettingsManager.setAnime4kMode(target.rawId)
+                        },
+                        onDismissRequest = { showUltraDialog = false },
+                    )
+                }
+
+                val subPresets = Anime4kUltraPreset.presetsFor(selectedUltra.mode)
+                if (subPresets.size > 1) {
+                    val subTitle =
+                        if (selectedUltra.mode == Anime4kUltraMode.DEBLUR) {
+                            stringResource(Res.string.anime4k_ultra_sub_deblur_title)
+                        } else {
+                            stringResource(Res.string.anime4k_ultra_sub_sharp_title)
+                        }
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = subTitle,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(vertical = 4.dp),
+                    )
+                    val subOptions =
+                        subPresets.map { preset ->
+                            val label =
+                                when (preset) {
+                                    Anime4kUltraPreset.DBL -> stringResource(Res.string.anime4k_ultra_chip_dbl)
+                                    Anime4kUltraPreset.DBM -> stringResource(Res.string.anime4k_ultra_chip_dbm)
+                                    Anime4kUltraPreset.DBH -> stringResource(Res.string.anime4k_ultra_chip_dbh)
+                                    Anime4kUltraPreset.DBH_SHARP -> stringResource(Res.string.anime4k_ultra_chip_dbh_sharp)
+                                    Anime4kUltraPreset.SH -> stringResource(Res.string.anime4k_ultra_chip_sh)
+                                    Anime4kUltraPreset.SSH -> stringResource(Res.string.anime4k_ultra_chip_ssh)
+                                    Anime4kUltraPreset.BASE -> stringResource(Res.string.anime4k_ultra_mode_base)
+                                }
+                            preset.rawId to label
+                        }
+                    com.pilldev.zenith.feature.settings.ui.SettingsSegmentedButtonGroup(
+                        options = subOptions,
+                        selectedOption = selectedUltra.rawId,
+                        onOptionSelected = { playerSettingsManager.setAnime4kMode(it) },
+                        modifier = Modifier.padding(vertical = 6.dp),
+                    )
+                }
             }
             EnhancerEngine.ART_CNN -> {
                 val artCnnAvailability = ShaderAvailabilityValidator.checkEngine(
@@ -252,42 +338,6 @@ internal fun Anime4kAdvancedConfig(
                     )
                 }
             }
-            EnhancerEngine.GAN -> {
-                Spacer(modifier = Modifier.height(8.dp))
-                ListItem(
-                    modifier = Modifier.clip(MaterialTheme.shapes.medium).zenithPointerHand().clickable { showGanDialog = true },
-                    leadingContent = null,
-                    trailingContent = null,
-                    overlineContent = null,
-                    supportingContent = { Text(stringResource(Res.string.gan_preset_current_format, currentMode)) },
-                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    headlineContent = {
-                        Text(
-                            text = stringResource(Res.string.gan_preset_title),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            fontWeight = FontWeight.Bold,
-                        )
-                    },
-                )
-
-                if (showGanDialog) {
-                    val ganOptions = listOf(
-                        DialogOption(GanPreset.RESTORE_UL.rawId, stringResource(Res.string.gan_restore_ul), stringResource(Res.string.gan_restore_ul_desc)),
-                        DialogOption(GanPreset.RESTORE_UUL.rawId, stringResource(Res.string.gan_restore_uul), stringResource(Res.string.gan_restore_uul_desc)),
-                        DialogOption(GanPreset.UPSCALE_X2.rawId, stringResource(Res.string.gan_upscale_x2), stringResource(Res.string.gan_upscale_x2_desc)),
-                        DialogOption(GanPreset.UPSCALE_X3.rawId, stringResource(Res.string.gan_upscale_x3), stringResource(Res.string.gan_upscale_x3_desc)),
-                        DialogOption(GanPreset.UPSCALE_X4.rawId, stringResource(Res.string.gan_upscale_x4), stringResource(Res.string.gan_upscale_x4_desc)),
-                    )
-                    ZenithRadioDialog(
-                        title = stringResource(Res.string.gan_preset_title),
-                        options = ganOptions,
-                        selectedOptionId = ganOptions.find { currentMode.startsWith(it.id) }?.id ?: GanPreset.RESTORE_UL.rawId,
-                        onOptionSelected = { playerSettingsManager.setAnime4kMode(it) },
-                        onDismissRequest = { showGanDialog = false },
-                    )
-                }
-            }
             else -> Unit
         }
 
@@ -298,9 +348,6 @@ internal fun Anime4kAdvancedConfig(
             label = "post_process_alpha",
         )
         val krigEnabled by playerSettingsManager.krigBilateralEnabled.collectAsState()
-        val darkenEnabled by playerSettingsManager.anime4kDarken.collectAsState()
-        val thinEnabled by playerSettingsManager.anime4kThin.collectAsState()
-        val deblurEnabled by playerSettingsManager.anime4kDeblur.collectAsState()
         val casEnabled by playerSettingsManager.casSharpenEnabled.collectAsState()
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -327,27 +374,6 @@ internal fun Anime4kAdvancedConfig(
                 onCheckedChange = { playerSettingsManager.setKrigBilateralEnabled(it) },
             )
             PostProcessingSwitchRow(
-                title = stringResource(Res.string.post_darken),
-                subtitle = null,
-                checked = darkenEnabled,
-                enabled = !isDirectHw,
-                onCheckedChange = { playerSettingsManager.setAnime4kDarken(it) },
-            )
-            PostProcessingSwitchRow(
-                title = stringResource(Res.string.post_thin_lines),
-                subtitle = null,
-                checked = thinEnabled,
-                enabled = !isDirectHw,
-                onCheckedChange = { playerSettingsManager.setAnime4kThin(it) },
-            )
-            PostProcessingSwitchRow(
-                title = stringResource(Res.string.post_deblur),
-                subtitle = null,
-                checked = deblurEnabled,
-                enabled = !isDirectHw,
-                onCheckedChange = { playerSettingsManager.setAnime4kDeblur(it) },
-            )
-            PostProcessingSwitchRow(
                 title = stringResource(Res.string.post_cas_sharpen),
                 subtitle = stringResource(Res.string.post_cas_sharpen_desc),
                 checked = casEnabled,
@@ -356,41 +382,42 @@ internal fun Anime4kAdvancedConfig(
             )
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
-        val strengthState by playerSettingsManager.anime4kStrength.collectAsState()
-        var strength by remember(strengthState) { mutableStateOf(strengthState) }
-        val motion = MaterialTheme.zenithMotion
-        Column(modifier = Modifier.padding(vertical = 8.dp).alpha(postProcessAlpha)) {
-            val roundedStrength = ((strength * 10).roundToInt() / 10.0).toString()
-            AnimatedContent(
-                targetState = roundedStrength,
-                transitionSpec = {
-                    (
-                        fadeIn(motion.fastEffects()) +
-                            slideInVertically(motion.fastSpatial()) { -it / 4 }
-                    ) togetherWith (
-                        fadeOut(motion.fastEffects()) +
-                            slideOutVertically(motion.fastSpatial()) { it / 4 }
-                    ) using SizeTransform(clip = false)
-                },
-                label = "post_sharpen_strength",
-            ) { value ->
-                Text(
-                    text = stringResource(Res.string.post_sharpen_strength_format, value),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+        AnimatedVisibility(visible = casEnabled) {
+            val strengthState by playerSettingsManager.anime4kStrength.collectAsState()
+            var strength by remember(strengthState) { mutableStateOf(strengthState) }
+            val motion = MaterialTheme.zenithMotion
+            Column(modifier = Modifier.padding(top = 12.dp, bottom = 8.dp).alpha(postProcessAlpha)) {
+                val roundedStrength = ((strength * 10).roundToInt() / 10.0).toString()
+                AnimatedContent(
+                    targetState = roundedStrength,
+                    transitionSpec = {
+                        (
+                            fadeIn(motion.fastEffects()) +
+                                slideInVertically(motion.fastSpatial()) { -it / 4 }
+                        ) togetherWith (
+                            fadeOut(motion.fastEffects()) +
+                                slideOutVertically(motion.fastSpatial()) { it / 4 }
+                        ) using SizeTransform(clip = false)
+                    },
+                    label = "post_sharpen_strength",
+                ) { value ->
+                    Text(
+                        text = stringResource(Res.string.post_sharpen_strength_format, value),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Slider(
+                    value = strength,
+                    onValueChange = {
+                        strength = it
+                        playerSettingsManager.setAnime4kStrength(it)
+                    },
+                    enabled = !isDirectHw,
+                    valueRange = 0.0f..3.0f,
+                    steps = 29,
                 )
             }
-            Slider(
-                value = strength,
-                onValueChange = {
-                    strength = it
-                    playerSettingsManager.setAnime4kStrength(it)
-                },
-                enabled = !isDirectHw,
-                valueRange = 0.0f..3.0f,
-                steps = 29,
-            )
         }
     }
 }

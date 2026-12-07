@@ -165,9 +165,8 @@ public fun BookmarksScreen(
             )
         },
     ) { padding ->
-        val isNavRail = rememberNavigationSuiteType() == NavigationSuiteType.NavigationRail
         val bottomPadding by animateDpAsState(
-            targetValue = if (isNavRail) 24.dp else 100.dp,
+            targetValue = com.pilldev.zenith.ui.layout.zenithBottomContentPadding(),
             animationSpec = motion.defaultSpatial(),
             label = "bookmarks_bottom_padding",
         )
@@ -251,7 +250,7 @@ public fun BookmarksScreen(
                         actionLabel = stringResource(Res.string.status_all),
                         onActionClick = {
                             coroutineScope.launch {
-                                pagerState.animateScrollToPage(0)
+                                pagerState.animateScrollToPage(0, animationSpec = motion.defaultSpatial())
                             }
                         },
                         modifier =

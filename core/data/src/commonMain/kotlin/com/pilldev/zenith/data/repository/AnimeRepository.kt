@@ -409,7 +409,45 @@ open class AnimeRepository
                 query = query,
                 limit = limit,
                 page = page,
+                filters = buildMap {
+                    if (order.isNotBlank()) {
+                        put("order", order)
+                        put("sort", order)
+                    }
+                    if (!status.isNullOrBlank()) put("status", status)
+                    if (!rating.isNullOrBlank()) {
+                        put("rating", rating)
+                        put("maxRating", rating)
+                    }
+                    if (censored != null) {
+                        put("censored", censored.toString())
+                        put("allowAdult", (!censored).toString())
+                    }
+                    if (!genre.isNullOrBlank()) put("genre", genre)
+                    if (!kind.isNullOrBlank()) {
+                        put("kind", kind)
+                        put("format", kind)
+                    }
+                },
             )
+
+        override suspend fun getCatalogFilters(): List<com.pilldev.zenith.provider.model.FilterGroup> {
+            val catalog = getOrderedCatalogProviders().firstOrNull() ?: return emptyList()
+            return when (val result = catalog.getFilters()) {
+                is com.pilldev.zenith.provider.model.ProviderResult.Success -> result.data
+                is com.pilldev.zenith.provider.model.ProviderResult.Failure -> emptyList()
+            }
+        }
+
+        override suspend fun getCatalogContentPolicy(): com.pilldev.zenith.provider.model.CatalogContentPolicy {
+            val catalog = getOrderedCatalogProviders().firstOrNull()
+                ?: return com.pilldev.zenith.provider.model.CatalogContentPolicy()
+            return when (val result = catalog.getContentPolicy()) {
+                is com.pilldev.zenith.provider.model.ProviderResult.Success -> result.data
+                is com.pilldev.zenith.provider.model.ProviderResult.Failure ->
+                    com.pilldev.zenith.provider.model.CatalogContentPolicy()
+            }
+        }
 
         open fun clearCache() {
             val activeCatalogId = activeCatalogCacheKey()

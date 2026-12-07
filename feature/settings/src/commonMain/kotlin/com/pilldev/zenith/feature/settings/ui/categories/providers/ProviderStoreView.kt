@@ -343,7 +343,7 @@ public fun ProviderStoreView(
                 )
             }
 
-            Spacer(modifier = Modifier.height(if (isNavRail) 24.dp else 100.dp))
+            Spacer(modifier = Modifier.height(com.pilldev.zenith.ui.layout.zenithBottomContentPadding()))
         }
 
         SnackbarHost(

@@ -1,5 +1,6 @@
 package com.pilldev.zenith.domain.model
 
+import com.pilldev.zenith.provider.BalancerProvider
 import com.pilldev.zenith.provider.CatalogProvider
 import com.pilldev.zenith.provider.ImportProvider
 import com.pilldev.zenith.provider.MediaSourceProvider
@@ -21,9 +22,12 @@ public data class ProviderAvailability(
     val hasPosters: Boolean = false,
     val hasTrackers: Boolean = false,
     val hasImport: Boolean = false,
+    val hasStreaming: Boolean = false,
+    val hasTorrents: Boolean = false,
+    val hasBalancer: Boolean = false,
 ) {
     public val hasAny: Boolean
-        get() = hasCatalog || hasVideo || hasSubtitles || hasSkipTimings || hasPosters || hasTrackers || hasImport
+        get() = hasCatalog || hasVideo || hasSubtitles || hasSkipTimings || hasPosters || hasTrackers || hasImport || hasBalancer
 
     public companion object {
         public val NONE: ProviderAvailability = ProviderAvailability()
@@ -38,17 +42,20 @@ public fun Collection<ZenithProvider>.toProviderAvailability(): ProviderAvailabi
     var hasPosters = false
     var hasTrackers = false
     var hasImport = false
+    var hasStreaming = false
+    var hasTorrents = false
+    var hasBalancer = false
 
     for (provider in this) {
         val caps = provider.manifest.capabilities
         if (ProviderCapability.CATALOG in caps || provider is CatalogProvider) {
             hasCatalog = true
         }
-        if (ProviderCapability.MEDIA_SOURCE in caps ||
-            ProviderCapability.TORRENT_SOURCE in caps ||
-            provider is MediaSourceProvider ||
-            provider is TorrentSourceProvider
-        ) {
+        val streaming = ProviderCapability.MEDIA_SOURCE in caps || provider is MediaSourceProvider
+        val torrents = ProviderCapability.TORRENT_SOURCE in caps || provider is TorrentSourceProvider
+        if (streaming) hasStreaming = true
+        if (torrents) hasTorrents = true
+        if (streaming || torrents) {
             hasVideo = true
         }
         if (ProviderCapability.SUBTITLES in caps || provider is SubtitleSourceProvider) {
@@ -66,6 +73,9 @@ public fun Collection<ZenithProvider>.toProviderAvailability(): ProviderAvailabi
         if (ProviderCapability.IMPORT in caps || provider is ImportProvider) {
             hasImport = true
         }
+        if (ProviderCapability.BALANCER in caps || provider is BalancerProvider) {
+            hasBalancer = true
+        }
     }
 
     return ProviderAvailability(
@@ -76,5 +86,8 @@ public fun Collection<ZenithProvider>.toProviderAvailability(): ProviderAvailabi
         hasPosters = hasPosters,
         hasTrackers = hasTrackers,
         hasImport = hasImport,
+        hasStreaming = hasStreaming,
+        hasTorrents = hasTorrents,
+        hasBalancer = hasBalancer,
     )
 }

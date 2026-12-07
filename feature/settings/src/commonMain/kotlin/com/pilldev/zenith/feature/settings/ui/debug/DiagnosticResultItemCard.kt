@@ -34,7 +34,8 @@ import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Error
 import androidx.compose.material.icons.rounded.Warning
-import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.Surface
+import com.pilldev.zenith.ui.theme.zenithShapes
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -96,7 +97,11 @@ internal fun DiagnosticItemCard(
 ) {
     var expanded by rememberSaveable { mutableStateOf(false) }
 
-    ElevatedCard(modifier = modifier.fillMaxWidth()) {
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = MaterialTheme.zenithShapes.largeIncreased,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+    ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()

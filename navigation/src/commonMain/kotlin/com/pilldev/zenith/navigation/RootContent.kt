@@ -62,8 +62,8 @@ public fun RootContent(
     val motionScheme = MaterialTheme.zenithMotion
     val isLowPerf = LocalIsLowPerf.current
     val reduceMotion = isLowPerf || motionScheme.isReducedMotion
-    val effectsFadeSpec = if (reduceMotion) motionScheme.fastEffects<Float>() else motionScheme.defaultEffects<Float>()
-    val spatialSlideSpec = motionScheme.defaultSpatial<Float>()
+    val effectsFadeSpec = if (reduceMotion) motionScheme.defaultEffects<Float>() else motionScheme.slowEffects<Float>()
+    val spatialSlideSpec = motionScheme.screenTransitionSpatial<Float>()
 
     SharedTransitionLayout(
         modifier =
@@ -129,10 +129,21 @@ public fun RootContent(
         cachedOverlayChild = activeOverlay
     }
 
+    val overlayScaleSpec = motionScheme.fastSpatial<Float>()
     AnimatedVisibility(
         visible = activeOverlay != null,
-        enter = fadeIn(effectsFadeSpec),
-        exit = fadeOut(effectsFadeSpec),
+        enter =
+            if (reduceMotion) {
+                fadeIn(effectsFadeSpec)
+            } else {
+                fadeIn(effectsFadeSpec) + androidx.compose.animation.scaleIn(overlayScaleSpec, initialScale = 0.96f)
+            },
+        exit =
+            if (reduceMotion) {
+                fadeOut(effectsFadeSpec)
+            } else {
+                fadeOut(effectsFadeSpec) + androidx.compose.animation.scaleOut(overlayScaleSpec, targetScale = 0.96f)
+            },
     ) {
         cachedOverlayChild?.let { overlayChild ->
             when (overlayChild) {

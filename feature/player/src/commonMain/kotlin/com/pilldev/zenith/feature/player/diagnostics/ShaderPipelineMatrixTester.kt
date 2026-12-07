@@ -1,9 +1,9 @@
 package com.pilldev.zenith.feature.player.diagnostics
 
 import com.pilldev.zenith.domain.model.Anime4kPreset
+import com.pilldev.zenith.domain.model.Anime4kUltraPreset
 import com.pilldev.zenith.domain.model.ArtCnnModel
 import com.pilldev.zenith.domain.model.EnhancerEngine
-import com.pilldev.zenith.domain.model.GanPreset
 import com.pilldev.zenith.domain.model.GpuProfile
 import com.pilldev.zenith.feature.player.player.VideoEnhancerPipelineBuilder
 
@@ -57,7 +57,32 @@ public object ShaderPipelineMatrixTester {
             }
         }
 
-        // 2. ArtCNN Models x GPU Profiles
+        // 2. Anime4K-Ultra Presets
+        for (ultra in Anime4kUltraPreset.entries) {
+            testedCount++
+            val chain = VideoEnhancerPipelineBuilder.buildPipeline(
+                presetType = EnhancerEngine.ANIME4K_ULTRA.rawId,
+                presetMode = ultra.rawId,
+                isMobilePlatform = isMobilePlatform,
+                is4kVideo = false,
+                krigBilateral = true,
+                darken = false,
+                thin = false,
+                deblur = false,
+                casSharpen = false,
+            )
+            val missing = chain.filter { it !in availableShaderKeys }
+            if (missing.isNotEmpty()) {
+                val err = "❌ [Anime4K-Ultra] Пресет: ${ultra.name} (${ultra.rawId}) -> Отсутствуют шейдеры: $missing"
+                errors.add(err)
+                logs.add(err)
+            } else {
+                successCount++
+                logs.add("✅ [Anime4K-Ultra] ${ultra.rawId} -> ${chain.size} шейдеров: [${chain.joinToString(", ")}]")
+            }
+        }
+
+        // 3. ArtCNN Models x GPU Profiles
         for (model in ArtCnnModel.entries) {
             for (gpu in GpuProfile.entries) {
                 testedCount++
@@ -84,37 +109,8 @@ public object ShaderPipelineMatrixTester {
             }
         }
 
-        // 3. GAN Presets
-        for (gan in GanPreset.entries) {
-            testedCount++
-            val chain = VideoEnhancerPipelineBuilder.buildPipeline(
-                presetType = EnhancerEngine.GAN.rawId,
-                presetMode = gan.rawId,
-                isMobilePlatform = isMobilePlatform,
-                is4kVideo = false,
-                krigBilateral = true,
-                darken = false,
-                thin = false,
-                deblur = false,
-                casSharpen = false,
-            )
-            val missing = chain.filter { it !in availableShaderKeys }
-            if (missing.isNotEmpty()) {
-                val err = "❌ [GAN] Пресет: ${gan.name} (${gan.rawId}) -> Отсутствуют шейдеры: $missing"
-                errors.add(err)
-                logs.add(err)
-            } else {
-                successCount++
-                logs.add("✅ [GAN] ${gan.rawId} -> ${chain.size} шейдеров: [${chain.joinToString(", ")}]")
-            }
-        }
-
-        // 4. Other Engines (RAVU, AMD_CAS, CGI_3D)
-        val standaloneEngines = listOf(
-            EnhancerEngine.RAVU.rawId,
-            EnhancerEngine.AMD_CAS.rawId,
-            EnhancerEngine.CGI_3D.rawId,
-        )
+        // 4. Standalone Engine (RAVU)
+        val standaloneEngines = listOf(EnhancerEngine.RAVU.rawId)
         for (engine in standaloneEngines) {
             testedCount++
             val chain = VideoEnhancerPipelineBuilder.buildPipeline(
@@ -123,9 +119,6 @@ public object ShaderPipelineMatrixTester {
                 isMobilePlatform = isMobilePlatform,
                 is4kVideo = false,
                 krigBilateral = true,
-                darken = false,
-                thin = false,
-                deblur = false,
                 casSharpen = true,
             )
             val missing = chain.filter { it !in availableShaderKeys }
@@ -147,9 +140,6 @@ public object ShaderPipelineMatrixTester {
             isMobilePlatform = isMobilePlatform,
             is4kVideo = true,
             krigBilateral = true,
-            darken = true,
-            thin = true,
-            deblur = true,
             casSharpen = true,
         )
         val missingPost = fullPostProcessingChain.filter { it !in availableShaderKeys }
@@ -159,7 +149,7 @@ public object ShaderPipelineMatrixTester {
             logs.add(err)
         } else {
             successCount++
-            logs.add("✅ [Full Post-Processing 4K] (Darken, Thin, Deblur, Krig, CAS) -> ${fullPostProcessingChain.size} шейдеров: [${fullPostProcessingChain.joinToString(", ")}]")
+            logs.add("✅ [Full Post-Processing 4K] (Krig, CAS) -> ${fullPostProcessingChain.size} шейдеров: [${fullPostProcessingChain.joinToString(", ")}]")
         }
 
         val elapsedNanos = startNano.elapsedNow().inWholeNanoseconds

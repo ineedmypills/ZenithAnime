@@ -24,10 +24,15 @@ import androidx.compose.material3.windowsizeclass.WindowSizeClass
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
@@ -36,9 +41,11 @@ import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.pilldev.zenith.feature.bookmarks.ui.BookmarksContent
 import com.pilldev.zenith.feature.home.ui.HomeContent
 import com.pilldev.zenith.feature.search.ui.SearchContent
+import com.pilldev.zenith.feature.settings.component.SettingsComponent
 import com.pilldev.zenith.feature.settings.ui.SettingsMainScreen
 import com.pilldev.zenith.ui.components.DesktopNavDestination
 import com.pilldev.zenith.ui.components.DesktopNavigationRail
+import com.pilldev.zenith.ui.layout.LocalBottomBarHeight
 import com.pilldev.zenith.ui.layout.LocalNavigationSuiteType
 import com.pilldev.zenith.ui.layout.LocalWindowSizeClass
 import com.pilldev.zenith.ui.layout.NavigationSuiteType
@@ -72,7 +79,7 @@ public fun RootMainContent(
     val isLowPerf = LocalIsLowPerf.current
     val motionScheme = MaterialTheme.zenithMotion
     val reduceMotion = isLowPerf || motionScheme.isReducedMotion
-    val effectsFadeSpec = if (reduceMotion) motionScheme.fastEffects<Float>() else motionScheme.defaultEffects<Float>()
+    val effectsFadeSpec = if (reduceMotion) motionScheme.defaultEffects<Float>() else motionScheme.slowEffects<Float>()
     val spatialOffsetSpec = motionScheme.defaultSpatial<IntOffset>()
     val spatialSizeSpec = motionScheme.defaultSpatial<IntSize>()
 
@@ -94,14 +101,33 @@ public fun RootMainContent(
     val isBlurEnabled = blurSettings.panels
     val sharedTransitionScope = LocalSharedTransitionScope.current
 
+    val settingsChildStackState =
+        (activeTab as? MainComponent.Child.Settings)
+            ?.component
+            ?.childStack
+            ?.subscribeAsState()
+    val isInSettingsSubscreen =
+        activeTab is MainComponent.Child.Settings &&
+            settingsChildStackState?.value?.active?.instance !is SettingsComponent.Child.Main
+
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
         val useNavRail = isTv || maxWidth >= 600.dp || (maxHeight < 480.dp && maxWidth >= 400.dp)
         val navSuiteType = if (useNavRail) NavigationSuiteType.NavigationRail else NavigationSuiteType.NavigationBar
         val currentWindowSizeClass = WindowSizeClass.calculateFromSize(DpSize(maxWidth, maxHeight))
+        val density = LocalDensity.current
+        var measuredBottomBarHeight by remember { mutableStateOf(0.dp) }
+        val showBottomBar = isRootMainActive && !useNavRail && !isInSettingsSubscreen
+        val effectiveBottomBarHeight =
+            when {
+                !showBottomBar -> 0.dp
+                measuredBottomBarHeight > 0.dp -> measuredBottomBarHeight
+                else -> 80.dp
+            }
 
         CompositionLocalProvider(
             LocalNavigationSuiteType provides navSuiteType,
             LocalWindowSizeClass provides currentWindowSizeClass,
+            LocalBottomBarHeight provides effectiveBottomBarHeight,
         ) {
             Scaffold(
                 modifier = Modifier.fillMaxSize(),
@@ -230,7 +256,7 @@ public fun RootMainContent(
             }
 
             AnimatedVisibility(
-                visible = isRootMainActive && !useNavRail,
+                visible = showBottomBar,
                 enter =
                     if (reduceMotion) {
                         fadeIn(animationSpec = effectsFadeSpec)
@@ -257,6 +283,10 @@ public fun RootMainContent(
                     isBlurEnabled = isBlurEnabled,
                     mainHazeState = activeHazeState,
                     onTabSelect = { mainComponent.selectTab(it) },
+                    modifier =
+                        Modifier.onSizeChanged { size ->
+                            measuredBottomBarHeight = with(density) { size.height.toDp() }
+                        },
                 )
             }
         }

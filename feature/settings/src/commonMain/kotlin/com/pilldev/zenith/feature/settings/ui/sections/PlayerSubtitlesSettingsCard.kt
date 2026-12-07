@@ -148,6 +148,28 @@ public fun PlayerSubtitlesSettingsCard(
                 steps = 29,
                 modifier = Modifier.fillMaxWidth(),
             )
+            val deviceCapabilities = com.pilldev.zenith.ui.compatibility.LocalDeviceCapabilities.current
+            val subtitleAvailability = androidx.compose.runtime.remember(deviceCapabilities, subtitleScale) {
+                com.pilldev.zenith.domain.model.OptionCompatibilityValidator.evaluate(
+                    optionId = com.pilldev.zenith.domain.model.AppOptionId.SUBTITLE_SCALE,
+                    capabilities = deviceCapabilities,
+                    providers = com.pilldev.zenith.domain.model.ProviderAvailability.NONE,
+                    input = com.pilldev.zenith.domain.model.OptionCompatibilityInput(subtitleScale = subtitleScale),
+                )
+            }
+            val advisories = (subtitleAvailability as? com.pilldev.zenith.domain.model.OptionAvailability.Available)?.advisories.orEmpty()
+            if (advisories.isNotEmpty()) {
+                com.pilldev.zenith.ui.compatibility.OptionAdvisoryBanner(
+                    advisories = advisories,
+                    onResolve = { res ->
+                        if (res is com.pilldev.zenith.domain.model.OptionResolution.ReduceSubtitleScale) {
+                            playerSettingsManager.setSubtitleFontScale(1.0f)
+                        }
+                    },
+                    modifier = Modifier.padding(top = 6.dp),
+                    testTag = "advisory_subtitle_scale",
+                )
+            }
         }
 
         // Preferred subtitle language

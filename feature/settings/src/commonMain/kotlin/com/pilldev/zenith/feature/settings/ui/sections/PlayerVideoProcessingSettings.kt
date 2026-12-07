@@ -78,10 +78,25 @@ internal fun PlayerVideoProcessingSettings(
     modifier: Modifier = Modifier,
 ) {
     val motion = MaterialTheme.zenithMotion
+    val deviceCapabilities = com.pilldev.zenith.ui.compatibility.LocalDeviceCapabilities.current
+    val mpvAvailability = remember(deviceCapabilities) {
+        com.pilldev.zenith.domain.model.OptionCompatibilityValidator.evaluate(
+            optionId = com.pilldev.zenith.domain.model.AppOptionId.MPV_ENGINE_SECTION,
+            capabilities = deviceCapabilities,
+            providers = com.pilldev.zenith.domain.model.ProviderAvailability.NONE,
+            input = com.pilldev.zenith.domain.model.OptionCompatibilityInput(),
+        )
+    }
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
+        if (mpvAvailability is com.pilldev.zenith.domain.model.OptionAvailability.Blocked) {
+            com.pilldev.zenith.ui.compatibility.GroupBlockBanner(
+                availability = mpvAvailability,
+                testTag = "notice_mpv_missing",
+            )
+        }
         Surface(
             modifier = Modifier.fillMaxWidth().animateContentSize(motion.defaultSpatial()),
             shape = MaterialTheme.shapes.extraLarge,
@@ -130,12 +145,23 @@ private fun PlayerDecoderAndAudioCard(component: SettingsComponent) {
     val playerSettingsManager = component.playerSettingsManager
     val motion = MaterialTheme.zenithMotion
     val currentDecoder by playerSettingsManager.decoderType.collectAsState()
-    val decoderOptions = listOf(
-        DialogOption("auto", "Auto", stringResource(Res.string.player_video_decoder_auto)),
-        DialogOption("mediacodec-copy", "HW+", stringResource(Res.string.player_video_decoder_hw_copy)),
-        DialogOption("mediacodec", "HW", stringResource(Res.string.player_video_decoder_mediacodec)),
-        DialogOption("no", "SW", stringResource(Res.string.player_video_decoder_sw)),
-    )
+    val deviceCapabilities = com.pilldev.zenith.ui.compatibility.LocalDeviceCapabilities.current
+    val decoderOptions = remember(deviceCapabilities.platform) {
+        if (deviceCapabilities.platform == com.pilldev.zenith.domain.model.AppPlatform.Desktop) {
+            listOf(
+                DialogOption("auto", "Auto", "Automatic hardware/software decoding"),
+                DialogOption("auto-copy", "HW+", "Hardware decode with copy-back for shaders & filters"),
+                DialogOption("no", "SW", "Software CPU decoding"),
+            )
+        } else {
+            listOf(
+                DialogOption("auto", "Auto", "Automatic"),
+                DialogOption("mediacodec-copy", "HW+", "Hardware+ (Copy)"),
+                DialogOption("mediacodec", "HW", "Direct MediaCodec"),
+                DialogOption("no", "SW", "Software"),
+            )
+        }
+    }
     val currentDecoderTitle = decoderOptions.find { it.id == currentDecoder }?.title ?: "Auto"
     val isDecoderDialogVisible = remember { mutableStateOf(false) }
 
@@ -241,7 +267,11 @@ private fun PlayerDecoderAndAudioCard(component: SettingsComponent) {
             },
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
         )
-        AnimatedVisibility(visible = isDirectHw) {
+        AnimatedVisibility(
+            visible = isDirectHw,
+            enter = fadeIn(motion.fastEffects()) + androidx.compose.animation.expandVertically(motion.defaultSpatial()),
+            exit = fadeOut(motion.fastEffects()) + androidx.compose.animation.shrinkVertically(motion.defaultSpatial()),
+        ) {
             OutlinedButton(
                 onClick = { playerSettingsManager.setDecoderType("mediacodec-copy") },
                 shape = CircleShape,
@@ -306,7 +336,11 @@ private fun PlayerDecoderAndAudioCard(component: SettingsComponent) {
             trailingContent = { Switch(checked = isAmbientEnabled, onCheckedChange = null) },
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
         )
-        AnimatedVisibility(visible = isAmbientEnabled) {
+        AnimatedVisibility(
+            visible = isAmbientEnabled,
+            enter = fadeIn(motion.fastEffects()) + androidx.compose.animation.expandVertically(motion.defaultSpatial()),
+            exit = fadeOut(motion.fastEffects()) + androidx.compose.animation.shrinkVertically(motion.defaultSpatial()),
+        ) {
             Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
                 val intensityPercent = (ambientIntensity * 100).toInt()
                 val intensityTitle = stringResource(Res.string.player_ambient_intensity_title)

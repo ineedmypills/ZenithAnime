@@ -25,7 +25,12 @@ import com.materialkolor.PaletteStyle
 import com.materialkolor.dynamiccolor.ColorSpec
 import com.materialkolor.rememberDynamicMaterialThemeState
 import com.pilldev.zenith.domain.model.DarkModeConfig
+import com.pilldev.zenith.domain.model.DeviceCapabilities
+import com.pilldev.zenith.domain.model.OptionCompatibilityInput
+import com.pilldev.zenith.domain.model.OptionCompatibilityValidator
+import com.pilldev.zenith.domain.model.ProviderAvailability
 import com.pilldev.zenith.domain.model.ThemeMode
+import com.pilldev.zenith.ui.compatibility.LocalDeviceCapabilities
 import com.pilldev.zenith.ui.layout.LocalWindowSizeClass
 import com.pilldev.zenith.ui.layout.LocalZenithWidthSizeClass
 import com.pilldev.zenith.ui.layout.calculateWindowSize
@@ -64,6 +69,13 @@ public class ZenithMotionScheme(
     public fun <T> fastSpatial(): FiniteAnimationSpec<T> = if (isReducedMotion) snap() else spring(dampingRatio = fastSpatialDamping, stiffness = fastSpatialStiffness)
 
     public fun <T> slowSpatial(): FiniteAnimationSpec<T> = if (isReducedMotion) snap() else spring(dampingRatio = slowSpatialDamping, stiffness = slowSpatialStiffness)
+
+    /**
+     * Near-critically damped spring for full-viewport navigation slides so pages glide smoothly
+     * without bouncing past the viewport edge and exposing background gaps.
+     */
+    public fun <T> screenTransitionSpatial(): FiniteAnimationSpec<T> =
+        if (isReducedMotion) snap() else spring(dampingRatio = 0.95f, stiffness = 320f)
 
     public fun <T> defaultEffects(): SpringSpec<T> = spring(dampingRatio = defaultEffectsDamping, stiffness = defaultEffectsStiffness)
 
@@ -137,6 +149,21 @@ public val LocalBlurSettings: ProvidableCompositionLocal<BlurSettings> =
     }
 
 @Composable
+public fun rememberExpressivePreviewSwatches(isDark: Boolean): List<Color> {
+    val seed = rememberPlatformWallpaperSeed(isDark)
+    val state =
+        rememberDynamicMaterialThemeState(
+            seedColor = seed,
+            isDark = isDark,
+            style = PaletteStyle.TonalSpot,
+            specVersion = ColorSpec.SpecVersion.SPEC_2025,
+            isAmoled = false,
+        )
+    val scheme = state.colorScheme
+    return listOf(scheme.primary, scheme.secondary, scheme.tertiary)
+}
+
+@Composable
 public fun ZenithTheme(
     darkModeConfig: DarkModeConfig = DarkModeConfig.SYSTEM,
     themeMode: ThemeMode = ThemeMode.ZENITH,
@@ -150,22 +177,44 @@ public fun ZenithTheme(
     isLowPerf: Boolean = false,
     content: @Composable () -> Unit,
 ) {
-    val isZenithMode = themeMode == ThemeMode.ZENITH
     val darkTheme =
-        if (isZenithMode) {
-            true
-        } else {
-            when (darkModeConfig) {
-                DarkModeConfig.DARK -> true
-                DarkModeConfig.LIGHT -> false
-                DarkModeConfig.SYSTEM -> isSystemInDarkTheme()
-            }
+        when (darkModeConfig) {
+            DarkModeConfig.DARK -> true
+            DarkModeConfig.LIGHT -> false
+            DarkModeConfig.SYSTEM -> isSystemInDarkTheme()
         }
-    val effectiveAmoledMode = if (isZenithMode) true else amoledMode
+    val deviceCapabilities: DeviceCapabilities = LocalDeviceCapabilities.current
+    val effectiveSettings = remember(
+        deviceCapabilities,
+        darkModeConfig,
+        themeMode,
+        amoledMode,
+        isImmersiveEnabled,
+        isBlurEnabled,
+        darkTheme,
+    ) {
+        OptionCompatibilityValidator.computeEffectiveSettings(
+            capabilities = deviceCapabilities,
+            providers = ProviderAvailability.NONE,
+            input = OptionCompatibilityInput(
+                themeMode = themeMode,
+                darkModeConfig = darkModeConfig,
+                systemDarkTheme = darkTheme,
+                isAmoledEnabled = amoledMode,
+                isImmersiveEnabled = isImmersiveEnabled,
+                isBlurEnabled = isBlurEnabled,
+            ),
+        )
+    }
+    val effectiveThemeMode = effectiveSettings.effectiveThemeMode
+    val effectiveAmoledMode = effectiveSettings.effectiveAmoled
+    val effectiveImmersiveEnabled = effectiveSettings.effectiveImmersive
+    val effectiveBlurEnabled = effectiveSettings.effectiveBlur && !isLowPerf
+
     val immersivePrimary = LocalImmersivePrimary.current
 
     val systemWallpaperSeed = rememberPlatformWallpaperSeed(darkTheme)
-    val isImmersiveActive = isImmersiveEnabled && immersivePrimary != null
+    val isImmersiveActive = effectiveImmersiveEnabled && immersivePrimary != null
     val seed = if (isImmersiveActive) immersivePrimary else systemWallpaperSeed
 
     val dynamicThemeState =
@@ -181,9 +230,15 @@ public fun ZenithTheme(
         if (isImmersiveActive) {
             dynamicThemeState.colorScheme
         } else {
-            when (themeMode) {
+            when (effectiveThemeMode) {
                 ThemeMode.EXPRESSIVE -> dynamicThemeState.colorScheme
-                ThemeMode.ZENITH -> ZenithNeonColorScheme.toAmoled()
+                ThemeMode.ZENITH -> {
+                    if (darkTheme) {
+                        if (effectiveAmoledMode) ZenithNeonColorScheme.toAmoled() else ZenithNeonColorScheme
+                    } else {
+                        ZenithLightColorScheme
+                    }
+                }
                 ThemeMode.STANDARD -> {
                     if (darkTheme) {
                         if (effectiveAmoledMode) StandardDarkColorScheme.toAmoled() else StandardDarkColorScheme
@@ -204,16 +259,16 @@ public fun ZenithTheme(
         LocalZenithWidthSizeClass provides zenithWidthSizeClass,
         LocalZenithShapes provides DefaultZenithShapes,
         LocalZenithMotionScheme provides motionScheme,
-        LocalBlurEnabled provides isBlurEnabled,
+        LocalBlurEnabled provides effectiveBlurEnabled,
         LocalDynamicIconColorEnabled provides isDynamicIconColorEnabled,
         LocalIsDarkTheme provides darkTheme,
         LocalIsAmoledMode provides (effectiveAmoledMode && darkTheme),
         LocalHazePerformanceMode provides performanceMode,
         LocalIsLowPerf provides isLowPerf,
-        LocalIsImmersiveEnabled provides isImmersiveEnabled,
+        LocalIsImmersiveEnabled provides effectiveImmersiveEnabled,
         LocalEmphasizedTypography provides EmphasizedTypography,
         LocalBlurSettings provides
-            remember(isBlurEnabled, isBlurPanelsEnabled, isBlurCardsEnabled, isBlurDetailsEnabled, isLowPerf) {
+            remember(effectiveBlurEnabled, isBlurPanelsEnabled, isBlurCardsEnabled, isBlurDetailsEnabled, isLowPerf) {
                 if (isLowPerf) {
                     BlurSettings(
                         panels = false,

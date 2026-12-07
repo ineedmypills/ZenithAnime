@@ -27,23 +27,17 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.arkivanov.decompose.retainedComponent
 import com.pilldev.zenith.domain.model.DarkModeConfig
-import com.pilldev.zenith.domain.model.ThemeMode
 import com.pilldev.zenith.navigation.RootContent
 import com.pilldev.zenith.ui.theme.ZenithTheme
 
 internal fun resolveIsDarkTheme(
-    themeMode: ThemeMode,
     darkModeConfig: DarkModeConfig,
     isSystemDark: Boolean,
 ): Boolean =
-    if (themeMode == ThemeMode.ZENITH) {
-        true
-    } else {
-        when (darkModeConfig) {
-            DarkModeConfig.DARK -> true
-            DarkModeConfig.LIGHT -> false
-            DarkModeConfig.SYSTEM -> isSystemDark
-        }
+    when (darkModeConfig) {
+        DarkModeConfig.DARK -> true
+        DarkModeConfig.LIGHT -> false
+        DarkModeConfig.SYSTEM -> isSystemDark
     }
 
 public class MainActivity : ComponentActivity() {
@@ -119,7 +113,6 @@ public class MainActivity : ComponentActivity() {
         val appIcon by themeManager.appIcon.collectAsState()
 
         val isDarkTheme = resolveIsDarkTheme(
-            themeMode = currentThemeMode,
             darkModeConfig = darkModeConfig,
             isSystemDark = isSystemInDarkTheme(),
         )
@@ -168,9 +161,18 @@ public class MainActivity : ComponentActivity() {
             }
         }
 
+        val isOfflineModeUserEnabled by appComponent.playerSettingsManager.isOfflineMode.collectAsState()
+        val deviceCapabilities = com.pilldev.zenith.ui.compatibility.rememberPlatformDeviceCapabilities(
+            isPowerSaveMode = isLowPerf,
+            isOffline = isOfflineModeUserEnabled,
+            isOfflineModeUserEnabled = isOfflineModeUserEnabled,
+            notificationsGranted = appComponent.notificationPermissionManager.isPermissionGranted(),
+        )
+
         androidx.compose.runtime.CompositionLocalProvider(
             com.pilldev.zenith.ui.haptic.LocalHapticManager provides appComponent.hapticFeedbackManager,
             com.pilldev.zenith.ui.permission.LocalNotificationPermissionManager provides appComponent.notificationPermissionManager,
+            com.pilldev.zenith.ui.compatibility.LocalDeviceCapabilities provides deviceCapabilities,
         ) {
             ZenithTheme(
                 darkModeConfig = darkModeConfig,

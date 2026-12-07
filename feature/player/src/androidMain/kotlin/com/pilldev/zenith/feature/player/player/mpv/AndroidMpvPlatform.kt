@@ -1,6 +1,8 @@
 package com.pilldev.zenith.feature.player.player.mpv
 
 import android.content.Context
+import com.pilldev.zenith.domain.model.ShaderAvailability
+import com.pilldev.zenith.domain.model.ShaderAvailabilityValidator
 import com.pilldev.zenith.domain.repository.PlayerSettingsRepository
 import com.pilldev.zenith.feature.player.player.VulkanShaderCapabilities
 
@@ -16,8 +18,12 @@ internal class AndroidMpvPlatform(
         VulkanShaderCapabilities.isVulkanSupported(context)
     }
 
+    override val isVulkanHardwareSupported: Boolean
+        get() = isHardwareVulkanSupported
+
+    // On Android, gpu-context=androidvk requires vo=gpu-next; never pass androidvk with legacy vo=gpu.
     val isVulkanActive: Boolean
-        get() = playerSettings.useVulkan.value && isHardwareVulkanSupported
+        get() = playerSettings.useVulkan.value && playerSettings.useGpuNext.value && isHardwareVulkanSupported
 
     override fun baseOptions(): List<Pair<String, String>> {
         val useGpuNext = playerSettings.useGpuNext.value
@@ -45,18 +51,24 @@ internal class AndroidMpvPlatform(
         shaders: List<String>,
         videoWidth: Int,
         videoHeight: Int,
-    ): Boolean {
-        if (videoWidth > 0 && videoHeight > 0 && videoWidth * videoHeight >= 3840 * 2160) {
-            return true
-        }
-        if (videoHeight > 1080) {
-            return true
-        }
-        if ((!isVulkanActive || !playerSettings.useGpuNext.value) &&
-            shaders.any { it.contains("CMP") || it.contains("ArtCNN") }
-        ) {
-            return true
-        }
-        return false
-    }
+    ): Boolean = !checkShaderPipeline(shaders, videoWidth, videoHeight, activeVo = null).isAvailable
+
+    override fun checkShaderPipeline(
+        shaders: List<String>,
+        videoWidth: Int,
+        videoHeight: Int,
+        activeVo: String?,
+    ): ShaderAvailability =
+        ShaderAvailabilityValidator.checkPipeline(
+            shaders = shaders,
+            decoderType = playerSettings.decoderType.value,
+            useGpuNext = playerSettings.useGpuNext.value,
+            useVulkan = playerSettings.useVulkan.value,
+            isVulkanHardwareSupported = isHardwareVulkanSupported,
+            isMobile = true,
+            isSoftwareRenderTier = false,
+            videoWidth = videoWidth,
+            videoHeight = videoHeight,
+            activeVo = activeVo,
+        )
 }

@@ -67,4 +67,46 @@ class NavigationComponentTest {
         component.onAuthSuccess()
         assertEquals(1, callbackCount)
     }
+
+    @Test
+    fun resolveSplashReplacementStack_replacesSingleSplash() {
+        val result =
+            resolveSplashReplacementStack(
+                stack = listOf(RootComponent.Config.Splash),
+                targetConfig = RootComponent.Config.Main(),
+            )
+        assertEquals(listOf<RootComponent.Config>(RootComponent.Config.Main()), result)
+    }
+
+    @Test
+    fun resolveSplashReplacementStack_preservesDeepLinkAboveSplash() {
+        val details = RootComponent.Config.Details(animeId = 42)
+        val result =
+            resolveSplashReplacementStack(
+                stack = listOf(RootComponent.Config.Splash, details),
+                targetConfig = RootComponent.Config.Main(),
+            )
+        assertEquals(listOf(RootComponent.Config.Main(), details), result)
+    }
+
+    @Test
+    fun resolveSplashReplacementStack_leavesRestoredStackWithoutSplashUnchanged() {
+        val restored = listOf(RootComponent.Config.Main(), RootComponent.Config.Details(animeId = 42))
+        val result =
+            resolveSplashReplacementStack(
+                stack = restored,
+                targetConfig = RootComponent.Config.Main(),
+            )
+        assertEquals(restored, result)
+    }
+
+    @Test
+    fun resolveSplashReplacementStack_avoidsDuplicateTargetWhenAlreadyPresent() {
+        val result =
+            resolveSplashReplacementStack(
+                stack = listOf(RootComponent.Config.Splash, RootComponent.Config.Main()),
+                targetConfig = RootComponent.Config.Main(),
+            )
+        assertEquals(listOf<RootComponent.Config>(RootComponent.Config.Main()), result)
+    }
 }

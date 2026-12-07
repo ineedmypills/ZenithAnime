@@ -4,6 +4,8 @@ import com.pilldev.zenith.domain.model.Anime
 import com.pilldev.zenith.domain.model.HomeDataResult
 import com.pilldev.zenith.domain.model.RelatedAnime
 import com.pilldev.zenith.domain.model.ResolvedPoster
+import com.pilldev.zenith.provider.model.CatalogContentPolicy
+import com.pilldev.zenith.provider.model.FilterGroup
 
 public interface AnimeRepository {
     public val bookmarksFlow: kotlinx.coroutines.flow.StateFlow<Map<Int, com.pilldev.zenith.domain.model.BookmarkItem>>
@@ -84,4 +86,8 @@ public interface AnimeRepository {
     public suspend fun getTrendingCache(): List<Anime>?
 
     public suspend fun getSeasonalCache(): List<Anime>?
+
+    public suspend fun getCatalogFilters(): List<FilterGroup> = emptyList()
+
+    public suspend fun getCatalogContentPolicy(): CatalogContentPolicy = CatalogContentPolicy()
 }

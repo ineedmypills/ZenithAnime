@@ -210,7 +210,7 @@ internal fun InstructionsCard() {
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp),
         )
-        ZenithGlassCard(systemStatusManager = null) {
+        ZenithGlassCard {
             Column(
                 modifier = Modifier.padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -296,7 +296,7 @@ internal fun SummarySection(
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp),
         )
-        ZenithGlassCard(systemStatusManager = null) {
+        ZenithGlassCard {
             Column(
                 modifier = Modifier.padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),

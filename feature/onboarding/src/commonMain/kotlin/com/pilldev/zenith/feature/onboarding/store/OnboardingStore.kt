@@ -38,6 +38,14 @@ public interface OnboardingStore : Store<OnboardingStore.Intent, OnboardingStore
             val type: String,
         ) : Intent()
 
+        public data class SetUseGpuNext(
+            val enabled: Boolean,
+        ) : Intent()
+
+        public data class SetUseVulkan(
+            val enabled: Boolean,
+        ) : Intent()
+
         public data class SetAnime4kType(
             val type: String,
         ) : Intent()
@@ -86,6 +94,8 @@ public interface OnboardingStore : Store<OnboardingStore.Intent, OnboardingStore
         val darkModeConfig: DarkModeConfig = DarkModeConfig.SYSTEM,
         val isImmersiveMode: Boolean = true,
         val decoderType: String = "hw+",
+        val useGpuNext: Boolean = false,
+        val useVulkan: Boolean = false,
         val anime4kType: String = "off",
         val debandingEnabled: Boolean = false,
         val casSharpenEnabled: Boolean = false,

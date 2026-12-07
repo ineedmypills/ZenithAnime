@@ -2,7 +2,6 @@ package com.pilldev.zenith.feature.settings.ui.categories
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -72,6 +71,7 @@ import com.pilldev.zenith.ui.components.zenithPointerHand
 import com.pilldev.zenith.ui.layout.LocalZenithWidthSizeClass
 import com.pilldev.zenith.ui.layout.ZenithWidthSizeClass
 import com.pilldev.zenith.ui.layout.horizontalMargin
+import com.pilldev.zenith.ui.theme.zenithMotion
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -351,7 +351,14 @@ public fun DebugDiagnosticsCategory(
                     }
                 }
 
-                AnimatedVisibility(visible = isRunning || (results.isNotEmpty() && selectedTab == 0)) {
+                val debugMotion = MaterialTheme.zenithMotion
+                AnimatedVisibility(
+                    visible = isRunning || (results.isNotEmpty() && selectedTab == 0),
+                    enter = androidx.compose.animation.fadeIn(debugMotion.fastEffects()) +
+                        androidx.compose.animation.expandVertically(debugMotion.defaultSpatial()),
+                    exit = androidx.compose.animation.fadeOut(debugMotion.fastEffects()) +
+                        androidx.compose.animation.shrinkVertically(debugMotion.defaultSpatial()),
+                ) {
                     DiagnosticLiveLogBox(
                         isRunning = isRunning,
                         currentStepText = currentStepText,
@@ -362,7 +369,7 @@ public fun DebugDiagnosticsCategory(
 
                 Crossfade(
                     targetState = selectedTab,
-                    animationSpec = spring(dampingRatio = 1.0f, stiffness = 1600f),
+                    animationSpec = debugMotion.defaultEffects(),
                     label = "debug_tab_crossfade",
                 ) { tab ->
                     Column(
@@ -437,7 +444,7 @@ public fun DebugDiagnosticsCategory(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(if (isNavRail) 24.dp else 100.dp))
+                Spacer(modifier = Modifier.height(com.pilldev.zenith.ui.layout.zenithBottomContentPadding()))
             }
 
             SnackbarHost(

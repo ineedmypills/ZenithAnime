@@ -3,7 +3,6 @@ package com.pilldev.zenith.feature.player.ui
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -45,6 +44,7 @@ import com.pilldev.zenith.domain.model.AniSkipResult
 import com.pilldev.zenith.ui.components.ZenithRollingDigits
 import com.pilldev.zenith.ui.components.zenithPointerHand
 import com.pilldev.zenith.ui.format.formatPlayerTime
+import com.pilldev.zenith.ui.theme.zenithMotion
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import org.jetbrains.compose.resources.stringResource
@@ -90,13 +90,37 @@ internal fun PlayerProgressBar(
     val currentSession = seekSession ?: lastSession
     val isActive = isDragging || isSeeking
 
+    val motion = MaterialTheme.zenithMotion
+    val reduceMotion = com.pilldev.zenith.ui.theme.LocalIsLowPerf.current || motion.isReducedMotion
+    val fastSpatialDp = if (reduceMotion) {
+        androidx.compose.animation.core
+            .snap()
+    } else {
+        motion.fastSpatial<androidx.compose.ui.unit.Dp>()
+    }
+    val defaultSpatialDp = if (reduceMotion) {
+        androidx.compose.animation.core
+            .snap()
+    } else {
+        motion.defaultSpatial<androidx.compose.ui.unit.Dp>()
+    }
+    val defaultEffectsFloat = if (reduceMotion) {
+        androidx.compose.animation.core
+            .snap()
+    } else {
+        motion.defaultEffects<Float>()
+    }
+    val defaultSpatialFloat = if (reduceMotion) {
+        androidx.compose.animation.core
+            .snap()
+    } else {
+        motion.defaultSpatial<Float>()
+    }
+
     // M3 Expressive Smart Track: 4dp at rest, expands to 10dp when active
     val trackHeight by animateDpAsState(
         targetValue = if (isActive) 10.dp else 4.dp,
-        animationSpec = spring(
-            dampingRatio = 0.7f,
-            stiffness = 600f,
-        ),
+        animationSpec = fastSpatialDp,
         label = "trackHeight",
     )
 
@@ -125,50 +149,32 @@ internal fun PlayerProgressBar(
 
     val thumbWidth by animateDpAsState(
         targetValue = targetWidth,
-        animationSpec = spring(
-            dampingRatio = 0.6f,
-            stiffness = 800f,
-        ),
+        animationSpec = fastSpatialDp,
         label = "thumbWidth",
     )
     val thumbHeight by animateDpAsState(
         targetValue = targetHeight,
-        animationSpec = spring(
-            dampingRatio = 0.6f,
-            stiffness = 800f,
-        ),
+        animationSpec = fastSpatialDp,
         label = "thumbHeight",
     )
     val cornerRadius by animateDpAsState(
         targetValue = targetCorner,
-        animationSpec = spring(
-            dampingRatio = 0.6f,
-            stiffness = 800f,
-        ),
+        animationSpec = fastSpatialDp,
         label = "cornerRadius",
     )
     val thumbElevation by animateDpAsState(
         targetValue = targetElevation,
-        animationSpec = spring(
-            dampingRatio = 0.8f,
-            stiffness = 380f,
-        ),
+        animationSpec = defaultSpatialDp,
         label = "thumbElevation",
     )
     val textAlpha by animateFloatAsState(
         targetValue = targetTextAlpha,
-        animationSpec = spring(
-            dampingRatio = 1.0f,
-            stiffness = 1600f,
-        ),
+        animationSpec = defaultEffectsFloat,
         label = "textAlpha",
     )
     val textScale by animateFloatAsState(
         targetValue = targetTextScale,
-        animationSpec = spring(
-            dampingRatio = 0.8f,
-            stiffness = 380f,
-        ),
+        animationSpec = defaultSpatialFloat,
         label = "textScale",
     )
 
@@ -283,10 +289,8 @@ internal fun PlayerProgressBar(
         // Floating timestamp preview badge during dragging
         AnimatedVisibility(
             visible = isDragging,
-            enter = fadeIn(spring(dampingRatio = 1.0f, stiffness = 1600f)) +
-                scaleIn(spring(dampingRatio = 0.8f, stiffness = 380f)),
-            exit = fadeOut(spring(dampingRatio = 1.0f, stiffness = 1600f)) +
-                scaleOut(spring(dampingRatio = 0.8f, stiffness = 380f)),
+            enter = fadeIn(defaultEffectsFloat) + scaleIn(defaultSpatialFloat),
+            exit = fadeOut(defaultEffectsFloat) + scaleOut(defaultSpatialFloat),
             modifier = Modifier
                 .align(Alignment.TopCenter)
                 .offset(y = (-36).dp),

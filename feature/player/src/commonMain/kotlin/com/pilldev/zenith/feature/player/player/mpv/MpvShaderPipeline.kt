@@ -1,13 +1,15 @@
 package com.pilldev.zenith.feature.player.player.mpv
 
+import com.pilldev.zenith.domain.model.ShaderAvailability
+import com.pilldev.zenith.domain.model.ShaderUnavailabilityReason
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 /**
- * Applies the GLSL shader chain to an engine: policy check, path resolution off the caller thread,
- * duplicate suppression, and preservation of user video geometry across the shader reload.
+ * Applies the GLSL shader chain to an engine: strict compatibility policy check, path resolution off
+ * the caller thread, duplicate suppression, and preservation of user video geometry across shader reload.
  */
 internal class MpvShaderPipeline(
     private val platform: MpvPlatform,
@@ -16,6 +18,7 @@ internal class MpvShaderPipeline(
     private val ioDispatcher: CoroutineDispatcher,
     private val onBlockedChanged: (Boolean) -> Unit,
     private val onActiveChanged: (List<String>) -> Unit,
+    private val onConflictChanged: (ShaderAvailability?) -> Unit = {},
 ) {
     private var job: Job? = null
     private var appliedKey: String? = null
@@ -24,6 +27,7 @@ internal class MpvShaderPipeline(
     fun reset() {
         job?.cancel()
         appliedKey = null
+        onConflictChanged(null)
     }
 
     fun apply(
@@ -33,18 +37,37 @@ internal class MpvShaderPipeline(
         videoWidth: Int,
         videoHeight: Int,
         extraParamsKey: String = "",
+        activeVo: String? = null,
     ) {
-        val blocked = platform.isShaderPipelineBlocked(shaders, videoWidth, videoHeight)
+        val availability =
+            if (shaders.isEmpty()) {
+                ShaderAvailability.AVAILABLE
+            } else {
+                platform.checkShaderPipeline(shaders, videoWidth, videoHeight, activeVo)
+            }
+        val blocked = !availability.isAvailable
         onBlockedChanged(blocked)
+        onConflictChanged(if (blocked) availability else null)
+
         val effective = if (blocked) emptyList() else shaders
-        val key = "$strength|$extraParamsKey|${effective.joinToString("|")}"
+        val key = "$strength|$extraParamsKey|$blocked|${effective.joinToString("|")}"
         if (key == appliedKey) return
         appliedKey = key
 
         job?.cancel()
         job =
             scope.launch(ioDispatcher) {
-                val paths = effective.mapNotNull { library.resolve(it, strength)?.replace('\\', '/') }
+                val resolvedPairs = effective.map { it to library.resolve(it, strength)?.replace('\\', '/') }
+                val missingShaders = resolvedPairs.filter { it.second == null }.map { it.first }
+                if (effective.isNotEmpty() && missingShaders.isNotEmpty()) {
+                    clearShadersOnEngine(engine)
+                    appliedKey = null
+                    onBlockedChanged(true)
+                    onConflictChanged(ShaderAvailability.unavailable(ShaderUnavailabilityReason.SHADER_FILE_MISSING))
+                    onActiveChanged(emptyList())
+                    return@launch
+                }
+                val paths = resolvedPairs.mapNotNull { it.second }
                 val ok =
                     preservingGeometry(engine) {
                         applyShadersToEngine(engine, paths)
@@ -54,6 +77,8 @@ internal class MpvShaderPipeline(
                 } else {
                     clearShadersOnEngine(engine)
                     appliedKey = null
+                    onBlockedChanged(true)
+                    onConflictChanged(ShaderAvailability.unavailable(ShaderUnavailabilityReason.MPV_APPLY_FAILED))
                     onActiveChanged(emptyList())
                 }
             }

@@ -106,7 +106,7 @@ public fun AccountCategory(
     val isNavRail = rememberNavigationSuiteType() == NavigationSuiteType.NavigationRail
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
     val bottomSpacerHeight by animateDpAsState(
-        targetValue = if (isNavRail) 24.dp else 100.dp,
+        targetValue = com.pilldev.zenith.ui.layout.zenithBottomContentPadding(),
         animationSpec = MaterialTheme.zenithMotion.defaultSpatial(),
         label = "account_bottom_spacer",
     )
@@ -193,6 +193,29 @@ public fun AccountCategory(
                                 },
                             )
 
+                            val deviceCapabilities = com.pilldev.zenith.ui.compatibility.LocalDeviceCapabilities.current
+                            val driveAvailability = remember(deviceCapabilities) {
+                                com.pilldev.zenith.domain.model.OptionCompatibilityValidator.evaluate(
+                                    optionId = com.pilldev.zenith.domain.model.AppOptionId.GOOGLE_DRIVE_SYNC,
+                                    capabilities = deviceCapabilities,
+                                    providers = com.pilldev.zenith.domain.model.ProviderAvailability.NONE,
+                                    input = com.pilldev.zenith.domain.model.OptionCompatibilityInput(),
+                                )
+                            }
+                            val driveEnabled = driveAvailability is com.pilldev.zenith.domain.model.OptionAvailability.Available
+                            if (driveAvailability is com.pilldev.zenith.domain.model.OptionAvailability.Blocked) {
+                                com.pilldev.zenith.ui.compatibility.OptionBlockNotice(
+                                    availability = driveAvailability,
+                                    onResolve = { res ->
+                                        if (res is com.pilldev.zenith.domain.model.OptionResolution.DisableOfflineMode) {
+                                            component.playerSettingsManager.setOfflineMode(false)
+                                        }
+                                    },
+                                    modifier = Modifier.padding(top = 8.dp),
+                                    testTag = "notice_google_drive_offline",
+                                )
+                            }
+
                             Column(
                                 modifier =
                                     Modifier
@@ -203,14 +226,16 @@ public fun AccountCategory(
                                 if (state.isGoogleLoggedIn) {
                                     Button(
                                         onClick = { onIntent(SettingsStore.Intent.SyncNow) },
-                                        modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 48.dp).zenithPointerHand(),
+                                        enabled = driveEnabled,
+                                        modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 48.dp).zenithPointerHand(enabled = driveEnabled),
                                         shape = CircleShape,
                                     ) {
                                         Text(stringResource(Res.string.sync_now))
                                     }
                                     FilledTonalButton(
                                         onClick = { onIntent(SettingsStore.Intent.RestoreSettingsFromDrive) },
-                                        modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 48.dp).zenithPointerHand(),
+                                        enabled = driveEnabled,
+                                        modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 48.dp).zenithPointerHand(enabled = driveEnabled),
                                         shape = CircleShape,
                                     ) {
                                         Text(stringResource(Res.string.account_restore_settings))
@@ -236,7 +261,8 @@ public fun AccountCategory(
                                                 uriHandler.openUri(authUrl)
                                             }
                                         },
-                                        modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 48.dp).zenithPointerHand(),
+                                        enabled = driveEnabled,
+                                        modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 48.dp).zenithPointerHand(enabled = driveEnabled),
                                         shape = CircleShape,
                                     ) {
                                         Text(stringResource(Res.string.account_connect_google))

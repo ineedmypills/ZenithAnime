@@ -2,7 +2,6 @@ package com.pilldev.zenith.feature.player.ui
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
@@ -33,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import com.pilldev.zenith.feature.player.model.AspectRatioMode
 import com.pilldev.zenith.feature.player.player.PlaybackState
 import com.pilldev.zenith.ui.theme.ZenithPlayerTextPrimary
+import com.pilldev.zenith.ui.theme.zenithMotion
 import kotlin.math.roundToInt
 
 @Composable
@@ -62,9 +62,17 @@ internal fun AmbientLightLayer(
             0.60f * intensity.coerceIn(0f, 1f)
         }
 
+    val motion = MaterialTheme.zenithMotion
+    val reduceMotion = com.pilldev.zenith.ui.theme.LocalIsLowPerf.current || motion.isReducedMotion
+    val alphaSpec = if (reduceMotion) {
+        androidx.compose.animation.core
+            .snap()
+    } else {
+        motion.slowEffects<Float>()
+    }
     val currentAlpha by animateFloatAsState(
         targetValue = targetAlpha,
-        animationSpec = spring(dampingRatio = 1.0f, stiffness = 800f),
+        animationSpec = alphaSpec,
         label = "ambientAlpha",
     )
 
@@ -76,7 +84,12 @@ internal fun AmbientLightLayer(
     val bottomColor = ambientColors.getOrNull(2) ?: fallbackColor
     val leftColor = ambientColors.getOrNull(3) ?: fallbackColor
 
-    val colorSpec = spring<Color>(dampingRatio = 1.0f, stiffness = 800f)
+    val colorSpec = if (reduceMotion) {
+        androidx.compose.animation.core
+            .snap()
+    } else {
+        motion.slowEffects<Color>()
+    }
     val animatedTop by animateColorAsState(targetValue = topColor, animationSpec = colorSpec, label = "ambientTop")
     val animatedRight by animateColorAsState(targetValue = rightColor, animationSpec = colorSpec, label = "ambientRight")
     val animatedBottom by animateColorAsState(targetValue = bottomColor, animationSpec = colorSpec, label = "ambientBottom")

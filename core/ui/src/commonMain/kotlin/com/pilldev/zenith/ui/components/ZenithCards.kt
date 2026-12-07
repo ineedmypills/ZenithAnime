@@ -20,7 +20,9 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import com.pilldev.zenith.ui.system.SystemStatusManager
 import com.pilldev.zenith.ui.theme.LocalIsLowPerf
+import com.pilldev.zenith.ui.theme.zenithExpressivePress
 import com.pilldev.zenith.ui.theme.zenithMotion
+import com.pilldev.zenith.ui.theme.zenithShapes
 
 @Suppress("UNUSED_PARAMETER")
 @Composable
@@ -28,7 +30,7 @@ fun ZenithGlassCard(
     modifier: Modifier = Modifier,
     containerColor: Color = MaterialTheme.colorScheme.surfaceContainerLow,
     borderColor: Color = MaterialTheme.colorScheme.outlineVariant,
-    shape: Shape = MaterialTheme.shapes.large,
+    shape: Shape = MaterialTheme.zenithShapes.largeIncreased,
     onClick: (() -> Unit)? = null,
     enabled: Boolean = true,
     outlined: Boolean = false,
@@ -43,13 +45,12 @@ fun ZenithGlassCard(
         val motion = MaterialTheme.zenithMotion
 
         val focusScale by animateFloatAsState(
-            targetValue = if (isActiveFocus) 1.04f else 1.0f,
-            animationSpec = if (isLowPerf) snap() else motion.defaultSpatial(),
+            targetValue = if (isActiveFocus) 1.03f else 1.0f,
+            animationSpec = if (isLowPerf || motion.isReducedMotion) snap() else motion.fastSpatial(),
             label = "card_dpad_scale",
         )
         val activeBorder =
             when {
-                isActiveFocus -> BorderStroke(2.5.dp, MaterialTheme.colorScheme.primary)
                 outlined -> BorderStroke(1.dp, borderColor)
                 else -> null
             }
@@ -57,8 +58,14 @@ fun ZenithGlassCard(
             onClick = onClick,
             modifier =
                 modifier
+                    .zenithExpressivePress(interactionSource, enabled = enabled)
                     .zenithPointerHand(enabled = enabled)
-                    .graphicsLayer {
+                    .zenithFocusRing(
+                        shape = shape,
+                        interactionSource = interactionSource,
+                        enabled = enabled,
+                        focusable = false,
+                    ).graphicsLayer {
                         scaleX = focusScale
                         scaleY = focusScale
                     },

@@ -37,12 +37,22 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import com.pilldev.zenith.domain.model.EffectInteractionReason
+import com.pilldev.zenith.domain.model.EffectInteractionResolution
 import com.pilldev.zenith.domain.model.EnhancerEngine
+import com.pilldev.zenith.domain.model.InterpolationEngine
 import com.pilldev.zenith.domain.model.ShaderAvailabilityValidator
+import com.pilldev.zenith.domain.model.ShaderConflictResolution
+import com.pilldev.zenith.domain.model.VideoEffectInteractionValidator
 import com.pilldev.zenith.feature.settings.component.SettingsComponent
+import com.pilldev.zenith.ui.components.EffectConflictBanner
+import com.pilldev.zenith.ui.components.EffectInteractionBanner
+import com.pilldev.zenith.ui.components.rememberIsMobile
 import com.pilldev.zenith.ui.components.rememberVulkanSupported
 import com.pilldev.zenith.ui.components.zenithPointerHand
+import com.pilldev.zenith.ui.format.localizedActionLabel
 import com.pilldev.zenith.ui.format.localizedMessage
+import com.pilldev.zenith.ui.format.localizedSolution
 import com.pilldev.zenith.ui.theme.zenithMotion
 import org.jetbrains.compose.resources.stringResource
 import zenith.core.ui.generated.resources.Res
@@ -58,6 +68,10 @@ import zenith.core.ui.generated.resources.settings_mpv_hq_scaling_title
 import zenith.core.ui.generated.resources.settings_mpv_vulkan_desc
 import zenith.core.ui.generated.resources.settings_mpv_vulkan_title
 import zenith.core.ui.generated.resources.settings_mpv_vulkan_unsupported
+import zenith.core.ui.generated.resources.shader_action_disable_vulkan
+import zenith.core.ui.generated.resources.shader_action_enable_gpu_next
+import zenith.core.ui.generated.resources.shader_action_enable_gpu_next_vulkan
+import zenith.core.ui.generated.resources.shader_action_enable_vulkan
 
 @Composable
 internal fun MpvDeepSettingsSection(
@@ -91,10 +105,18 @@ internal fun MpvDeepSettingsSection(
 
         val useGpuNext by playerSettingsManager.useGpuNext.collectAsState()
         val isVulkanSupported = rememberVulkanSupported()
+        val isMobile = rememberIsMobile()
         val useVulkan by playerSettingsManager.useVulkan.collectAsState()
         val anime4kType by playerSettingsManager.anime4kType.collectAsState()
         val decoderType by playerSettingsManager.decoderType.collectAsState()
         val activeEngine = EnhancerEngine.fromRawId(anime4kType)
+        val backendAvailability =
+            ShaderAvailabilityValidator.checkRenderBackend(
+                useGpuNext = useGpuNext,
+                useVulkan = useVulkan,
+                isVulkanHardwareSupported = isVulkanSupported,
+                isMobile = isMobile,
+            )
         val artCnnAvailability =
             ShaderAvailabilityValidator.checkEngine(
                 engine = EnhancerEngine.ART_CNN,
@@ -102,6 +124,7 @@ internal fun MpvDeepSettingsSection(
                 useGpuNext = useGpuNext,
                 useVulkan = useVulkan,
                 isVulkanHardwareSupported = isVulkanSupported,
+                isMobile = isMobile,
             )
 
         ListItem(
@@ -167,38 +190,67 @@ internal fun MpvDeepSettingsSection(
 
         val motion = MaterialTheme.zenithMotion
         AnimatedVisibility(
-            visible = activeEngine == EnhancerEngine.ART_CNN && !artCnnAvailability.isAvailable,
+            visible = !backendAvailability.isAvailable,
+            enter = fadeIn(motion.fastEffects()) + expandVertically(motion.defaultSpatial()),
+            exit = fadeOut(motion.fastEffects()) + shrinkVertically(motion.defaultSpatial()),
+        ) {
+            val backendReason = backendAvailability.reason?.localizedMessage()
+            if (backendReason != null) {
+                EffectConflictBanner(
+                    reason = backendReason,
+                    solution = backendAvailability.resolution?.localizedSolution(),
+                    primaryActionLabel =
+                        if (backendAvailability.resolution == ShaderConflictResolution.ENABLE_GPU_NEXT) {
+                            stringResource(Res.string.shader_action_enable_gpu_next)
+                        } else {
+                            null
+                        },
+                    onPrimaryAction =
+                        if (backendAvailability.resolution == ShaderConflictResolution.ENABLE_GPU_NEXT) {
+                            { playerSettingsManager.setUseGpuNext(true) }
+                        } else {
+                            null
+                        },
+                    secondaryActionLabel = stringResource(Res.string.shader_action_disable_vulkan),
+                    onSecondaryAction = { playerSettingsManager.setUseVulkan(false) },
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                )
+            }
+        }
+
+        AnimatedVisibility(
+            visible = backendAvailability.isAvailable && activeEngine == EnhancerEngine.ART_CNN && !artCnnAvailability.isAvailable,
             enter = fadeIn(motion.fastEffects()) + expandVertically(motion.defaultSpatial()),
             exit = fadeOut(motion.fastEffects()) + shrinkVertically(motion.defaultSpatial()),
         ) {
             val reason = artCnnAvailability.reason?.localizedMessage()
             if (reason != null) {
-                Surface(
-                    shape = MaterialTheme.shapes.large,
-                    color = MaterialTheme.colorScheme.errorContainer,
-                    contentColor = MaterialTheme.colorScheme.onErrorContainer,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-                ) {
-                    Column(
-                        modifier = Modifier.padding(12.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Text(
-                            text = reason,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onErrorContainer,
-                        )
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            OutlinedButton(
-                                onClick = { playerSettingsManager.setAnime4kType(EnhancerEngine.OFF.rawId) },
-                                modifier = Modifier.defaultMinSize(minHeight = 44.dp).zenithPointerHand(),
-                                shape = CircleShape,
-                            ) {
-                                Text(stringResource(Res.string.enhancer_engine_off))
+                val primaryAction: Pair<String, () -> Unit>? =
+                    when (artCnnAvailability.resolution) {
+                        ShaderConflictResolution.ENABLE_GPU_NEXT ->
+                            stringResource(Res.string.shader_action_enable_gpu_next) to {
+                                playerSettingsManager.setUseGpuNext(true)
                             }
-                        }
+                        ShaderConflictResolution.ENABLE_VULKAN ->
+                            stringResource(Res.string.shader_action_enable_vulkan) to {
+                                playerSettingsManager.setUseVulkan(true)
+                            }
+                        ShaderConflictResolution.ENABLE_GPU_NEXT_AND_VULKAN ->
+                            stringResource(Res.string.shader_action_enable_gpu_next_vulkan) to {
+                                playerSettingsManager.setUseGpuNext(true)
+                                playerSettingsManager.setUseVulkan(true)
+                            }
+                        else -> null
                     }
-                }
+                EffectConflictBanner(
+                    reason = reason,
+                    solution = artCnnAvailability.resolution?.localizedSolution(),
+                    primaryActionLabel = primaryAction?.first,
+                    onPrimaryAction = primaryAction?.second,
+                    secondaryActionLabel = stringResource(Res.string.enhancer_engine_off),
+                    onSecondaryAction = { playerSettingsManager.setAnime4kType(EnhancerEngine.OFF.rawId) },
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                )
             }
         }
 
@@ -265,5 +317,54 @@ internal fun MpvDeepSettingsSection(
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
             headlineContent = { Text(stringResource(Res.string.settings_mpv_anti_ringing_title)) },
         )
+
+        val anime4kMode by playerSettingsManager.anime4kMode.collectAsState()
+        val krigEnabled by playerSettingsManager.krigBilateralEnabled.collectAsState()
+        val casEnabled by playerSettingsManager.casSharpenEnabled.collectAsState()
+        val interpolationEngine by playerSettingsManager.activeInterpolationEngine.collectAsState()
+        val debandingEnabled by playerSettingsManager.debandingEnabled.collectAsState()
+        val sharpnessVal by playerSettingsManager.sharpnessVal.collectAsState()
+
+        val deepIssues =
+            VideoEffectInteractionValidator
+                .analyze(
+                    anime4kType = anime4kType,
+                    anime4kMode = anime4kMode,
+                    krigBilateralEnabled = krigEnabled,
+                    casSharpenEnabled = casEnabled,
+                    interpolationEngine = interpolationEngine,
+                    mpvHighQualityScaling = hqScaling,
+                    debandingEnabled = debandingEnabled,
+                    sharpnessVal = sharpnessVal,
+                    useGpuNext = useGpuNext,
+                    isMobile = isMobile,
+                    mpvAntiRinging = antiRinging,
+                ).filter {
+                    it.reason == EffectInteractionReason.KRIG_OVERRIDES_MPV_CSCALE ||
+                        it.reason == EffectInteractionReason.HQ_SCALING_REDUNDANT_WITH_UPSCALER ||
+                        it.reason == EffectInteractionReason.ANTIRINGING_REDUNDANT_WITH_SHADERS ||
+                        it.reason == EffectInteractionReason.SHARPEN_IGNORED_ON_GPU_NEXT ||
+                        it.reason == EffectInteractionReason.HEAVY_UPSCALER_WITH_RIFE_GPU_OVERLOAD ||
+                        it.reason == EffectInteractionReason.UPSCALER_WITH_INTERPOLATION_HIGH_LOAD
+                }
+        deepIssues.forEach { issue ->
+            EffectInteractionBanner(
+                severity = issue.severity,
+                reason = issue.reason.localizedMessage(),
+                solution = issue.resolution.localizedSolution(),
+                actionLabel = issue.resolution.localizedActionLabel(),
+                onAction = {
+                    when (issue.resolution) {
+                        EffectInteractionResolution.DISABLE_HQ_SCALING -> playerSettingsManager.setMpvHighQualityScaling(false)
+                        EffectInteractionResolution.DISABLE_ANTIRINGING -> playerSettingsManager.setMpvAntiRinging(false)
+                        EffectInteractionResolution.DISABLE_INTERPOLATION -> playerSettingsManager.setInterpolationEngine(InterpolationEngine.OFF)
+                        EffectInteractionResolution.SWITCH_TO_LIGHTER_UPSCALER -> playerSettingsManager.setAnime4kType(EnhancerEngine.RAVU.rawId)
+                        EffectInteractionResolution.RESET_MPV_SHARPNESS -> playerSettingsManager.setSharpnessVal(0)
+                        else -> Unit
+                    }
+                },
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+            )
+        }
     }
 }

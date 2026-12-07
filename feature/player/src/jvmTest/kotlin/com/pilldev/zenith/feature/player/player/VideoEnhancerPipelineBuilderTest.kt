@@ -8,16 +8,12 @@ import kotlin.test.assertTrue
 class VideoEnhancerPipelineBuilderTest {
     @Test
     fun testQualitySuffixMapping() {
-        assertEquals("UL", VideoEnhancerPipelineBuilder.mapQualitySuffix("Энергосбережение"))
-        assertEquals("UL", VideoEnhancerPipelineBuilder.mapQualitySuffix("UL"))
-        assertEquals("VL", VideoEnhancerPipelineBuilder.mapQualitySuffix("Легко"))
-        assertEquals("VL", VideoEnhancerPipelineBuilder.mapQualitySuffix("VL"))
-        assertEquals("S", VideoEnhancerPipelineBuilder.mapQualitySuffix("Оптимально"))
-        assertEquals("S", VideoEnhancerPipelineBuilder.mapQualitySuffix("S"))
-        assertEquals("M", VideoEnhancerPipelineBuilder.mapQualitySuffix("Высокое"))
-        assertEquals("M", VideoEnhancerPipelineBuilder.mapQualitySuffix("M"))
-        assertEquals("L", VideoEnhancerPipelineBuilder.mapQualitySuffix("Максимум"))
-        assertEquals("L", VideoEnhancerPipelineBuilder.mapQualitySuffix("HQ"))
+        assertEquals(Anime4kPassSizes("S", "S"), VideoEnhancerPipelineBuilder.mapPassSizes("Энергосбережение"))
+        assertEquals(Anime4kPassSizes("S", "S"), VideoEnhancerPipelineBuilder.mapPassSizes("Легко"))
+        assertEquals(Anime4kPassSizes("M", "S"), VideoEnhancerPipelineBuilder.mapPassSizes("Оптимально"))
+        assertEquals(Anime4kPassSizes("L", "M"), VideoEnhancerPipelineBuilder.mapPassSizes("Высокое"))
+        assertEquals(Anime4kPassSizes("VL", "M"), VideoEnhancerPipelineBuilder.mapPassSizes("Максимум"))
+        assertEquals(Anime4kPassSizes("VL", "M"), VideoEnhancerPipelineBuilder.mapPassSizes("HQ"))
         assertEquals("M", VideoEnhancerPipelineBuilder.mapQualitySuffix("Unknown"))
     }
 
@@ -29,7 +25,6 @@ class VideoEnhancerPipelineBuilderTest {
                 presetMode = "Максимум",
                 isDirectMediaCodec = true,
                 krigBilateral = true,
-                darken = true,
                 casSharpen = true,
             )
         assertTrue(shaders.isEmpty())
@@ -46,14 +41,14 @@ class VideoEnhancerPipelineBuilderTest {
         assertTrue(mobileShaders.contains("Ani4Kv2_ArtCNN_C4F16_i2_CMP"))
         assertFalse(mobileShaders.contains("Ani4Kv2_ArtCNN_C4F32_i2_CMP"))
 
-        val desktopShaders =
+        val desktopHighShaders =
             VideoEnhancerPipelineBuilder.buildPipeline(
                 presetType = "ArtCNN",
-                presetMode = "Оптимально",
+                presetMode = "Высокое",
                 isMobilePlatform = false,
             )
-        assertTrue(desktopShaders.contains("Ani4Kv2_ArtCNN_C4F32_i2_CMP"))
-        assertFalse(desktopShaders.contains("Ani4Kv2_ArtCNN_C4F16_i2_CMP"))
+        assertTrue(desktopHighShaders.contains("Ani4Kv2_ArtCNN_C4F32_i2_CMP"))
+        assertFalse(desktopHighShaders.contains("Ani4Kv2_ArtCNN_C4F16_i2_CMP"))
     }
 
     @Test
@@ -78,25 +73,28 @@ class VideoEnhancerPipelineBuilderTest {
     }
 
     @Test
-    fun testPipelineLayerOrderInvariant() {
+    fun testPipelineLayerOrderAndCanonicalTwoStageChain() {
         val shaders =
             VideoEnhancerPipelineBuilder.buildPipeline(
                 presetType = "Чёткость",
                 presetMode = "Максимум",
                 krigBilateral = true,
-                darken = true,
-                thin = true,
-                deblur = true,
                 casSharpen = true,
             )
 
-        assertEquals("KrigBilateral", shaders.first())
-        assertEquals("Anime4K_Clamp_Highlights", shaders[1])
-        assertEquals("Anime4K_Restore_CNN_L", shaders[2])
-        assertTrue(shaders.contains("Anime4K_Darken_HQ"))
-        assertTrue(shaders.contains("Anime4K_Thin_HQ"))
-        assertTrue(shaders.contains("Anime4K_Deblur_DoG"))
-        assertEquals("AMD_CAS", shaders.last())
+        assertEquals(
+            listOf(
+                "KrigBilateral",
+                "Anime4K_Clamp_Highlights",
+                "Anime4K_Restore_CNN_VL",
+                "Anime4K_Upscale_CNN_x2_VL",
+                "Anime4K_AutoDownscalePre_x2",
+                "Anime4K_AutoDownscalePre_x4",
+                "Anime4K_Upscale_CNN_x2_M",
+                "AMD_CAS",
+            ),
+            shaders,
+        )
     }
 
     @Test
@@ -107,96 +105,24 @@ class VideoEnhancerPipelineBuilderTest {
                 presetMode = "Максимум",
                 is4kVideo = true,
             )
-        assertTrue(shaders4k.contains("Anime4K_Restore_CNN_L"))
-        assertFalse(shaders4k.contains("Anime4K_Upscale_CNN_x2_L"))
+        assertTrue(shaders4k.contains("Anime4K_Restore_CNN_VL"))
+        assertFalse(shaders4k.contains("Anime4K_Upscale_CNN_x2_VL"))
         assertFalse(shaders4k.contains("Anime4K_AutoDownscalePre_x2"))
         assertFalse(shaders4k.contains("Anime4K_AutoDownscalePre_x4"))
     }
 
     @Test
-    fun testLightProfileUsesFastLinePostFilters() {
-        val lightShaders =
-            VideoEnhancerPipelineBuilder.buildPipeline(
-                presetType = "Выкл",
-                presetMode = "Легко",
-                darken = true,
-                thin = true,
-            )
-        assertTrue(lightShaders.contains("Anime4K_Darken_Fast"))
-        assertTrue(lightShaders.contains("Anime4K_Thin_Fast"))
-        assertFalse(lightShaders.contains("Anime4K_Darken_HQ"))
-        assertFalse(lightShaders.contains("Anime4K_Thin_HQ"))
-    }
-
-    @Test
-    fun testHeavyProfileUsesHqLinePostFilters() {
-        val heavyShaders =
-            VideoEnhancerPipelineBuilder.buildPipeline(
-                presetType = "Выкл",
-                presetMode = "Максимум",
-                darken = true,
-                thin = true,
-            )
-        assertTrue(heavyShaders.contains("Anime4K_Darken_HQ"))
-        assertTrue(heavyShaders.contains("Anime4K_Thin_HQ"))
-        assertFalse(heavyShaders.contains("Anime4K_Darken_Fast"))
-        assertFalse(heavyShaders.contains("Anime4K_Thin_Fast"))
-    }
-
-    @Test
-    fun testRavuAndGanAnd3dCgiPresets() {
+    fun testRavuAnd4kModeCDenoise() {
         val ravu = VideoEnhancerPipelineBuilder.buildPipeline(presetType = "RAVU", presetMode = "Оптимально")
-        assertTrue(ravu.contains("RAVU_Lite_r3"))
+        assertEquals(listOf("RAVU_Lite_r3", "Anime4K_AutoDownscalePre_x2"), ravu)
 
-        val gan = VideoEnhancerPipelineBuilder.buildPipeline(presetType = "GAN", presetMode = "Оптимально")
-        assertTrue(gan.contains("Anime4K_Restore_GAN_UL"))
-
-        val cgi = VideoEnhancerPipelineBuilder.buildPipeline(presetType = "3D CGI", presetMode = "Оптимально")
-        assertTrue(cgi.contains("Anime4K_3DGraphics_AA_Upscale_x2_US"))
-    }
-
-    @Test
-    fun testGanSubPresets() {
-        val ganUul = VideoEnhancerPipelineBuilder.buildPipeline(presetType = "GAN", presetMode = "GAN Restore (UUL)")
-        assertTrue(ganUul.contains("Anime4K_Restore_GAN_UUL"))
-
-        val ganX2 = VideoEnhancerPipelineBuilder.buildPipeline(presetType = "GAN", presetMode = "GAN Upscale x2")
-        assertTrue(ganX2.contains("Anime4K_Upscale_GAN_x2_S"))
-
-        val ganX3 = VideoEnhancerPipelineBuilder.buildPipeline(presetType = "GAN", presetMode = "GAN Upscale x3")
-        assertTrue(ganX3.contains("Anime4K_Upscale_GAN_x3_VL"))
-
-        val ganX4 = VideoEnhancerPipelineBuilder.buildPipeline(presetType = "GAN", presetMode = "GAN Upscale x4")
-        assertTrue(ganX4.contains("Anime4K_Upscale_GAN_x4_UL"))
-
-        val ganX2Hq = VideoEnhancerPipelineBuilder.buildPipeline(presetType = "GAN", presetMode = "GAN Upscale x2 (Высокое)")
-        assertTrue(ganX2Hq.contains("Anime4K_Upscale_GAN_x2_M"))
-
-        val ganX3Hq = VideoEnhancerPipelineBuilder.buildPipeline(presetType = "GAN", presetMode = "GAN Upscale x3 (Максимум)")
-        assertTrue(ganX3Hq.contains("Anime4K_Upscale_GAN_x3_L"))
-
-        val ganX4Hq = VideoEnhancerPipelineBuilder.buildPipeline(presetType = "GAN", presetMode = "GAN Upscale x4 (HQ)")
-        assertTrue(ganX4Hq.contains("Anime4K_Upscale_GAN_x4_UUL"))
-    }
-
-    @Test
-    fun test4kModeCDenoiseAndEnergySaverPostFilters() {
         val modeC4k = VideoEnhancerPipelineBuilder.buildPipeline(
             presetType = "Очистка",
             presetMode = "Оптимально",
             is4kVideo = true,
         )
         assertTrue(modeC4k.contains("Anime4K_Denoise_Bilateral_Mode"))
-        assertFalse(modeC4k.contains("Anime4K_Upscale_Denoise_CNN_x2_S"))
-
-        val energySaver = VideoEnhancerPipelineBuilder.buildPipeline(
-            presetType = "Выкл",
-            presetMode = "Энергосбережение",
-            darken = true,
-            thin = true,
-        )
-        assertTrue(energySaver.contains("Anime4K_Darken_VeryFast"))
-        assertTrue(energySaver.contains("Anime4K_Thin_VeryFast"))
+        assertFalse(modeC4k.contains("Anime4K_Upscale_Denoise_CNN_x2_M"))
     }
 
     @Test
@@ -208,7 +134,44 @@ class VideoEnhancerPipelineBuilderTest {
         assertEquals(2, bPlusB.count { it.startsWith("Anime4K_Restore_CNN_Soft_") })
 
         val restore = VideoEnhancerPipelineBuilder.buildPipeline(presetType = "Восстановление", presetMode = "Оптимально")
-        assertTrue(restore.contains("Anime4K_Upscale_Denoise_CNN_x2_S"))
+        assertTrue(restore.contains("Anime4K_Upscale_Denoise_CNN_x2_M"))
         assertTrue(restore.contains("Anime4K_Restore_CNN_S"))
+    }
+
+    @Test
+    fun testAnime4kUltraPresetsAndFallback() {
+        val defaultUltra = VideoEnhancerPipelineBuilder.buildPipeline(
+            presetType = "Anime4K-Ultra",
+            presetMode = "Оптимально",
+        )
+        assertEquals(listOf("Anime4K-Ultra_DbM"), defaultUltra)
+
+        val dbhSharp = VideoEnhancerPipelineBuilder.buildPipeline(
+            presetType = "Anime4K-Ultra",
+            presetMode = "Anime4K-Ultra DbH Sharp",
+            krigBilateral = true,
+            casSharpen = true,
+        )
+        assertEquals(listOf("KrigBilateral", "Anime4K-Ultra_DbH_Sharp", "AMD_CAS"), dbhSharp)
+
+        val baseDirect = VideoEnhancerPipelineBuilder.buildPipeline(
+            presetType = "Anime4K-Ultra Base",
+            presetMode = "Легко",
+        )
+        assertEquals(listOf("Anime4K-Ultra"), baseDirect)
+    }
+
+    @Test
+    fun testAnime4kUltraBundledShadersPassIntegrityValidator() {
+        val shaderDir = java.io.File("src/commonMain/resources/shaders")
+        assertTrue(shaderDir.isDirectory, "Expected shader directory at ${shaderDir.absolutePath}")
+        for (preset in com.pilldev.zenith.domain.model.Anime4kUltraPreset.entries) {
+            val file = java.io.File(shaderDir, "${preset.shaderKey}.glsl")
+            val info = com.pilldev.zenith.feature.player.diagnostics.ShaderIntegrityValidator.validateShader(
+                name = preset.shaderKey,
+                filePath = file.absolutePath,
+            )
+            assertTrue(info.isValid, "Shader ${preset.shaderKey}.glsl failed integrity check: ${info.errors}")
+        }
     }
 }

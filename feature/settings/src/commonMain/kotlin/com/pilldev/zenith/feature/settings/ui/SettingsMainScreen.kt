@@ -3,7 +3,6 @@ package com.pilldev.zenith.feature.settings.ui
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -109,9 +108,26 @@ public fun SettingsMainScreen(
             }
         }
 
+    val deviceCapabilities = com.pilldev.zenith.ui.compatibility.LocalDeviceCapabilities.current
+    val showNotificationsSection = remember(deviceCapabilities) {
+        com.pilldev.zenith.domain.model.OptionCompatibilityValidator.evaluate(
+            optionId = com.pilldev.zenith.domain.model.AppOptionId.NOTIFICATIONS_SECTION,
+            capabilities = deviceCapabilities,
+            providers = com.pilldev.zenith.domain.model.ProviderAvailability.NONE,
+            input = com.pilldev.zenith.domain.model.OptionCompatibilityInput(),
+        ) !is com.pilldev.zenith.domain.model.OptionAvailability.Hidden
+    }
     val childStackState by component.childStack.subscribeAsState()
-    val sectionGroups = remember(visibleSections) { groupSettingsSections(visibleSections) }
+    val sectionGroups = remember(visibleSections, showNotificationsSection) {
+        groupSettingsSections(visibleSections, showNotifications = showNotificationsSection)
+    }
     var masterSelectedSection by rememberSaveable { mutableStateOf(SettingsSection.APPEARANCE) }
+    val activeSectionChild = childStackState.active.instance as? SettingsComponent.Child.Section
+    androidx.compose.runtime.LaunchedEffect(activeSectionChild) {
+        if (activeSectionChild != null) {
+            masterSelectedSection = activeSectionChild.section
+        }
+    }
     val fastEffectsSpec = MaterialTheme.zenithMotion.fastEffects<Float>()
     val defaultSpatialSpec = MaterialTheme.zenithMotion.defaultSpatial<Float>()
 
@@ -177,7 +193,7 @@ private fun SettingsExpandedLayout(
 ) {
     val isNavRail = rememberNavigationSuiteType() == NavigationSuiteType.NavigationRail
     val bottomPadding by animateDpAsState(
-        targetValue = if (isNavRail) 24.dp else 100.dp,
+        targetValue = com.pilldev.zenith.ui.layout.zenithBottomContentPadding(),
         animationSpec = MaterialTheme.zenithMotion.defaultSpatial(),
         label = "settings_master_bottom_padding",
     )
@@ -253,6 +269,11 @@ private fun SettingsCompactLayout(
     onNavigateToPlayerTest: () -> Unit,
     onBack: (() -> Unit)?,
 ) {
+    val settingsMotion = MaterialTheme.zenithMotion
+    val settingsReduceMotion = com.pilldev.zenith.ui.theme.LocalIsLowPerf.current || settingsMotion.isReducedMotion
+    val stackSlideSpec = settingsMotion.screenTransitionSpatial<Float>()
+    val stackFadeSpec = if (settingsReduceMotion) settingsMotion.defaultEffects<Float>() else settingsMotion.slowEffects<Float>()
+
     ChildStack(
         stack = component.childStack,
         modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
@@ -275,20 +296,12 @@ private fun SettingsCompactLayout(
                     }
                 },
                 selector = { _, _, _, _ ->
-                    slide(
-                        animationSpec =
-                            spring(
-                                dampingRatio = 0.8f,
-                                stiffness = 380f,
-                            ),
-                    ) +
-                        fade(
-                            animationSpec =
-                                spring(
-                                    dampingRatio = 1.0f,
-                                    stiffness = 1600f,
-                                ),
-                        )
+                    if (settingsReduceMotion) {
+                        fade(animationSpec = stackFadeSpec)
+                    } else {
+                        slide(animationSpec = stackSlideSpec) +
+                            fade(animationSpec = stackFadeSpec)
+                    }
                 },
             ),
     ) { targetChild ->
@@ -303,7 +316,7 @@ private fun SettingsCompactLayout(
                     is SettingsComponent.Child.Main -> {
                         val isNavRail = rememberNavigationSuiteType() == NavigationSuiteType.NavigationRail
                         val bottomPadding by animateDpAsState(
-                            targetValue = if (isNavRail) 24.dp else 100.dp,
+                            targetValue = com.pilldev.zenith.ui.layout.zenithBottomContentPadding(),
                             animationSpec = MaterialTheme.zenithMotion.defaultSpatial(),
                             label = "settings_bottom_padding",
                         )
@@ -341,15 +354,18 @@ private fun SettingsCompactLayout(
     }
 }
 
-private fun groupSettingsSections(visibleSections: List<SettingsSection>): List<List<SettingsSection>> =
+private fun groupSettingsSections(
+    visibleSections: List<SettingsSection>,
+    showNotifications: Boolean = true,
+): List<List<SettingsSection>> =
     listOf(
         visibleSections.filter {
             it in
-                listOf(
+                listOfNotNull(
                     SettingsSection.APPEARANCE,
                     SettingsSection.PLAYER,
                     SettingsSection.GESTURES,
-                    SettingsSection.NOTIFICATIONS,
+                    if (showNotifications) SettingsSection.NOTIFICATIONS else null,
                 )
         },
         visibleSections.filter {

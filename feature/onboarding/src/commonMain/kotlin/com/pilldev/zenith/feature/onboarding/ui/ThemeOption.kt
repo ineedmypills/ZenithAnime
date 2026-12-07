@@ -1,7 +1,8 @@
 package com.pilldev.zenith.feature.onboarding.ui
 
-import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateColor
 import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.updateTransition
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -33,6 +34,7 @@ import com.pilldev.zenith.ui.components.zenithPointerHand
 import com.pilldev.zenith.ui.theme.LocalEmphasizedTypography
 import com.pilldev.zenith.ui.theme.LocalIsLowPerf
 import com.pilldev.zenith.ui.theme.nestedCornerShape
+import com.pilldev.zenith.ui.theme.zenithExpressivePress
 import com.pilldev.zenith.ui.theme.zenithMotion
 import com.pilldev.zenith.ui.theme.zenithShapes
 
@@ -47,29 +49,52 @@ public fun ThemeOption(
 ) {
     val innerShape = nestedCornerShape(outerRadius = 16.dp, padding = 16.dp)
     val interactionSource = remember { MutableInteractionSource() }
+    val motion = MaterialTheme.zenithMotion
     val colorAnimSpec =
-        if (LocalIsLowPerf.current) {
+        if (LocalIsLowPerf.current || motion.isReducedMotion) {
             snap()
         } else {
-            MaterialTheme.zenithMotion.defaultEffects<Color>()
+            motion.fastEffects<Color>()
         }
+    val transition = updateTransition(targetState = selected, label = "ThemeOptionTransition")
 
-    val containerColor by animateColorAsState(
-        targetValue =
-            if (selected) {
-                MaterialTheme.colorScheme.secondaryContainer
-            } else {
-                MaterialTheme.colorScheme.surfaceContainerLow
-            },
-        animationSpec = colorAnimSpec,
+    val containerColor by transition.animateColor(
+        transitionSpec = { colorAnimSpec },
         label = "ThemeOptionContainerColor",
-    )
+    ) { isSelected ->
+        if (isSelected) {
+            MaterialTheme.colorScheme.secondaryContainer
+        } else {
+            MaterialTheme.colorScheme.surfaceContainerLow
+        }
+    }
+    val titleColor by transition.animateColor(
+        transitionSpec = { colorAnimSpec },
+        label = "ThemeOptionTitleColor",
+    ) { isSelected ->
+        if (isSelected) {
+            MaterialTheme.colorScheme.onSecondaryContainer
+        } else {
+            MaterialTheme.colorScheme.onSurface
+        }
+    }
+    val descColor by transition.animateColor(
+        transitionSpec = { colorAnimSpec },
+        label = "ThemeOptionDescColor",
+    ) { isSelected ->
+        if (isSelected) {
+            MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.85f)
+        } else {
+            MaterialTheme.colorScheme.onSurfaceVariant
+        }
+    }
 
     Surface(
         modifier =
             modifier
                 .fillMaxWidth()
                 .heightIn(min = 48.dp)
+                .zenithExpressivePress(interactionSource)
                 .clip(shape)
                 .zenithPointerHand()
                 .zenithFocusRing(
@@ -105,23 +130,13 @@ public fun ThemeOption(
                 Text(
                     text = title,
                     style = LocalEmphasizedTypography.current.titleMedium,
-                    color =
-                        if (selected) {
-                            MaterialTheme.colorScheme.onSecondaryContainer
-                        } else {
-                            MaterialTheme.colorScheme.onSurface
-                        },
+                    color = titleColor,
                 )
                 if (description.isNotEmpty()) {
                     Text(
                         text = description,
                         style = MaterialTheme.typography.bodySmall,
-                        color =
-                            if (selected) {
-                                MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.8f)
-                            } else {
-                                MaterialTheme.colorScheme.onSurfaceVariant
-                            },
+                        color = descColor,
                     )
                 }
             }

@@ -46,6 +46,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -108,6 +109,7 @@ public fun NotificationsCategory(
     val notifyNewEpisodes by notificationSettingsRepository.notifyNewEpisodes.collectAsState()
     val notifyNewSeasons by notificationSettingsRepository.notifyNewSeasons.collectAsState()
     val hapticFeedbackEnabled by notificationSettingsRepository.hapticFeedbackEnabled.collectAsState()
+    val baseCapabilities = com.pilldev.zenith.ui.compatibility.LocalDeviceCapabilities.current
 
     var refreshTick by remember { mutableIntStateOf(0) }
     var isPermissionGranted by remember {
@@ -256,136 +258,177 @@ public fun NotificationsCategory(
                     }
                 }
 
-                Column {
-                    SettingsCategoryTitle(
-                        text = stringResource(Res.string.notification_category_channels_title),
+                val hapticsAvailability = remember(baseCapabilities) {
+                    com.pilldev.zenith.domain.model.OptionCompatibilityValidator.evaluate(
+                        optionId = com.pilldev.zenith.domain.model.AppOptionId.HAPTIC_FEEDBACK,
+                        capabilities = baseCapabilities,
+                        providers = com.pilldev.zenith.domain.model.ProviderAvailability.NONE,
+                        input = com.pilldev.zenith.domain.model.OptionCompatibilityInput(),
                     )
-                    Text(
-                        text = stringResource(Res.string.notification_category_channels_desc),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(start = 4.dp, end = 4.dp, bottom = 8.dp),
+                }
+                val channelsAvailability = remember(baseCapabilities, isPermissionGranted) {
+                    com.pilldev.zenith.domain.model.OptionCompatibilityValidator.evaluate(
+                        optionId = com.pilldev.zenith.domain.model.AppOptionId.NOTIFICATION_CHANNELS,
+                        capabilities = baseCapabilities.copy(notificationsGranted = isPermissionGranted),
+                        providers = com.pilldev.zenith.domain.model.ProviderAvailability.NONE,
+                        input = com.pilldev.zenith.domain.model.OptionCompatibilityInput(),
                     )
-                    SettingsGroupCard {
-                        val isDownloadsBlocked = remember(refreshTick) {
-                            notificationPermissionManager.isChannelBlocked(
-                                NotificationChannels.CHANNEL_DOWNLOADS_COMPLETED,
+                }
+
+                if (channelsAvailability !is com.pilldev.zenith.domain.model.OptionAvailability.Hidden) {
+                    Column {
+                        SettingsCategoryTitle(
+                            text = stringResource(Res.string.notification_category_channels_title),
+                        )
+                        Text(
+                            text = stringResource(Res.string.notification_category_channels_desc),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(start = 4.dp, end = 4.dp, bottom = 8.dp),
+                        )
+                        if (channelsAvailability is com.pilldev.zenith.domain.model.OptionAvailability.Blocked) {
+                            com.pilldev.zenith.ui.compatibility.GroupBlockBanner(
+                                availability = channelsAvailability,
+                                onResolve = { res ->
+                                    when (res) {
+                                        com.pilldev.zenith.domain.model.OptionResolution.RequestNotificationPermission,
+                                        com.pilldev.zenith.domain.model.OptionResolution.OpenSystemNotificationSettings,
+                                        -> notificationPermissionManager.openSystemNotificationSettings()
+                                        else -> Unit
+                                    }
+                                },
+                                modifier = Modifier.padding(bottom = 8.dp),
+                                testTag = "notice_notification_channels",
                             )
                         }
-                        NotificationChannelRow(
-                            title = stringResource(Res.string.notification_channel_downloads_title),
-                            description = stringResource(Res.string.notification_channel_downloads_desc),
-                            checked = notifyDownloads,
-                            onCheckedChange = { notificationSettingsRepository.setNotifyDownloads(it) },
-                            isChannelBlocked = isDownloadsBlocked,
-                            onOpenChannelSettings = {
-                                notificationPermissionManager.openChannelNotificationSettings(
+                        SettingsGroupCard {
+                            val channelsEnabled = channelsAvailability is com.pilldev.zenith.domain.model.OptionAvailability.Available
+                            val isDownloadsBlocked = remember(refreshTick) {
+                                notificationPermissionManager.isChannelBlocked(
                                     NotificationChannels.CHANNEL_DOWNLOADS_COMPLETED,
                                 )
-                            },
-                        )
-                        SettingsGroupDivider()
-
-                        val isImportsBlocked = remember(refreshTick) {
-                            notificationPermissionManager.isChannelBlocked(
-                                NotificationChannels.CHANNEL_IMPORT,
+                            }
+                            NotificationChannelRow(
+                                title = stringResource(Res.string.notification_channel_downloads_title),
+                                description = stringResource(Res.string.notification_channel_downloads_desc),
+                                checked = notifyDownloads && channelsEnabled && !isDownloadsBlocked,
+                                enabled = channelsEnabled && !isDownloadsBlocked,
+                                onCheckedChange = { notificationSettingsRepository.setNotifyDownloads(it) },
+                                isChannelBlocked = isDownloadsBlocked,
+                                onOpenChannelSettings = {
+                                    notificationPermissionManager.openChannelNotificationSettings(
+                                        NotificationChannels.CHANNEL_DOWNLOADS_COMPLETED,
+                                    )
+                                },
                             )
-                        }
-                        NotificationChannelRow(
-                            title = stringResource(Res.string.notification_channel_import_title),
-                            description = stringResource(Res.string.notification_channel_import_desc),
-                            checked = notifyImports,
-                            onCheckedChange = { notificationSettingsRepository.setNotifyImports(it) },
-                            isChannelBlocked = isImportsBlocked,
-                            onOpenChannelSettings = {
-                                notificationPermissionManager.openChannelNotificationSettings(
+                            SettingsGroupDivider()
+
+                            val isImportsBlocked = remember(refreshTick) {
+                                notificationPermissionManager.isChannelBlocked(
                                     NotificationChannels.CHANNEL_IMPORT,
                                 )
-                            },
-                        )
-                        SettingsGroupDivider()
-
-                        val isNewEpisodesBlocked = remember(refreshTick) {
-                            notificationPermissionManager.isChannelBlocked(
-                                NotificationChannels.CHANNEL_NEW_EPISODES,
+                            }
+                            NotificationChannelRow(
+                                title = stringResource(Res.string.notification_channel_import_title),
+                                description = stringResource(Res.string.notification_channel_import_desc),
+                                checked = notifyImports && channelsEnabled && !isImportsBlocked,
+                                enabled = channelsEnabled && !isImportsBlocked,
+                                onCheckedChange = { notificationSettingsRepository.setNotifyImports(it) },
+                                isChannelBlocked = isImportsBlocked,
+                                onOpenChannelSettings = {
+                                    notificationPermissionManager.openChannelNotificationSettings(
+                                        NotificationChannels.CHANNEL_IMPORT,
+                                    )
+                                },
                             )
-                        }
-                        NotificationChannelRow(
-                            title = stringResource(Res.string.notification_channel_new_episodes_title),
-                            description = stringResource(Res.string.notification_channel_new_episodes_desc),
-                            checked = notifyNewEpisodes,
-                            onCheckedChange = { notificationSettingsRepository.setNotifyNewEpisodes(it) },
-                            isChannelBlocked = isNewEpisodesBlocked,
-                            onOpenChannelSettings = {
-                                notificationPermissionManager.openChannelNotificationSettings(
+                            SettingsGroupDivider()
+
+                            val isNewEpisodesBlocked = remember(refreshTick) {
+                                notificationPermissionManager.isChannelBlocked(
                                     NotificationChannels.CHANNEL_NEW_EPISODES,
                                 )
-                            },
-                        )
-                        SettingsGroupDivider()
-
-                        val isNewSeasonsBlocked = remember(refreshTick) {
-                            notificationPermissionManager.isChannelBlocked(
-                                NotificationChannels.CHANNEL_NEW_SEASONS,
+                            }
+                            NotificationChannelRow(
+                                title = stringResource(Res.string.notification_channel_new_episodes_title),
+                                description = stringResource(Res.string.notification_channel_new_episodes_desc),
+                                checked = notifyNewEpisodes && channelsEnabled && !isNewEpisodesBlocked,
+                                enabled = channelsEnabled && !isNewEpisodesBlocked,
+                                onCheckedChange = { notificationSettingsRepository.setNotifyNewEpisodes(it) },
+                                isChannelBlocked = isNewEpisodesBlocked,
+                                onOpenChannelSettings = {
+                                    notificationPermissionManager.openChannelNotificationSettings(
+                                        NotificationChannels.CHANNEL_NEW_EPISODES,
+                                    )
+                                },
                             )
-                        }
-                        NotificationChannelRow(
-                            title = stringResource(Res.string.notification_channel_new_seasons_title),
-                            description = stringResource(Res.string.notification_channel_new_seasons_desc),
-                            checked = notifyNewSeasons,
-                            onCheckedChange = { notificationSettingsRepository.setNotifyNewSeasons(it) },
-                            isChannelBlocked = isNewSeasonsBlocked,
-                            onOpenChannelSettings = {
-                                notificationPermissionManager.openChannelNotificationSettings(
+                            SettingsGroupDivider()
+
+                            val isNewSeasonsBlocked = remember(refreshTick) {
+                                notificationPermissionManager.isChannelBlocked(
                                     NotificationChannels.CHANNEL_NEW_SEASONS,
                                 )
-                            },
-                        )
+                            }
+                            NotificationChannelRow(
+                                title = stringResource(Res.string.notification_channel_new_seasons_title),
+                                description = stringResource(Res.string.notification_channel_new_seasons_desc),
+                                checked = notifyNewSeasons && channelsEnabled && !isNewSeasonsBlocked,
+                                enabled = channelsEnabled && !isNewSeasonsBlocked,
+                                onCheckedChange = { notificationSettingsRepository.setNotifyNewSeasons(it) },
+                                isChannelBlocked = isNewSeasonsBlocked,
+                                onOpenChannelSettings = {
+                                    notificationPermissionManager.openChannelNotificationSettings(
+                                        NotificationChannels.CHANNEL_NEW_SEASONS,
+                                    )
+                                },
+                            )
+                        }
                     }
                 }
 
                 // Card 3: Tactile Feedback (Haptics)
-                SettingsGroupCard {
-                    ListItem(
-                        modifier =
-                            Modifier
-                                .zenithPointerHand()
-                                .toggleable(
-                                    value = hapticFeedbackEnabled,
-                                    role = Role.Switch,
-                                    onValueChange = { next ->
-                                        notificationSettingsRepository.setHapticFeedbackEnabled(next)
-                                        if (next) {
-                                            hapticManager.performHapticFeedback(HapticType.CLICK)
-                                        }
-                                    },
-                                ),
-                        leadingContent = {
-                            ExpressiveLeadingAvatar(
-                                imageVector = Icons.Outlined.Vibration,
-                                containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                                contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-                            )
-                        },
-                        headlineContent = {
-                            Text(text = stringResource(Res.string.notification_haptics_title))
-                        },
-                        supportingContent = {
-                            Text(text = stringResource(Res.string.notification_haptics_desc))
-                        },
-                        trailingContent = {
-                            Switch(
-                                checked = hapticFeedbackEnabled,
-                                onCheckedChange = null,
-                            )
-                        },
-                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    )
+                if (hapticsAvailability !is com.pilldev.zenith.domain.model.OptionAvailability.Hidden) {
+                    SettingsGroupCard {
+                        ListItem(
+                            modifier =
+                                Modifier
+                                    .zenithPointerHand()
+                                    .toggleable(
+                                        value = hapticFeedbackEnabled,
+                                        role = Role.Switch,
+                                        onValueChange = { next ->
+                                            notificationSettingsRepository.setHapticFeedbackEnabled(next)
+                                            if (next) {
+                                                hapticManager.performHapticFeedback(HapticType.CLICK)
+                                            }
+                                        },
+                                    ),
+                            leadingContent = {
+                                ExpressiveLeadingAvatar(
+                                    imageVector = Icons.Outlined.Vibration,
+                                    containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                                    contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                                )
+                            },
+                            headlineContent = {
+                                Text(text = stringResource(Res.string.notification_haptics_title))
+                            },
+                            supportingContent = {
+                                Text(text = stringResource(Res.string.notification_haptics_desc))
+                            },
+                            trailingContent = {
+                                Switch(
+                                    checked = hapticFeedbackEnabled,
+                                    onCheckedChange = null,
+                                )
+                            },
+                            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                        )
+                    }
                 }
 
                 Spacer(
                     modifier = Modifier.height(
-                        padding.calculateBottomPadding() + if (isNavRail) 24.dp else 100.dp,
+                        padding.calculateBottomPadding() + com.pilldev.zenith.ui.layout.zenithBottomContentPadding(),
                     ),
                 )
             }
@@ -402,6 +445,7 @@ private fun NotificationChannelRow(
     isChannelBlocked: Boolean,
     onOpenChannelSettings: () -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
 ) {
     Row(
         modifier = modifier.fillMaxWidth(),
@@ -411,9 +455,11 @@ private fun NotificationChannelRow(
             modifier =
                 Modifier
                     .weight(1f)
-                    .zenithPointerHand()
+                    .alpha(if (enabled) 1f else 0.38f)
+                    .zenithPointerHand(enabled = enabled)
                     .toggleable(
                         value = checked,
+                        enabled = enabled,
                         role = Role.Switch,
                         onValueChange = onCheckedChange,
                     ),
@@ -436,6 +482,7 @@ private fun NotificationChannelRow(
             trailingContent = {
                 Switch(
                     checked = checked,
+                    enabled = enabled,
                     onCheckedChange = null,
                 )
             },

@@ -19,13 +19,18 @@ import java.awt.Canvas
 import java.io.File
 import javax.imageio.ImageIO
 
-public class DesktopZenithPlayer(
+public class DesktopZenithPlayer private constructor(
     private val appDispatchers: AppDispatchers,
-    private val playerSettings: PlayerSettingsRepository? = null,
+    private val playerSettings: PlayerSettingsRepository?,
+    public val mpvRenderer: SkikoMpvRenderer,
 ) : MpvZenithPlayer(
         appDispatchers = appDispatchers,
         playerSettings = playerSettings,
-        platform = DesktopMpvPlatform,
+        platform =
+            DesktopMpvPlatform(
+                playerSettings = playerSettings,
+                softwareRenderTierProvider = { mpvRenderer.renderTier.value == SkikoMpvRenderer.RenderTier.SOFTWARE },
+            ),
         shaderLibrary =
             MpvShaderLibrary(
                 targetDir = (System.getProperty("user.home", ".") + "/.zenith/shaders").toPath(),
@@ -39,6 +44,15 @@ public class DesktopZenithPlayer(
                 isMobile = false,
             ),
     ) {
+    public constructor(
+        appDispatchers: AppDispatchers,
+        playerSettings: PlayerSettingsRepository? = null,
+    ) : this(
+        appDispatchers = appDispatchers,
+        playerSettings = playerSettings,
+        mpvRenderer = SkikoMpvRenderer(),
+    )
+
     private val _volume = MutableStateFlow(100)
     override val volume: StateFlow<Int> = _volume.asStateFlow()
 
@@ -48,7 +62,9 @@ public class DesktopZenithPlayer(
     private val _mpvGuide = MutableStateFlow(MpvDetector.getGuide())
     public val mpvGuide: StateFlow<MpvInstallGuide> = _mpvGuide.asStateFlow()
 
-    public val mpvRenderer: SkikoMpvRenderer = SkikoMpvRenderer()
+    private val _isSoftwareRenderTier = MutableStateFlow(false)
+    override val isSoftwareRenderTier: StateFlow<Boolean> = _isSoftwareRenderTier.asStateFlow()
+
     public val renderedFrame: StateFlow<androidx.compose.ui.graphics.ImageBitmap?> = mpvRenderer.renderedFrame
     public val isRenderApiActive: StateFlow<Boolean> = mpvRenderer.isAttached
 
@@ -71,11 +87,14 @@ public class DesktopZenithPlayer(
             }
         }
         val jnaEngine = engine as? JnaMpvEngine ?: return false
-        return mpvRenderer.attach(jnaEngine.mpvHandle, onRedraw)
+        val attached = mpvRenderer.attach(jnaEngine.mpvHandle, onRedraw)
+        _isSoftwareRenderTier.value = mpvRenderer.renderTier.value == SkikoMpvRenderer.RenderTier.SOFTWARE
+        return attached
     }
 
     public fun detachRenderer() {
         mpvRenderer.detach()
+        _isSoftwareRenderTier.value = false
     }
 
     public fun renderFrame(

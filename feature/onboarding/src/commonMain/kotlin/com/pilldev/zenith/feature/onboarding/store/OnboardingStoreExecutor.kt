@@ -55,8 +55,17 @@ internal class OnboardingStoreExecutor(
                 dispatch(OnboardingStoreMessage.SetImmersiveMode(intent.enabled))
             }
             is OnboardingStore.Intent.SetDecoderType -> {
-                playerSettingsManager.setDecoderType(intent.type)
-                dispatch(OnboardingStoreMessage.SetDecoderType(intent.type))
+                val normalized = normalizeOnboardingDecoderType(intent.type)
+                playerSettingsManager.setDecoderType(normalized)
+                dispatch(OnboardingStoreMessage.SetDecoderType(normalized))
+            }
+            is OnboardingStore.Intent.SetUseGpuNext -> {
+                playerSettingsManager.setUseGpuNext(intent.enabled)
+                dispatch(OnboardingStoreMessage.SetUseGpuNext(intent.enabled))
+            }
+            is OnboardingStore.Intent.SetUseVulkan -> {
+                playerSettingsManager.setUseVulkan(intent.enabled)
+                dispatch(OnboardingStoreMessage.SetUseVulkan(intent.enabled))
             }
             is OnboardingStore.Intent.SetAnime4kType -> {
                 playerSettingsManager.setAnime4kType(intent.type)

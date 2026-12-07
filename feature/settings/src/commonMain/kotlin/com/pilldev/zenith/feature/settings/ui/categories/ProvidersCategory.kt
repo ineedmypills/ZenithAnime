@@ -1,9 +1,12 @@
 package com.pilldev.zenith.feature.settings.ui.categories
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
@@ -37,6 +40,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.dp
 import com.pilldev.zenith.feature.settings.component.SettingsComponent
@@ -46,10 +50,12 @@ import com.pilldev.zenith.feature.settings.ui.categories.providers.InstalledProv
 import com.pilldev.zenith.feature.settings.ui.categories.providers.ProviderStoreView
 import com.pilldev.zenith.ui.components.ZenithScaffold
 import com.pilldev.zenith.ui.components.ZenithTooltip
+import com.pilldev.zenith.ui.components.rememberZenithPredictiveBackState
 import com.pilldev.zenith.ui.components.zenithPointerHand
 import com.pilldev.zenith.ui.theme.LocalBlurSettings
 import com.pilldev.zenith.ui.theme.LocalEmphasizedTypography
 import com.pilldev.zenith.ui.theme.LocalHazeState
+import com.pilldev.zenith.ui.theme.LocalIsLowPerf
 import com.pilldev.zenith.ui.theme.zenithMotion
 import dev.chrisbanes.haze.HazeInput
 import dev.chrisbanes.haze.blur.HazeBlurStyle
@@ -74,6 +80,12 @@ public fun ProvidersCategory(
 ) {
     var isStoreMode by rememberSaveable { mutableStateOf(false) }
 
+    val predictiveBack =
+        rememberZenithPredictiveBackState(
+            enabled = isStoreMode,
+            onBackCompleted = { isStoreMode = false },
+        )
+
     val hazeState = LocalHazeState.current
     val blurSettings = LocalBlurSettings.current
     val isBlurEnabled = blurSettings.panels
@@ -83,6 +95,7 @@ public fun ProvidersCategory(
 
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
     val motion = MaterialTheme.zenithMotion
+    val reduceMotion = LocalIsLowPerf.current || motion.isReducedMotion
     val isScrolled = scrollBehavior.state.overlappedFraction > 0.01f
     val containerColor by animateColorAsState(
         targetValue = if (isScrolled) {
@@ -114,14 +127,20 @@ public fun ProvidersCategory(
             ) {
                 TopAppBar(
                     title = {
-                        Text(
-                            text = if (isStoreMode) {
-                                stringResource(Res.string.store_title)
-                            } else {
-                                stringResource(Res.string.providers_installed_title)
-                            },
-                            style = LocalEmphasizedTypography.current.titleLarge,
-                        )
+                        AnimatedContent(
+                            targetState = isStoreMode,
+                            transitionSpec = { fadeIn(motion.fastEffects()) togetherWith fadeOut(motion.fastEffects()) },
+                            label = "providers_bar_title",
+                        ) { inStore ->
+                            Text(
+                                text = if (inStore) {
+                                    stringResource(Res.string.store_title)
+                                } else {
+                                    stringResource(Res.string.providers_installed_title)
+                                },
+                                style = LocalEmphasizedTypography.current.titleLarge,
+                            )
+                        }
                     },
                     navigationIcon = {
                         if (showBack || isStoreMode) {
@@ -146,7 +165,11 @@ public fun ProvidersCategory(
                         }
                     },
                     actions = {
-                        if (!isStoreMode) {
+                        AnimatedVisibility(
+                            visible = !isStoreMode,
+                            enter = fadeIn(motion.fastEffects()) + scaleIn(motion.fastSpatial(), initialScale = 0.9f),
+                            exit = fadeOut(motion.fastEffects()) + scaleOut(motion.fastSpatial(), targetScale = 0.9f),
+                        ) {
                             FilledTonalButton(
                                 onClick = { isStoreMode = true },
                                 shape = CircleShape,
@@ -177,18 +200,34 @@ public fun ProvidersCategory(
             targetState = isStoreMode,
             transitionSpec = {
                 val direction = if (targetState) 1 else -1
-                (
-                    slideInHorizontally(animationSpec = motion.defaultSpatial()) { direction * (it / 8) } +
-                        fadeIn(animationSpec = motion.fastEffects())
-                ) togetherWith
+                if (reduceMotion) {
+                    fadeIn(animationSpec = motion.defaultEffects()) togetherWith
+                        fadeOut(animationSpec = motion.defaultEffects())
+                } else {
                     (
-                        slideOutHorizontally(animationSpec = motion.defaultSpatial()) { -direction * (it / 8) } +
-                            fadeOut(animationSpec = motion.fastEffects())
-                    )
+                        slideInHorizontally(animationSpec = motion.screenTransitionSpatial()) { direction * (it / 8) } +
+                            fadeIn(animationSpec = motion.slowEffects())
+                    ) togetherWith
+                        (
+                            slideOutHorizontally(animationSpec = motion.screenTransitionSpatial()) { -direction * (it / 8) } +
+                                fadeOut(animationSpec = motion.slowEffects())
+                        )
+                }
             },
             modifier = Modifier
                 .fillMaxSize()
-                .padding(padding),
+                .padding(padding)
+                .graphicsLayer {
+                    if (predictiveBack.isInProgress && !reduceMotion) {
+                        val p = predictiveBack.progress
+                        val scale = 1f - (0.06f * p)
+                        val direction = if (predictiveBack.swipeEdge == 1) -1f else 1f
+                        scaleX = scale
+                        scaleY = scale
+                        translationX = direction * size.width * 0.08f * p
+                        alpha = 1f - (0.12f * p)
+                    }
+                },
             label = "providers_view_transition",
         ) { inStore ->
             if (inStore) {

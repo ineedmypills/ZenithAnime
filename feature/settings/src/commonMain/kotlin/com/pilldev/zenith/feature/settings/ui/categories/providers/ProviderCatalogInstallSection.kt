@@ -12,7 +12,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.Surface
+import com.pilldev.zenith.ui.theme.zenithShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -229,10 +230,9 @@ internal fun ProviderCatalogInstallSection(
     }
 
     AnimatedVisibility(visible = selectedIds.isNotEmpty()) {
-        ElevatedCard(
-            colors = CardDefaults.elevatedCardColors(
-                containerColor = MaterialTheme.colorScheme.primaryContainer,
-            ),
+        Surface(
+            shape = MaterialTheme.zenithShapes.largeIncreased,
+            color = MaterialTheme.colorScheme.primaryContainer,
             modifier = modifier.fillMaxWidth(),
         ) {
             Row(

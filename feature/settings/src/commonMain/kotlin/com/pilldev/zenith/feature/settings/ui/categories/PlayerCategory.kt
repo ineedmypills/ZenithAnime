@@ -60,7 +60,7 @@ public fun PlayerCategory(
     val isNavRail = rememberNavigationSuiteType() == NavigationSuiteType.NavigationRail
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
     val bottomSpacerHeight by animateDpAsState(
-        targetValue = if (isNavRail) 24.dp else 100.dp,
+        targetValue = com.pilldev.zenith.ui.layout.zenithBottomContentPadding(),
         animationSpec = MaterialTheme.zenithMotion.defaultSpatial(),
         label = "player_bottom_spacer",
     )

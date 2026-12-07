@@ -1,6 +1,7 @@
 package com.pilldev.zenith.ui.components
 
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.snap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -26,6 +27,8 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import coil3.compose.AsyncImagePainter
 import com.pilldev.zenith.domain.model.Anime
+import com.pilldev.zenith.ui.theme.LocalIsLowPerf
+import com.pilldev.zenith.ui.theme.zenithMotion
 import io.github.kmpbits.skeletal.SkeletonContainer
 import io.github.kmpbits.skeletal.SkeletonShape
 import org.jetbrains.compose.resources.painterResource
@@ -64,13 +67,12 @@ public fun ZenithAnimePoster(
     val isPosterError = (isCoilError || (hasNoUrl && !isLoading)) && !hasLoadedAtLeastOnce
     val isPosterLoading = (isLoading || (!isPosterError && !isCoilSuccess)) && !hasLoadedAtLeastOnce
 
+    val motion = MaterialTheme.zenithMotion
+    val reduceMotion = LocalIsLowPerf.current || motion.isReducedMotion
+
     Crossfade(
         targetState = isPosterError,
-        animationSpec =
-            androidx.compose.animation.core.spring(
-                dampingRatio = 1.0f,
-                stiffness = 1600f,
-            ),
+        animationSpec = if (reduceMotion) snap() else motion.defaultEffects(),
         modifier = modifier.clip(shape),
         label = "poster_crossfade",
     ) { hasError ->

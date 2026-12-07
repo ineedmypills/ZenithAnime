@@ -2,10 +2,12 @@ package com.pilldev.zenith.feature.player.player
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import com.pilldev.zenith.domain.model.InterpolationAvailability
 import com.pilldev.zenith.domain.model.InterpolationEngine
 import com.pilldev.zenith.domain.model.MpvTemporalConfig
 import com.pilldev.zenith.domain.model.MvToolsConfig
 import com.pilldev.zenith.domain.model.RifeConfig
+import com.pilldev.zenith.domain.model.ShaderAvailability
 import com.pilldev.zenith.domain.repository.AppDispatchers
 import com.pilldev.zenith.domain.repository.PlayerSettingsRepository
 import com.pilldev.zenith.feature.player.model.AspectRatioMode
@@ -71,6 +73,10 @@ public abstract class MpvZenithPlayer internal constructor(
     override val activeShaders: StateFlow<List<String>> = _activeShaders.asStateFlow()
     private val _isAnime4KBlocked = MutableStateFlow(false)
     override val isAnime4KBlocked: StateFlow<Boolean> = _isAnime4KBlocked.asStateFlow()
+    private val _shaderConflict = MutableStateFlow<ShaderAvailability?>(null)
+    override val shaderConflict: StateFlow<ShaderAvailability?> = _shaderConflict.asStateFlow()
+    private val _interpolationConflict = MutableStateFlow<InterpolationAvailability?>(null)
+    override val interpolationConflict: StateFlow<InterpolationAvailability?> = _interpolationConflict.asStateFlow()
     private val _ambientColors = MutableStateFlow<List<Color>>(emptyList())
     override val ambientColors: StateFlow<List<Color>> = _ambientColors.asStateFlow()
     private val _ambientImage = MutableStateFlow<ImageBitmap?>(null)
@@ -101,6 +107,7 @@ public abstract class MpvZenithPlayer internal constructor(
                 _activeShaders.value = it
                 _playbackStats.value = _playbackStats.value.copy(activeShaders = it)
             },
+            onConflictChanged = { _shaderConflict.value = it },
         )
 
     private val sessionState = MpvSessionState(playerSettings)
@@ -111,6 +118,7 @@ public abstract class MpvZenithPlayer internal constructor(
             playerSettings = playerSettings,
             setProperties = { props -> MpvSessionState.setAll(engine, props) },
             updateDecoder = ::updateDecoder,
+            onConflictChanged = { _interpolationConflict.value = it },
         )
 
     @Volatile internal var engine: MpvEngine? = null
@@ -366,6 +374,7 @@ public abstract class MpvZenithPlayer internal constructor(
         val current = engine ?: return
         MpvOptions.applyDecoder(current, decoderType, platform.isMobile)
         enhancer.reapply(current)
+        interpolationController.reapply(current)
     }
 
     override fun updateMpvHighQualityScaling(enabled: Boolean): Unit = sessionState.updateHighQualityScaling(engine, enabled)
@@ -454,6 +463,14 @@ public abstract class MpvZenithPlayer internal constructor(
             "dheight" -> (value as? Long)?.let {
                 displayHeight = it.toInt()
                 updateResolution()
+            }
+            "vo" -> {
+                val voName = value as? String ?: ""
+                if (voName.isNotBlank()) {
+                    enhancer.onVo(engine, voName, fileLoaded)
+                    interpolationController.onVo(voName, engine)
+                }
+                MpvPlaybackStatsUpdater.apply(_playbackStats.value, name, value)?.let { _playbackStats.value = it }
             }
             else -> MpvPlaybackStatsUpdater.apply(_playbackStats.value, name, value)?.let { _playbackStats.value = it }
         }

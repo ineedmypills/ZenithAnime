@@ -25,7 +25,8 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.Surface
+import com.pilldev.zenith.ui.theme.zenithShapes
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -137,9 +138,9 @@ public fun ProviderStoreDetailModal(
         }
     } else {
         Dialog(onDismissRequest = onDismissRequest) {
-            ElevatedCard(
-                shape = MaterialTheme.shapes.extraLarge,
-                colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surface),
+            Surface(
+                shape = MaterialTheme.zenithShapes.extraLarge,
+                color = MaterialTheme.colorScheme.surfaceContainerHigh,
                 modifier = modifier
                     .widthIn(max = 640.dp)
                     .heightIn(max = 720.dp)

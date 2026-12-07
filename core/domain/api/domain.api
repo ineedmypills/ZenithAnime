@@ -234,6 +234,38 @@ public final class com/pilldev/zenith/domain/model/Anime4kPreset$Companion {
 	public final fun fromRawId (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/Anime4kPreset;
 }
 
+public final class com/pilldev/zenith/domain/model/Anime4kUltraMode : java/lang/Enum {
+	public static final field BASE Lcom/pilldev/zenith/domain/model/Anime4kUltraMode;
+	public static final field DEBLUR Lcom/pilldev/zenith/domain/model/Anime4kUltraMode;
+	public static final field SHARP Lcom/pilldev/zenith/domain/model/Anime4kUltraMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/Anime4kUltraMode;
+	public static fun values ()[Lcom/pilldev/zenith/domain/model/Anime4kUltraMode;
+}
+
+public final class com/pilldev/zenith/domain/model/Anime4kUltraPreset : java/lang/Enum {
+	public static final field BASE Lcom/pilldev/zenith/domain/model/Anime4kUltraPreset;
+	public static final field Companion Lcom/pilldev/zenith/domain/model/Anime4kUltraPreset$Companion;
+	public static final field DBH Lcom/pilldev/zenith/domain/model/Anime4kUltraPreset;
+	public static final field DBH_SHARP Lcom/pilldev/zenith/domain/model/Anime4kUltraPreset;
+	public static final field DBL Lcom/pilldev/zenith/domain/model/Anime4kUltraPreset;
+	public static final field DBM Lcom/pilldev/zenith/domain/model/Anime4kUltraPreset;
+	public static final field SH Lcom/pilldev/zenith/domain/model/Anime4kUltraPreset;
+	public static final field SSH Lcom/pilldev/zenith/domain/model/Anime4kUltraPreset;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getMode ()Lcom/pilldev/zenith/domain/model/Anime4kUltraMode;
+	public final fun getRawId ()Ljava/lang/String;
+	public final fun getShaderKey ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/Anime4kUltraPreset;
+	public static fun values ()[Lcom/pilldev/zenith/domain/model/Anime4kUltraPreset;
+}
+
+public final class com/pilldev/zenith/domain/model/Anime4kUltraPreset$Companion {
+	public final fun defaultFor (Lcom/pilldev/zenith/domain/model/Anime4kUltraMode;)Lcom/pilldev/zenith/domain/model/Anime4kUltraPreset;
+	public final fun fromRawId (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/Anime4kUltraPreset;
+	public final fun presetsFor (Lcom/pilldev/zenith/domain/model/Anime4kUltraMode;)Ljava/util/List;
+}
+
 public final class com/pilldev/zenith/domain/model/AnimeId {
 	public static final field Companion Lcom/pilldev/zenith/domain/model/AnimeId$Companion;
 	public static final synthetic fun box-impl (I)Lcom/pilldev/zenith/domain/model/AnimeId;
@@ -390,6 +422,44 @@ public final class com/pilldev/zenith/domain/model/AppBuildInfo {
 	public static final field GITHUB_ISSUES_URL Ljava/lang/String;
 	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/AppBuildInfo;
 	public static final field VERSION_NAME Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/AppOptionId : java/lang/Enum {
+	public static final field AMBIENT_ANAMORPHIC Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static final field AMOLED_DARK Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static final field ANIME4K_SHADERS Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static final field APP_ICON Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static final field AUTO_PIP Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static final field BLUR_GLASS Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static final field CATALOG_ADULT_TOGGLE Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static final field CATALOG_AGE_RATING Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static final field DOWNLOAD_START Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static final field GESTURE_BRIGHTNESS Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static final field GESTURE_HOLD_REQUIRED Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static final field GESTURE_SEEK_DOUBLE_TAP Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static final field GESTURE_SEEK_DRAG Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static final field GESTURE_VOLUME Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static final field GOOGLE_DRIVE_SYNC Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static final field HAPTIC_FEEDBACK Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static final field HWDEC_POST_PROCESSING Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static final field IMMERSIVE_THEME Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static final field INTERPOLATION_SHADERS Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static final field INTERPOLATION_VAPOURSYNTH Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static final field MPV_ENGINE_SECTION Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static final field NOTIFICATIONS_SECTION Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static final field NOTIFICATION_CHANNELS Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static final field PLAYER_HORIZONTAL_ONLY Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static final field PRELOAD_NEXT_EPISODE Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static final field SHARPNESS_SLIDER Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static final field SHOW_SKIP_SEGMENTS_TIMELINE Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static final field SKIP_OPENING_SMART Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static final field STREAMING_PLAYBACK Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static final field SUBTITLE_SCALE Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static final field THEME_EXPRESSIVE Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static final field TORRENT_PLAYBACK Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/AppOptionId;
+	public static fun values ()[Lcom/pilldev/zenith/domain/model/AppOptionId;
 }
 
 public final class com/pilldev/zenith/domain/model/AppPlatform : java/lang/Enum {
@@ -937,6 +1007,94 @@ public final class com/pilldev/zenith/domain/model/DarkModeConfig : java/lang/En
 	public static fun values ()[Lcom/pilldev/zenith/domain/model/DarkModeConfig;
 }
 
+public final class com/pilldev/zenith/domain/model/DeviceCapabilities {
+	public static final field Companion Lcom/pilldev/zenith/domain/model/DeviceCapabilities$Companion;
+	public static final field LOW_DISK_THRESHOLD_BYTES J
+	public static final field THERMAL_ADVISORY_THRESHOLD F
+	public fun <init> ()V
+	public fun <init> (Lcom/pilldev/zenith/domain/model/AppPlatform;IZZZZZZZZZZZZZZZLjava/lang/String;ZLjava/util/Set;JFIIZ)V
+	public synthetic fun <init> (Lcom/pilldev/zenith/domain/model/AppPlatform;IZZZZZZZZZZZZZZZLjava/lang/String;ZLjava/util/Set;JFIIZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/pilldev/zenith/domain/model/AppPlatform;
+	public final fun component10 ()Z
+	public final fun component11 ()Z
+	public final fun component12 ()Z
+	public final fun component13 ()Z
+	public final fun component14 ()Z
+	public final fun component15 ()Z
+	public final fun component16 ()Z
+	public final fun component17 ()Z
+	public final fun component18 ()Ljava/lang/String;
+	public final fun component19 ()Z
+	public final fun component2 ()I
+	public final fun component20 ()Ljava/util/Set;
+	public final fun component21 ()J
+	public final fun component22 ()F
+	public final fun component23 ()I
+	public final fun component24 ()I
+	public final fun component25 ()Z
+	public final fun component3 ()Z
+	public final fun component4 ()Z
+	public final fun component5 ()Z
+	public final fun component6 ()Z
+	public final fun component7 ()Z
+	public final fun component8 ()Z
+	public final fun component9 ()Z
+	public final fun copy (Lcom/pilldev/zenith/domain/model/AppPlatform;IZZZZZZZZZZZZZZZLjava/lang/String;ZLjava/util/Set;JFIIZ)Lcom/pilldev/zenith/domain/model/DeviceCapabilities;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/DeviceCapabilities;Lcom/pilldev/zenith/domain/model/AppPlatform;IZZZZZZZZZZZZZZZLjava/lang/String;ZLjava/util/Set;JFIIZILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/DeviceCapabilities;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAvailableDiskBytes ()J
+	public final fun getBlockedNotificationChannels ()Ljava/util/Set;
+	public final fun getHasMpvEngine ()Z
+	public final fun getHasTouchscreen ()Z
+	public final fun getHasVapourSynth ()Z
+	public final fun getHasVibrator ()Z
+	public final fun getHasVulkanHardware ()Z
+	public final fun getNotificationsGranted ()Z
+	public final fun getOsSdkInt ()I
+	public final fun getPlatform ()Lcom/pilldev/zenith/domain/model/AppPlatform;
+	public final fun getSupportsLauncherIconSwitch ()Z
+	public final fun getSupportsPip ()Z
+	public final fun getSupportsSystemDynamicColor ()Z
+	public final fun getSupportsWindowBlur ()Z
+	public final fun getThermalHeadroomScore ()F
+	public final fun getVapourSynthMissingDetail ()Ljava/lang/String;
+	public final fun getVulkanSoftwareRenderer ()Z
+	public final fun getWindowHeightDp ()I
+	public final fun getWindowWidthDp ()I
+	public fun hashCode ()I
+	public final fun isInPipMode ()Z
+	public final fun isLowDiskSpace ()Z
+	public final fun isLowRamDevice ()Z
+	public final fun isMeteredNetwork ()Z
+	public final fun isNarrowPortraitOrPip ()Z
+	public final fun isOffline ()Z
+	public final fun isOfflineModeUserEnabled ()Z
+	public final fun isPowerSaveMode ()Z
+	public final fun isThermalThrottled ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/pilldev/zenith/domain/model/DeviceCapabilities$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/DeviceCapabilities$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/pilldev/zenith/domain/model/DeviceCapabilities;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/pilldev/zenith/domain/model/DeviceCapabilities;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/pilldev/zenith/domain/model/DeviceCapabilities$Companion {
+	public final fun defaultAndroidPhone (I)Lcom/pilldev/zenith/domain/model/DeviceCapabilities;
+	public static synthetic fun defaultAndroidPhone$default (Lcom/pilldev/zenith/domain/model/DeviceCapabilities$Companion;IILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/DeviceCapabilities;
+	public final fun defaultAndroidTv (I)Lcom/pilldev/zenith/domain/model/DeviceCapabilities;
+	public static synthetic fun defaultAndroidTv$default (Lcom/pilldev/zenith/domain/model/DeviceCapabilities$Companion;IILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/DeviceCapabilities;
+	public final fun defaultDesktop (ZZZZ)Lcom/pilldev/zenith/domain/model/DeviceCapabilities;
+	public static synthetic fun defaultDesktop$default (Lcom/pilldev/zenith/domain/model/DeviceCapabilities$Companion;ZZZZILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/DeviceCapabilities;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class com/pilldev/zenith/domain/model/DiagnosticCategory : java/lang/Enum {
 	public static final field MEDIA_SOURCES Lcom/pilldev/zenith/domain/model/DiagnosticCategory;
 	public static final field METADATA_API Lcom/pilldev/zenith/domain/model/DiagnosticCategory;
@@ -1424,13 +1582,105 @@ public final class com/pilldev/zenith/domain/model/DubbingStudioParser {
 	public final fun parse (Ljava/lang/String;)Ljava/util/List;
 }
 
+public final class com/pilldev/zenith/domain/model/EffectInteractionIssue {
+	public fun <init> (Lcom/pilldev/zenith/domain/model/EffectInteractionReason;Lcom/pilldev/zenith/domain/model/EffectInteractionSeverity;Lcom/pilldev/zenith/domain/model/EffectInteractionResolution;)V
+	public final fun component1 ()Lcom/pilldev/zenith/domain/model/EffectInteractionReason;
+	public final fun component2 ()Lcom/pilldev/zenith/domain/model/EffectInteractionSeverity;
+	public final fun component3 ()Lcom/pilldev/zenith/domain/model/EffectInteractionResolution;
+	public final fun copy (Lcom/pilldev/zenith/domain/model/EffectInteractionReason;Lcom/pilldev/zenith/domain/model/EffectInteractionSeverity;Lcom/pilldev/zenith/domain/model/EffectInteractionResolution;)Lcom/pilldev/zenith/domain/model/EffectInteractionIssue;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/EffectInteractionIssue;Lcom/pilldev/zenith/domain/model/EffectInteractionReason;Lcom/pilldev/zenith/domain/model/EffectInteractionSeverity;Lcom/pilldev/zenith/domain/model/EffectInteractionResolution;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/EffectInteractionIssue;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Lcom/pilldev/zenith/domain/model/EffectInteractionReason;
+	public final fun getResolution ()Lcom/pilldev/zenith/domain/model/EffectInteractionResolution;
+	public final fun getSeverity ()Lcom/pilldev/zenith/domain/model/EffectInteractionSeverity;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/EffectInteractionReason : java/lang/Enum {
+	public static final field AMBIENT_WITH_HEAVY_UPSCALER_MOBILE Lcom/pilldev/zenith/domain/model/EffectInteractionReason;
+	public static final field ANTIRINGING_REDUNDANT_WITH_SHADERS Lcom/pilldev/zenith/domain/model/EffectInteractionReason;
+	public static final field ARTCNN_C4F32_HEAVY_ON_MOBILE Lcom/pilldev/zenith/domain/model/EffectInteractionReason;
+	public static final field CAS_CONFLICTS_WITH_MPV_SHARPEN Lcom/pilldev/zenith/domain/model/EffectInteractionReason;
+	public static final field CAS_DOUBLE_SHARPEN_WITH_ULTRA_DEBLUR Lcom/pilldev/zenith/domain/model/EffectInteractionReason;
+	public static final field CAS_REDUNDANT_WITH_ANIME4K_ULTRA_FSR Lcom/pilldev/zenith/domain/model/EffectInteractionReason;
+	public static final field CAS_WITH_ANIME4K_SHARP_RINGING Lcom/pilldev/zenith/domain/model/EffectInteractionReason;
+	public static final field DEBAND_GRAIN_AMPLIFIED_BY_CAS Lcom/pilldev/zenith/domain/model/EffectInteractionReason;
+	public static final field HEAVY_ANIME4K_ON_MOBILE Lcom/pilldev/zenith/domain/model/EffectInteractionReason;
+	public static final field HEAVY_UPSCALER_WITH_RIFE_GPU_OVERLOAD Lcom/pilldev/zenith/domain/model/EffectInteractionReason;
+	public static final field HQ_SCALING_REDUNDANT_WITH_UPSCALER Lcom/pilldev/zenith/domain/model/EffectInteractionReason;
+	public static final field KRIG_OVERRIDES_MPV_CSCALE Lcom/pilldev/zenith/domain/model/EffectInteractionReason;
+	public static final field KRIG_WITH_ULTRA_SSH_CHROMA_DEBLUR Lcom/pilldev/zenith/domain/model/EffectInteractionReason;
+	public static final field SHARPEN_IGNORED_ON_GPU_NEXT Lcom/pilldev/zenith/domain/model/EffectInteractionReason;
+	public static final field UPSCALER_WITH_INTERPOLATION_HIGH_LOAD Lcom/pilldev/zenith/domain/model/EffectInteractionReason;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/EffectInteractionReason;
+	public static fun values ()[Lcom/pilldev/zenith/domain/model/EffectInteractionReason;
+}
+
+public final class com/pilldev/zenith/domain/model/EffectInteractionResolution : java/lang/Enum {
+	public static final field DISABLE_AMBIENT_MODE Lcom/pilldev/zenith/domain/model/EffectInteractionResolution;
+	public static final field DISABLE_AMD_CAS Lcom/pilldev/zenith/domain/model/EffectInteractionResolution;
+	public static final field DISABLE_ANTIRINGING Lcom/pilldev/zenith/domain/model/EffectInteractionResolution;
+	public static final field DISABLE_DEBANDING Lcom/pilldev/zenith/domain/model/EffectInteractionResolution;
+	public static final field DISABLE_HQ_SCALING Lcom/pilldev/zenith/domain/model/EffectInteractionResolution;
+	public static final field DISABLE_INTERPOLATION Lcom/pilldev/zenith/domain/model/EffectInteractionResolution;
+	public static final field DISABLE_KRIG_BILATERAL Lcom/pilldev/zenith/domain/model/EffectInteractionResolution;
+	public static final field RESET_MPV_SHARPNESS Lcom/pilldev/zenith/domain/model/EffectInteractionResolution;
+	public static final field SWITCH_ANIME4K_TO_OPTIMAL Lcom/pilldev/zenith/domain/model/EffectInteractionResolution;
+	public static final field SWITCH_ARTCNN_TO_C4F16 Lcom/pilldev/zenith/domain/model/EffectInteractionResolution;
+	public static final field SWITCH_TO_LIGHTER_UPSCALER Lcom/pilldev/zenith/domain/model/EffectInteractionResolution;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/EffectInteractionResolution;
+	public static fun values ()[Lcom/pilldev/zenith/domain/model/EffectInteractionResolution;
+}
+
+public final class com/pilldev/zenith/domain/model/EffectInteractionSeverity : java/lang/Enum {
+	public static final field REDUNDANT Lcom/pilldev/zenith/domain/model/EffectInteractionSeverity;
+	public static final field WARNING Lcom/pilldev/zenith/domain/model/EffectInteractionSeverity;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/EffectInteractionSeverity;
+	public static fun values ()[Lcom/pilldev/zenith/domain/model/EffectInteractionSeverity;
+}
+
+public final class com/pilldev/zenith/domain/model/EffectiveAppSettings {
+	public fun <init> (Lcom/pilldev/zenith/domain/model/ThemeMode;ZZZZFLjava/lang/String;ZZZZZ)V
+	public final fun component1 ()Lcom/pilldev/zenith/domain/model/ThemeMode;
+	public final fun component10 ()Z
+	public final fun component11 ()Z
+	public final fun component12 ()Z
+	public final fun component2 ()Z
+	public final fun component3 ()Z
+	public final fun component4 ()Z
+	public final fun component5 ()Z
+	public final fun component6 ()F
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Z
+	public final fun component9 ()Z
+	public final fun copy (Lcom/pilldev/zenith/domain/model/ThemeMode;ZZZZFLjava/lang/String;ZZZZZ)Lcom/pilldev/zenith/domain/model/EffectiveAppSettings;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/EffectiveAppSettings;Lcom/pilldev/zenith/domain/model/ThemeMode;ZZZZFLjava/lang/String;ZZZZZILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/EffectiveAppSettings;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEffectiveAmoled ()Z
+	public final fun getEffectiveAutoPip ()Z
+	public final fun getEffectiveBlur ()Z
+	public final fun getEffectiveDebanding ()Z
+	public final fun getEffectiveHapticFeedback ()Z
+	public final fun getEffectiveImmersive ()Z
+	public final fun getEffectivePreloadNextEpisode ()Z
+	public final fun getEffectiveSharpness ()F
+	public final fun getEffectiveShowHentai ()Z
+	public final fun getEffectiveShowSkipTimeline ()Z
+	public final fun getEffectiveSkipOpeningMode ()Ljava/lang/String;
+	public final fun getEffectiveThemeMode ()Lcom/pilldev/zenith/domain/model/ThemeMode;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class com/pilldev/zenith/domain/model/EnhancerEngine : java/lang/Enum {
-	public static final field AMD_CAS Lcom/pilldev/zenith/domain/model/EnhancerEngine;
 	public static final field ANIME4K Lcom/pilldev/zenith/domain/model/EnhancerEngine;
+	public static final field ANIME4K_ULTRA Lcom/pilldev/zenith/domain/model/EnhancerEngine;
 	public static final field ART_CNN Lcom/pilldev/zenith/domain/model/EnhancerEngine;
-	public static final field CGI_3D Lcom/pilldev/zenith/domain/model/EnhancerEngine;
 	public static final field Companion Lcom/pilldev/zenith/domain/model/EnhancerEngine$Companion;
-	public static final field GAN Lcom/pilldev/zenith/domain/model/EnhancerEngine;
 	public static final field OFF Lcom/pilldev/zenith/domain/model/EnhancerEngine;
 	public static final field RAVU Lcom/pilldev/zenith/domain/model/EnhancerEngine;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
@@ -1638,23 +1888,6 @@ public final class com/pilldev/zenith/domain/model/FlexibleStringSerializer : ko
 	public fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/String;)V
 }
 
-public final class com/pilldev/zenith/domain/model/GanPreset : java/lang/Enum {
-	public static final field Companion Lcom/pilldev/zenith/domain/model/GanPreset$Companion;
-	public static final field RESTORE_UL Lcom/pilldev/zenith/domain/model/GanPreset;
-	public static final field RESTORE_UUL Lcom/pilldev/zenith/domain/model/GanPreset;
-	public static final field UPSCALE_X2 Lcom/pilldev/zenith/domain/model/GanPreset;
-	public static final field UPSCALE_X3 Lcom/pilldev/zenith/domain/model/GanPreset;
-	public static final field UPSCALE_X4 Lcom/pilldev/zenith/domain/model/GanPreset;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public final fun getRawId ()Ljava/lang/String;
-	public static fun valueOf (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/GanPreset;
-	public static fun values ()[Lcom/pilldev/zenith/domain/model/GanPreset;
-}
-
-public final class com/pilldev/zenith/domain/model/GanPreset$Companion {
-	public final fun fromRawId (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/GanPreset;
-}
-
 public final class com/pilldev/zenith/domain/model/Genre {
 	public static final field Companion Lcom/pilldev/zenith/domain/model/Genre$Companion;
 	public fun <init> ()V
@@ -1781,27 +2014,47 @@ public final class com/pilldev/zenith/domain/model/InstalledProviderPackage {
 
 public final class com/pilldev/zenith/domain/model/InterpolationAvailability {
 	public static final field Companion Lcom/pilldev/zenith/domain/model/InterpolationAvailability$Companion;
-	public fun <init> (ZLcom/pilldev/zenith/domain/model/InterpolationUnavailabilityReason;)V
-	public synthetic fun <init> (ZLcom/pilldev/zenith/domain/model/InterpolationUnavailabilityReason;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (ZLcom/pilldev/zenith/domain/model/InterpolationUnavailabilityReason;Lcom/pilldev/zenith/domain/model/InterpolationConflictResolution;)V
+	public synthetic fun <init> (ZLcom/pilldev/zenith/domain/model/InterpolationUnavailabilityReason;Lcom/pilldev/zenith/domain/model/InterpolationConflictResolution;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Z
 	public final fun component2 ()Lcom/pilldev/zenith/domain/model/InterpolationUnavailabilityReason;
-	public final fun copy (ZLcom/pilldev/zenith/domain/model/InterpolationUnavailabilityReason;)Lcom/pilldev/zenith/domain/model/InterpolationAvailability;
-	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/InterpolationAvailability;ZLcom/pilldev/zenith/domain/model/InterpolationUnavailabilityReason;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/InterpolationAvailability;
+	public final fun component3 ()Lcom/pilldev/zenith/domain/model/InterpolationConflictResolution;
+	public final fun copy (ZLcom/pilldev/zenith/domain/model/InterpolationUnavailabilityReason;Lcom/pilldev/zenith/domain/model/InterpolationConflictResolution;)Lcom/pilldev/zenith/domain/model/InterpolationAvailability;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/InterpolationAvailability;ZLcom/pilldev/zenith/domain/model/InterpolationUnavailabilityReason;Lcom/pilldev/zenith/domain/model/InterpolationConflictResolution;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/InterpolationAvailability;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getReason ()Lcom/pilldev/zenith/domain/model/InterpolationUnavailabilityReason;
+	public final fun getResolution ()Lcom/pilldev/zenith/domain/model/InterpolationConflictResolution;
 	public fun hashCode ()I
 	public final fun isAvailable ()Z
 	public fun toString ()Ljava/lang/String;
 }
 
 public final class com/pilldev/zenith/domain/model/InterpolationAvailability$Companion {
+	public final fun defaultResolutionFor (Lcom/pilldev/zenith/domain/model/InterpolationUnavailabilityReason;)Lcom/pilldev/zenith/domain/model/InterpolationConflictResolution;
 	public final fun getAVAILABLE ()Lcom/pilldev/zenith/domain/model/InterpolationAvailability;
-	public final fun unavailable (Lcom/pilldev/zenith/domain/model/InterpolationUnavailabilityReason;)Lcom/pilldev/zenith/domain/model/InterpolationAvailability;
+	public final fun unavailable (Lcom/pilldev/zenith/domain/model/InterpolationUnavailabilityReason;Lcom/pilldev/zenith/domain/model/InterpolationConflictResolution;)Lcom/pilldev/zenith/domain/model/InterpolationAvailability;
+	public static synthetic fun unavailable$default (Lcom/pilldev/zenith/domain/model/InterpolationAvailability$Companion;Lcom/pilldev/zenith/domain/model/InterpolationUnavailabilityReason;Lcom/pilldev/zenith/domain/model/InterpolationConflictResolution;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/InterpolationAvailability;
 }
 
 public final class com/pilldev/zenith/domain/model/InterpolationAvailabilityValidator {
 	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/InterpolationAvailabilityValidator;
-	public final fun checkEngine (Lcom/pilldev/zenith/domain/model/InterpolationEngine;Ljava/lang/String;ZLcom/pilldev/zenith/domain/model/VapourSynthStatus;)Lcom/pilldev/zenith/domain/model/InterpolationAvailability;
+	public final fun checkEngine (Lcom/pilldev/zenith/domain/model/InterpolationEngine;Ljava/lang/String;ZLcom/pilldev/zenith/domain/model/VapourSynthStatus;ZZLjava/lang/String;Lcom/pilldev/zenith/domain/model/RifeModel;Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/InterpolationAvailability;
+	public static synthetic fun checkEngine$default (Lcom/pilldev/zenith/domain/model/InterpolationAvailabilityValidator;Lcom/pilldev/zenith/domain/model/InterpolationEngine;Ljava/lang/String;ZLcom/pilldev/zenith/domain/model/VapourSynthStatus;ZZLjava/lang/String;Lcom/pilldev/zenith/domain/model/RifeModel;Ljava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/InterpolationAvailability;
+	public final fun isCopyOrSoftwareDecoder (Ljava/lang/String;)Z
+}
+
+public final class com/pilldev/zenith/domain/model/InterpolationConflictResolution : java/lang/Enum {
+	public static final field CHECK_GPU_DRIVERS Lcom/pilldev/zenith/domain/model/InterpolationConflictResolution;
+	public static final field DISABLE_INTERPOLATION Lcom/pilldev/zenith/domain/model/InterpolationConflictResolution;
+	public static final field INSTALL_MVTOOLS Lcom/pilldev/zenith/domain/model/InterpolationConflictResolution;
+	public static final field INSTALL_RIFE Lcom/pilldev/zenith/domain/model/InterpolationConflictResolution;
+	public static final field INSTALL_VAPOURSYNTH Lcom/pilldev/zenith/domain/model/InterpolationConflictResolution;
+	public static final field SWITCH_TO_HW_COPY Lcom/pilldev/zenith/domain/model/InterpolationConflictResolution;
+	public static final field USE_MPV_TEMPORAL Lcom/pilldev/zenith/domain/model/InterpolationConflictResolution;
+	public static final field USE_VAPOURSYNTH_OR_DISABLE Lcom/pilldev/zenith/domain/model/InterpolationConflictResolution;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/InterpolationConflictResolution;
+	public static fun values ()[Lcom/pilldev/zenith/domain/model/InterpolationConflictResolution;
 }
 
 public final class com/pilldev/zenith/domain/model/InterpolationEngine : java/lang/Enum {
@@ -1838,10 +2091,16 @@ public final class com/pilldev/zenith/domain/model/InterpolationTargetFps$Compan
 
 public final class com/pilldev/zenith/domain/model/InterpolationUnavailabilityReason : java/lang/Enum {
 	public static final field DESKTOP_VAPOURSYNTH_ONLY Lcom/pilldev/zenith/domain/model/InterpolationUnavailabilityReason;
+	public static final field DIRECT_HWDEC_INCOMPATIBLE_WITH_VAPOURSYNTH Lcom/pilldev/zenith/domain/model/InterpolationUnavailabilityReason;
+	public static final field LIBMPV_NO_DISPLAY_SYNC Lcom/pilldev/zenith/domain/model/InterpolationUnavailabilityReason;
 	public static final field MEDIACODEC_DIRECT Lcom/pilldev/zenith/domain/model/InterpolationUnavailabilityReason;
+	public static final field MPV_APPLY_FAILED Lcom/pilldev/zenith/domain/model/InterpolationUnavailabilityReason;
 	public static final field MVTOOLS_PLUGIN_MISSING Lcom/pilldev/zenith/domain/model/InterpolationUnavailabilityReason;
 	public static final field RIFE_PLUGIN_MISSING Lcom/pilldev/zenith/domain/model/InterpolationUnavailabilityReason;
+	public static final field SOFTWARE_RENDERER_ACTIVE Lcom/pilldev/zenith/domain/model/InterpolationUnavailabilityReason;
 	public static final field VAPOURSYNTH_NOT_INSTALLED Lcom/pilldev/zenith/domain/model/InterpolationUnavailabilityReason;
+	public static final field VPY_SCRIPT_WRITE_FAILED Lcom/pilldev/zenith/domain/model/InterpolationUnavailabilityReason;
+	public static final field VULKAN_HARDWARE_UNSUPPORTED Lcom/pilldev/zenith/domain/model/InterpolationUnavailabilityReason;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/InterpolationUnavailabilityReason;
 	public static fun values ()[Lcom/pilldev/zenith/domain/model/InterpolationUnavailabilityReason;
@@ -2220,6 +2479,428 @@ public final class com/pilldev/zenith/domain/model/NotificationChannels {
 	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/NotificationChannels;
 }
 
+public final class com/pilldev/zenith/domain/model/OptionAdvisory {
+	public fun <init> (Lcom/pilldev/zenith/domain/model/OptionBlockReason;Lcom/pilldev/zenith/domain/model/OptionResolution;)V
+	public synthetic fun <init> (Lcom/pilldev/zenith/domain/model/OptionBlockReason;Lcom/pilldev/zenith/domain/model/OptionResolution;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/pilldev/zenith/domain/model/OptionBlockReason;
+	public final fun component2 ()Lcom/pilldev/zenith/domain/model/OptionResolution;
+	public final fun copy (Lcom/pilldev/zenith/domain/model/OptionBlockReason;Lcom/pilldev/zenith/domain/model/OptionResolution;)Lcom/pilldev/zenith/domain/model/OptionAdvisory;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/OptionAdvisory;Lcom/pilldev/zenith/domain/model/OptionBlockReason;Lcom/pilldev/zenith/domain/model/OptionResolution;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/OptionAdvisory;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Lcom/pilldev/zenith/domain/model/OptionBlockReason;
+	public final fun getResolution ()Lcom/pilldev/zenith/domain/model/OptionResolution;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/pilldev/zenith/domain/model/OptionAvailability {
+}
+
+public final class com/pilldev/zenith/domain/model/OptionAvailability$Available : com/pilldev/zenith/domain/model/OptionAvailability {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lcom/pilldev/zenith/domain/model/OptionAvailability$Available;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/OptionAvailability$Available;Ljava/util/List;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/OptionAvailability$Available;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAdvisories ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionAvailability$Blocked : com/pilldev/zenith/domain/model/OptionAvailability {
+	public fun <init> (Lcom/pilldev/zenith/domain/model/OptionBlockReason;Lcom/pilldev/zenith/domain/model/OptionResolution;Z)V
+	public synthetic fun <init> (Lcom/pilldev/zenith/domain/model/OptionBlockReason;Lcom/pilldev/zenith/domain/model/OptionResolution;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/pilldev/zenith/domain/model/OptionBlockReason;
+	public final fun component2 ()Lcom/pilldev/zenith/domain/model/OptionResolution;
+	public final fun component3 ()Z
+	public final fun copy (Lcom/pilldev/zenith/domain/model/OptionBlockReason;Lcom/pilldev/zenith/domain/model/OptionResolution;Z)Lcom/pilldev/zenith/domain/model/OptionAvailability$Blocked;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/OptionAvailability$Blocked;Lcom/pilldev/zenith/domain/model/OptionBlockReason;Lcom/pilldev/zenith/domain/model/OptionResolution;ZILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/OptionAvailability$Blocked;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Lcom/pilldev/zenith/domain/model/OptionBlockReason;
+	public final fun getResolution ()Lcom/pilldev/zenith/domain/model/OptionResolution;
+	public fun hashCode ()I
+	public final fun isTemporaryFallback ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionAvailability$Hidden : com/pilldev/zenith/domain/model/OptionAvailability {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionAvailability$Hidden;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/pilldev/zenith/domain/model/OptionBlockReason {
+}
+
+public final class com/pilldev/zenith/domain/model/OptionBlockReason$DesktopAccentUnavailable : com/pilldev/zenith/domain/model/OptionBlockReason {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionBlockReason$DesktopAccentUnavailable;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionBlockReason$DirectHwdecActive : com/pilldev/zenith/domain/model/OptionBlockReason {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionBlockReason$DirectHwdecActive;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionBlockReason$FixedSkipModeActive : com/pilldev/zenith/domain/model/OptionBlockReason {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionBlockReason$FixedSkipModeActive;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionBlockReason$GpuNextRendererActive : com/pilldev/zenith/domain/model/OptionBlockReason {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionBlockReason$GpuNextRendererActive;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionBlockReason$LowDiskSpace : com/pilldev/zenith/domain/model/OptionBlockReason {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionBlockReason$LowDiskSpace;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionBlockReason$LowRamDevice : com/pilldev/zenith/domain/model/OptionBlockReason {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionBlockReason$LowRamDevice;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionBlockReason$MeteredNetwork : com/pilldev/zenith/domain/model/OptionBlockReason {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionBlockReason$MeteredNetwork;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionBlockReason$MissingSkipTimingsProvider : com/pilldev/zenith/domain/model/OptionBlockReason {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionBlockReason$MissingSkipTimingsProvider;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionBlockReason$MissingStreamingProvider : com/pilldev/zenith/domain/model/OptionBlockReason {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionBlockReason$MissingStreamingProvider;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionBlockReason$MissingTorrentProvider : com/pilldev/zenith/domain/model/OptionBlockReason {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionBlockReason$MissingTorrentProvider;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionBlockReason$MpvEngineMissing : com/pilldev/zenith/domain/model/OptionBlockReason {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionBlockReason$MpvEngineMissing;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionBlockReason$NarrowViewportOrPip : com/pilldev/zenith/domain/model/OptionBlockReason {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionBlockReason$NarrowViewportOrPip;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionBlockReason$NoSwipeGesturesEnabled : com/pilldev/zenith/domain/model/OptionBlockReason {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionBlockReason$NoSwipeGesturesEnabled;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionBlockReason$NotificationChannelBlocked : com/pilldev/zenith/domain/model/OptionBlockReason {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/OptionBlockReason$NotificationChannelBlocked;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/OptionBlockReason$NotificationChannelBlocked;Ljava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/OptionBlockReason$NotificationChannelBlocked;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChannelId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionBlockReason$NotificationPermissionDenied : com/pilldev/zenith/domain/model/OptionBlockReason {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionBlockReason$NotificationPermissionDenied;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionBlockReason$OfflineActive : com/pilldev/zenith/domain/model/OptionBlockReason {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionBlockReason$OfflineActive;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionBlockReason$OversizedSubtitlesOnNarrowScreen : com/pilldev/zenith/domain/model/OptionBlockReason {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionBlockReason$OversizedSubtitlesOnNarrowScreen;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionBlockReason$PowerSaveModeActive : com/pilldev/zenith/domain/model/OptionBlockReason {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionBlockReason$PowerSaveModeActive;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionBlockReason$ProviderPolicyUnsupported : com/pilldev/zenith/domain/model/OptionBlockReason {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/OptionBlockReason$ProviderPolicyUnsupported;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/OptionBlockReason$ProviderPolicyUnsupported;Ljava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/OptionBlockReason$ProviderPolicyUnsupported;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCustomMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionBlockReason$RequiresAndroidApi : com/pilldev/zenith/domain/model/OptionBlockReason {
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Lcom/pilldev/zenith/domain/model/OptionBlockReason$RequiresAndroidApi;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/OptionBlockReason$RequiresAndroidApi;IILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/OptionBlockReason$RequiresAndroidApi;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMinSdk ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionBlockReason$RequiresDarkTheme : com/pilldev/zenith/domain/model/OptionBlockReason {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionBlockReason$RequiresDarkTheme;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionBlockReason$ThermalThrottling : com/pilldev/zenith/domain/model/OptionBlockReason {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionBlockReason$ThermalThrottling;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionBlockReason$VapourSynthMissing : com/pilldev/zenith/domain/model/OptionBlockReason {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/OptionBlockReason$VapourSynthMissing;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/OptionBlockReason$VapourSynthMissing;Ljava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/OptionBlockReason$VapourSynthMissing;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDetail ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionBlockReason$VulkanHardwareMissing : com/pilldev/zenith/domain/model/OptionBlockReason {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionBlockReason$VulkanHardwareMissing;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionBlockReason$VulkanSoftwareOnly : com/pilldev/zenith/domain/model/OptionBlockReason {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionBlockReason$VulkanSoftwareOnly;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionCompatibilityInput {
+	public fun <init> ()V
+	public fun <init> (Lcom/pilldev/zenith/domain/model/ThemeMode;Lcom/pilldev/zenith/domain/model/DarkModeConfig;ZZZZLjava/lang/String;Ljava/lang/String;ZLjava/lang/String;FLjava/lang/String;Lcom/pilldev/zenith/domain/model/InterpolationEngine;Ljava/lang/String;ZZZZZZZZZZFLjava/lang/String;ZLjava/lang/String;ZLcom/pilldev/zenith/provider/model/CatalogContentPolicy;)V
+	public synthetic fun <init> (Lcom/pilldev/zenith/domain/model/ThemeMode;Lcom/pilldev/zenith/domain/model/DarkModeConfig;ZZZZLjava/lang/String;Ljava/lang/String;ZLjava/lang/String;FLjava/lang/String;Lcom/pilldev/zenith/domain/model/InterpolationEngine;Ljava/lang/String;ZZZZZZZZZZFLjava/lang/String;ZLjava/lang/String;ZLcom/pilldev/zenith/provider/model/CatalogContentPolicy;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/pilldev/zenith/domain/model/ThemeMode;
+	public final fun component10 ()Ljava/lang/String;
+	public final fun component11 ()F
+	public final fun component12 ()Ljava/lang/String;
+	public final fun component13 ()Lcom/pilldev/zenith/domain/model/InterpolationEngine;
+	public final fun component14 ()Ljava/lang/String;
+	public final fun component15 ()Z
+	public final fun component16 ()Z
+	public final fun component17 ()Z
+	public final fun component18 ()Z
+	public final fun component19 ()Z
+	public final fun component2 ()Lcom/pilldev/zenith/domain/model/DarkModeConfig;
+	public final fun component20 ()Z
+	public final fun component21 ()Z
+	public final fun component22 ()Z
+	public final fun component23 ()Z
+	public final fun component24 ()Z
+	public final fun component25 ()F
+	public final fun component26 ()Ljava/lang/String;
+	public final fun component27 ()Z
+	public final fun component28 ()Ljava/lang/String;
+	public final fun component29 ()Z
+	public final fun component3 ()Z
+	public final fun component30 ()Lcom/pilldev/zenith/provider/model/CatalogContentPolicy;
+	public final fun component4 ()Z
+	public final fun component5 ()Z
+	public final fun component6 ()Z
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Z
+	public final fun copy (Lcom/pilldev/zenith/domain/model/ThemeMode;Lcom/pilldev/zenith/domain/model/DarkModeConfig;ZZZZLjava/lang/String;Ljava/lang/String;ZLjava/lang/String;FLjava/lang/String;Lcom/pilldev/zenith/domain/model/InterpolationEngine;Ljava/lang/String;ZZZZZZZZZZFLjava/lang/String;ZLjava/lang/String;ZLcom/pilldev/zenith/provider/model/CatalogContentPolicy;)Lcom/pilldev/zenith/domain/model/OptionCompatibilityInput;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/OptionCompatibilityInput;Lcom/pilldev/zenith/domain/model/ThemeMode;Lcom/pilldev/zenith/domain/model/DarkModeConfig;ZZZZLjava/lang/String;Ljava/lang/String;ZLjava/lang/String;FLjava/lang/String;Lcom/pilldev/zenith/domain/model/InterpolationEngine;Ljava/lang/String;ZZZZZZZZZZFLjava/lang/String;ZLjava/lang/String;ZLcom/pilldev/zenith/provider/model/CatalogContentPolicy;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/OptionCompatibilityInput;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActiveCatalogIsScraping ()Z
+	public final fun getActiveCatalogProviderId ()Ljava/lang/String;
+	public final fun getAmbientAnamorphicEnabled ()Z
+	public final fun getAnime4kMode ()Ljava/lang/String;
+	public final fun getAutoPipEnabled ()Z
+	public final fun getCatalogContentPolicy ()Lcom/pilldev/zenith/provider/model/CatalogContentPolicy;
+	public final fun getDarkModeConfig ()Lcom/pilldev/zenith/domain/model/DarkModeConfig;
+	public final fun getDebanding ()Z
+	public final fun getGestureBrightness ()Z
+	public final fun getGestureHoldRequired ()Z
+	public final fun getGestureSeekDoubleTap ()Z
+	public final fun getGestureSeekDrag ()Z
+	public final fun getGestureVolume ()Z
+	public final fun getHapticFeedbackEnabled ()Z
+	public final fun getHwdec ()Ljava/lang/String;
+	public final fun getInterpolationEngine ()Lcom/pilldev/zenith/domain/model/InterpolationEngine;
+	public final fun getMaxRating ()Ljava/lang/String;
+	public final fun getPreloadNextEpisode ()Z
+	public final fun getSharpnessVal ()F
+	public final fun getShowHentai ()Z
+	public final fun getShowSkipSegmentsOnTimeline ()Z
+	public final fun getSkipOpeningMode ()Ljava/lang/String;
+	public final fun getSubtitleScale ()F
+	public final fun getSystemDarkTheme ()Z
+	public final fun getThemeMode ()Lcom/pilldev/zenith/domain/model/ThemeMode;
+	public final fun getToneMapping ()Ljava/lang/String;
+	public final fun getVideoRenderer ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isAmoledEnabled ()Z
+	public final fun isBlurEnabled ()Z
+	public final fun isImmersiveEnabled ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionCompatibilityValidator {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionCompatibilityValidator;
+	public final fun computeEffectiveSettings (Lcom/pilldev/zenith/domain/model/DeviceCapabilities;Lcom/pilldev/zenith/domain/model/ProviderAvailability;Lcom/pilldev/zenith/domain/model/OptionCompatibilityInput;)Lcom/pilldev/zenith/domain/model/EffectiveAppSettings;
+	public final fun evaluate (Lcom/pilldev/zenith/domain/model/AppOptionId;Lcom/pilldev/zenith/domain/model/DeviceCapabilities;Lcom/pilldev/zenith/domain/model/ProviderAvailability;Lcom/pilldev/zenith/domain/model/OptionCompatibilityInput;Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/OptionAvailability;
+	public static synthetic fun evaluate$default (Lcom/pilldev/zenith/domain/model/OptionCompatibilityValidator;Lcom/pilldev/zenith/domain/model/AppOptionId;Lcom/pilldev/zenith/domain/model/DeviceCapabilities;Lcom/pilldev/zenith/domain/model/ProviderAvailability;Lcom/pilldev/zenith/domain/model/OptionCompatibilityInput;Ljava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/OptionAvailability;
+	public final fun evaluateAll (Lcom/pilldev/zenith/domain/model/DeviceCapabilities;Lcom/pilldev/zenith/domain/model/ProviderAvailability;Lcom/pilldev/zenith/domain/model/OptionCompatibilityInput;Ljava/lang/String;)Ljava/util/Map;
+	public static synthetic fun evaluateAll$default (Lcom/pilldev/zenith/domain/model/OptionCompatibilityValidator;Lcom/pilldev/zenith/domain/model/DeviceCapabilities;Lcom/pilldev/zenith/domain/model/ProviderAvailability;Lcom/pilldev/zenith/domain/model/OptionCompatibilityInput;Ljava/lang/String;ILjava/lang/Object;)Ljava/util/Map;
+}
+
+public abstract interface class com/pilldev/zenith/domain/model/OptionResolution {
+}
+
+public final class com/pilldev/zenith/domain/model/OptionResolution$DisableOfflineMode : com/pilldev/zenith/domain/model/OptionResolution {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionResolution$DisableOfflineMode;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionResolution$EnableAnySwipeGesture : com/pilldev/zenith/domain/model/OptionResolution {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionResolution$EnableAnySwipeGesture;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionResolution$EnableDarkTheme : com/pilldev/zenith/domain/model/OptionResolution {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionResolution$EnableDarkTheme;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionResolution$OpenMemoryManagement : com/pilldev/zenith/domain/model/OptionResolution {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionResolution$OpenMemoryManagement;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionResolution$OpenProvidersCatalog : com/pilldev/zenith/domain/model/OptionResolution {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionResolution$OpenProvidersCatalog;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionResolution$OpenSystemNotificationSettings : com/pilldev/zenith/domain/model/OptionResolution {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionResolution$OpenSystemNotificationSettings;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionResolution$ReduceSubtitleScale : com/pilldev/zenith/domain/model/OptionResolution {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionResolution$ReduceSubtitleScale;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionResolution$RequestNotificationPermission : com/pilldev/zenith/domain/model/OptionResolution {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionResolution$RequestNotificationPermission;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionResolution$SwitchHwdecCopy : com/pilldev/zenith/domain/model/OptionResolution {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionResolution$SwitchHwdecCopy;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionResolution$SwitchProviderApiMode : com/pilldev/zenith/domain/model/OptionResolution {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/OptionResolution$SwitchProviderApiMode;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/OptionResolution$SwitchProviderApiMode;Ljava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/OptionResolution$SwitchProviderApiMode;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getProviderId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionResolution$SwitchRendererGpu : com/pilldev/zenith/domain/model/OptionResolution {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionResolution$SwitchRendererGpu;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/pilldev/zenith/domain/model/OptionResolution$SwitchSkipModeSmart : com/pilldev/zenith/domain/model/OptionResolution {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/OptionResolution$SwitchSkipModeSmart;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class com/pilldev/zenith/domain/model/Person {
 	public static final field Companion Lcom/pilldev/zenith/domain/model/Person$Companion;
 	public fun <init> (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/collections/immutable/ImmutableList;Lkotlinx/collections/immutable/ImmutableList;)V
@@ -2561,24 +3242,30 @@ public final class com/pilldev/zenith/domain/model/PlaybackStatus : java/lang/En
 public final class com/pilldev/zenith/domain/model/ProviderAvailability {
 	public static final field Companion Lcom/pilldev/zenith/domain/model/ProviderAvailability$Companion;
 	public fun <init> ()V
-	public fun <init> (ZZZZZZZ)V
-	public synthetic fun <init> (ZZZZZZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (ZZZZZZZZZZ)V
+	public synthetic fun <init> (ZZZZZZZZZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Z
+	public final fun component10 ()Z
 	public final fun component2 ()Z
 	public final fun component3 ()Z
 	public final fun component4 ()Z
 	public final fun component5 ()Z
 	public final fun component6 ()Z
 	public final fun component7 ()Z
-	public final fun copy (ZZZZZZZ)Lcom/pilldev/zenith/domain/model/ProviderAvailability;
-	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/ProviderAvailability;ZZZZZZZILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/ProviderAvailability;
+	public final fun component8 ()Z
+	public final fun component9 ()Z
+	public final fun copy (ZZZZZZZZZZ)Lcom/pilldev/zenith/domain/model/ProviderAvailability;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/ProviderAvailability;ZZZZZZZZZZILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/ProviderAvailability;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getHasAny ()Z
+	public final fun getHasBalancer ()Z
 	public final fun getHasCatalog ()Z
 	public final fun getHasImport ()Z
 	public final fun getHasPosters ()Z
 	public final fun getHasSkipTimings ()Z
+	public final fun getHasStreaming ()Z
 	public final fun getHasSubtitles ()Z
+	public final fun getHasTorrents ()Z
 	public final fun getHasTrackers ()Z
 	public final fun getHasVideo ()Z
 	public fun hashCode ()I
@@ -2992,7 +3679,6 @@ public final class com/pilldev/zenith/domain/model/RifeConfig$Companion {
 }
 
 public final class com/pilldev/zenith/domain/model/RifeModel : java/lang/Enum {
-	public static final field CUSTOM_VPY Lcom/pilldev/zenith/domain/model/RifeModel;
 	public static final field Companion Lcom/pilldev/zenith/domain/model/RifeModel$Companion;
 	public static final field RIFE_ANIME Lcom/pilldev/zenith/domain/model/RifeModel;
 	public static final field RIFE_LITE Lcom/pilldev/zenith/domain/model/RifeModel;
@@ -3183,37 +3869,71 @@ public final class com/pilldev/zenith/domain/model/SettingsDto$Companion {
 
 public final class com/pilldev/zenith/domain/model/ShaderAvailability {
 	public static final field Companion Lcom/pilldev/zenith/domain/model/ShaderAvailability$Companion;
-	public fun <init> (ZLcom/pilldev/zenith/domain/model/ShaderUnavailabilityReason;)V
-	public synthetic fun <init> (ZLcom/pilldev/zenith/domain/model/ShaderUnavailabilityReason;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (ZLcom/pilldev/zenith/domain/model/ShaderUnavailabilityReason;Lcom/pilldev/zenith/domain/model/ShaderConflictResolution;)V
+	public synthetic fun <init> (ZLcom/pilldev/zenith/domain/model/ShaderUnavailabilityReason;Lcom/pilldev/zenith/domain/model/ShaderConflictResolution;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Z
 	public final fun component2 ()Lcom/pilldev/zenith/domain/model/ShaderUnavailabilityReason;
-	public final fun copy (ZLcom/pilldev/zenith/domain/model/ShaderUnavailabilityReason;)Lcom/pilldev/zenith/domain/model/ShaderAvailability;
-	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/ShaderAvailability;ZLcom/pilldev/zenith/domain/model/ShaderUnavailabilityReason;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/ShaderAvailability;
+	public final fun component3 ()Lcom/pilldev/zenith/domain/model/ShaderConflictResolution;
+	public final fun copy (ZLcom/pilldev/zenith/domain/model/ShaderUnavailabilityReason;Lcom/pilldev/zenith/domain/model/ShaderConflictResolution;)Lcom/pilldev/zenith/domain/model/ShaderAvailability;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/domain/model/ShaderAvailability;ZLcom/pilldev/zenith/domain/model/ShaderUnavailabilityReason;Lcom/pilldev/zenith/domain/model/ShaderConflictResolution;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/ShaderAvailability;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getReason ()Lcom/pilldev/zenith/domain/model/ShaderUnavailabilityReason;
+	public final fun getResolution ()Lcom/pilldev/zenith/domain/model/ShaderConflictResolution;
 	public fun hashCode ()I
 	public final fun isAvailable ()Z
 	public fun toString ()Ljava/lang/String;
 }
 
 public final class com/pilldev/zenith/domain/model/ShaderAvailability$Companion {
+	public final fun defaultResolutionFor (Lcom/pilldev/zenith/domain/model/ShaderUnavailabilityReason;)Lcom/pilldev/zenith/domain/model/ShaderConflictResolution;
 	public final fun getAVAILABLE ()Lcom/pilldev/zenith/domain/model/ShaderAvailability;
-	public final fun unavailable (Lcom/pilldev/zenith/domain/model/ShaderUnavailabilityReason;)Lcom/pilldev/zenith/domain/model/ShaderAvailability;
+	public final fun unavailable (Lcom/pilldev/zenith/domain/model/ShaderUnavailabilityReason;Lcom/pilldev/zenith/domain/model/ShaderConflictResolution;)Lcom/pilldev/zenith/domain/model/ShaderAvailability;
+	public static synthetic fun unavailable$default (Lcom/pilldev/zenith/domain/model/ShaderAvailability$Companion;Lcom/pilldev/zenith/domain/model/ShaderUnavailabilityReason;Lcom/pilldev/zenith/domain/model/ShaderConflictResolution;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/ShaderAvailability;
 }
 
 public final class com/pilldev/zenith/domain/model/ShaderAvailabilityValidator {
 	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/ShaderAvailabilityValidator;
-	public final fun checkArtCnnModel (Lcom/pilldev/zenith/domain/model/ArtCnnModel;Ljava/lang/String;ZZZ)Lcom/pilldev/zenith/domain/model/ShaderAvailability;
-	public final fun checkEngine (Lcom/pilldev/zenith/domain/model/EnhancerEngine;Ljava/lang/String;ZZZ)Lcom/pilldev/zenith/domain/model/ShaderAvailability;
-	public final fun checkPreset (Ljava/lang/String;Ljava/lang/String;ZZZ)Lcom/pilldev/zenith/domain/model/ShaderAvailability;
-	public final fun checkShader (Ljava/lang/String;Ljava/lang/String;ZZZ)Lcom/pilldev/zenith/domain/model/ShaderAvailability;
+	public final fun checkArtCnnModel (Lcom/pilldev/zenith/domain/model/ArtCnnModel;Ljava/lang/String;ZZZZZIILjava/lang/String;)Lcom/pilldev/zenith/domain/model/ShaderAvailability;
+	public static synthetic fun checkArtCnnModel$default (Lcom/pilldev/zenith/domain/model/ShaderAvailabilityValidator;Lcom/pilldev/zenith/domain/model/ArtCnnModel;Ljava/lang/String;ZZZZZIILjava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/ShaderAvailability;
+	public final fun checkEngine (Lcom/pilldev/zenith/domain/model/EnhancerEngine;Ljava/lang/String;ZZZZZIILjava/lang/String;)Lcom/pilldev/zenith/domain/model/ShaderAvailability;
+	public static synthetic fun checkEngine$default (Lcom/pilldev/zenith/domain/model/ShaderAvailabilityValidator;Lcom/pilldev/zenith/domain/model/EnhancerEngine;Ljava/lang/String;ZZZZZIILjava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/ShaderAvailability;
+	public final fun checkPipeline (Ljava/util/List;Ljava/lang/String;ZZZZZIILjava/lang/String;)Lcom/pilldev/zenith/domain/model/ShaderAvailability;
+	public static synthetic fun checkPipeline$default (Lcom/pilldev/zenith/domain/model/ShaderAvailabilityValidator;Ljava/util/List;Ljava/lang/String;ZZZZZIILjava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/ShaderAvailability;
+	public final fun checkPreset (Ljava/lang/String;Ljava/lang/String;ZZZZZIILjava/lang/String;)Lcom/pilldev/zenith/domain/model/ShaderAvailability;
+	public static synthetic fun checkPreset$default (Lcom/pilldev/zenith/domain/model/ShaderAvailabilityValidator;Ljava/lang/String;Ljava/lang/String;ZZZZZIILjava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/ShaderAvailability;
+	public final fun checkRenderBackend (ZZZZ)Lcom/pilldev/zenith/domain/model/ShaderAvailability;
+	public final fun checkShader (Ljava/lang/String;Ljava/lang/String;ZZZZZIILjava/lang/String;)Lcom/pilldev/zenith/domain/model/ShaderAvailability;
+	public static synthetic fun checkShader$default (Lcom/pilldev/zenith/domain/model/ShaderAvailabilityValidator;Ljava/lang/String;Ljava/lang/String;ZZZZZIILjava/lang/String;ILjava/lang/Object;)Lcom/pilldev/zenith/domain/model/ShaderAvailability;
+	public final fun isComputeShader (Ljava/lang/String;)Z
+}
+
+public final class com/pilldev/zenith/domain/model/ShaderConflictResolution : java/lang/Enum {
+	public static final field CHECK_GPU_DRIVERS Lcom/pilldev/zenith/domain/model/ShaderConflictResolution;
+	public static final field CHOOSE_LIGHTER_ENGINE Lcom/pilldev/zenith/domain/model/ShaderConflictResolution;
+	public static final field DISABLE_SHADER Lcom/pilldev/zenith/domain/model/ShaderConflictResolution;
+	public static final field DISABLE_VULKAN Lcom/pilldev/zenith/domain/model/ShaderConflictResolution;
+	public static final field ENABLE_GPU_NEXT Lcom/pilldev/zenith/domain/model/ShaderConflictResolution;
+	public static final field ENABLE_GPU_NEXT_AND_VULKAN Lcom/pilldev/zenith/domain/model/ShaderConflictResolution;
+	public static final field ENABLE_VULKAN Lcom/pilldev/zenith/domain/model/ShaderConflictResolution;
+	public static final field LOWER_VIDEO_RESOLUTION Lcom/pilldev/zenith/domain/model/ShaderConflictResolution;
+	public static final field RESTART_PLAYER Lcom/pilldev/zenith/domain/model/ShaderConflictResolution;
+	public static final field SWITCH_TO_HW_COPY Lcom/pilldev/zenith/domain/model/ShaderConflictResolution;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/ShaderConflictResolution;
+	public static fun values ()[Lcom/pilldev/zenith/domain/model/ShaderConflictResolution;
 }
 
 public final class com/pilldev/zenith/domain/model/ShaderUnavailabilityReason : java/lang/Enum {
+	public static final field BACKEND_RESTART_REQUIRED Lcom/pilldev/zenith/domain/model/ShaderUnavailabilityReason;
 	public static final field GPU_NEXT_DISABLED Lcom/pilldev/zenith/domain/model/ShaderUnavailabilityReason;
 	public static final field MEDIACODEC_DIRECT Lcom/pilldev/zenith/domain/model/ShaderUnavailabilityReason;
 	public static final field MEDIACODEC_DIRECT_WITH_HINT Lcom/pilldev/zenith/domain/model/ShaderUnavailabilityReason;
+	public static final field MPV_APPLY_FAILED Lcom/pilldev/zenith/domain/model/ShaderUnavailabilityReason;
+	public static final field SHADER_FILE_MISSING Lcom/pilldev/zenith/domain/model/ShaderUnavailabilityReason;
+	public static final field SOFTWARE_RENDERER_ACTIVE Lcom/pilldev/zenith/domain/model/ShaderUnavailabilityReason;
+	public static final field VIDEO_RESOLUTION_TOO_HIGH_MOBILE Lcom/pilldev/zenith/domain/model/ShaderUnavailabilityReason;
 	public static final field VULKAN_HARDWARE_UNSUPPORTED Lcom/pilldev/zenith/domain/model/ShaderUnavailabilityReason;
+	public static final field VULKAN_REQUIRES_GPU_NEXT Lcom/pilldev/zenith/domain/model/ShaderUnavailabilityReason;
 	public static final field VULKAN_SETTING_DISABLED Lcom/pilldev/zenith/domain/model/ShaderUnavailabilityReason;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lcom/pilldev/zenith/domain/model/ShaderUnavailabilityReason;
@@ -3943,6 +4663,12 @@ public final class com/pilldev/zenith/domain/model/VapourSynthStatus {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class com/pilldev/zenith/domain/model/VideoEffectInteractionValidator {
+	public static final field INSTANCE Lcom/pilldev/zenith/domain/model/VideoEffectInteractionValidator;
+	public final fun analyze (Ljava/lang/String;Ljava/lang/String;ZZLcom/pilldev/zenith/domain/model/InterpolationEngine;ZZIZZZZ)Ljava/util/List;
+	public static synthetic fun analyze$default (Lcom/pilldev/zenith/domain/model/VideoEffectInteractionValidator;Ljava/lang/String;Ljava/lang/String;ZZLcom/pilldev/zenith/domain/model/InterpolationEngine;ZZIZZZZILjava/lang/Object;)Ljava/util/List;
+}
+
 public final class com/pilldev/zenith/domain/model/VideoQualityPreferences {
 	public static final field Companion Lcom/pilldev/zenith/domain/model/VideoQualityPreferences$Companion;
 	public fun <init> ()V
@@ -4164,6 +4890,8 @@ public final class com/pilldev/zenith/domain/model/ZenithSyncBundle$Companion {
 public abstract interface class com/pilldev/zenith/domain/repository/AnimeRepository {
 	public abstract fun getAnimeDetails (ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getBookmarksFlow ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun getCatalogContentPolicy (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getCatalogFilters (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getHomeData (Ljava/lang/String;ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun getHomeData$default (Lcom/pilldev/zenith/domain/repository/AnimeRepository;Ljava/lang/String;ZZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public abstract fun getMalId (ILjava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -4186,6 +4914,8 @@ public abstract interface class com/pilldev/zenith/domain/repository/AnimeReposi
 }
 
 public final class com/pilldev/zenith/domain/repository/AnimeRepository$DefaultImpls {
+	public static fun getCatalogContentPolicy (Lcom/pilldev/zenith/domain/repository/AnimeRepository;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun getCatalogFilters (Lcom/pilldev/zenith/domain/repository/AnimeRepository;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun getHomeData$default (Lcom/pilldev/zenith/domain/repository/AnimeRepository;Ljava/lang/String;ZZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public static synthetic fun getPopularAnime$default (Lcom/pilldev/zenith/domain/repository/AnimeRepository;IILjava/lang/String;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public static fun resolvePosterWithProvider (Lcom/pilldev/zenith/domain/repository/AnimeRepository;Lcom/pilldev/zenith/domain/model/Anime;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -4793,6 +5523,8 @@ public final class com/pilldev/zenith/domain/testing/FakeAnimeRepository : com/p
 	public synthetic fun <init> (Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun getAnimeDetails (ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getBookmarksFlow ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun getCatalogContentPolicy (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getCatalogFilters (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun getGetAnimeDetailsHandler ()Lkotlin/jvm/functions/Function2;
 	public final fun getGetMalIdHandler ()Lkotlin/jvm/functions/Function4;
 	public fun getHomeData (Ljava/lang/String;ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -4912,6 +5644,7 @@ public final class com/pilldev/zenith/domain/testing/FakeCatalogProvider : com/p
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
 	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun getCharacter (ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getContentPolicy (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getDetails (Lcom/pilldev/zenith/provider/model/MediaRef;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun getDetailsMap ()Ljava/util/Map;
 	public fun getFilters (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

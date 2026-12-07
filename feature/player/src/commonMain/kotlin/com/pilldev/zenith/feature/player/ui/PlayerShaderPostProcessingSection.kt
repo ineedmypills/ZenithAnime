@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -27,13 +26,18 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.pilldev.zenith.domain.model.AppPlatform
+import com.pilldev.zenith.domain.model.ShaderAvailabilityValidator
+import com.pilldev.zenith.domain.model.ShaderConflictResolution
 import com.pilldev.zenith.feature.player.component.PlayerComponent
 import com.pilldev.zenith.ui.LocalPlatformInfoProvider
+import com.pilldev.zenith.ui.components.EffectConflictBanner
+import com.pilldev.zenith.ui.components.rememberVulkanSupported
 import com.pilldev.zenith.ui.components.zenithFocusRing
+import com.pilldev.zenith.ui.format.localizedMessage
+import com.pilldev.zenith.ui.format.localizedSolution
 import org.jetbrains.compose.resources.stringResource
 import zenith.core.ui.generated.resources.Res
 import zenith.core.ui.generated.resources.player_shader_action_switch_to_hw_copy
-import zenith.core.ui.generated.resources.player_shader_engine_hw_disabled_warning
 import zenith.core.ui.generated.resources.player_shader_post_cas
 import zenith.core.ui.generated.resources.player_shader_post_cas_desc
 import zenith.core.ui.generated.resources.player_shader_post_cas_intensity
@@ -46,6 +50,7 @@ import zenith.core.ui.generated.resources.player_shader_post_krig_desc
 import zenith.core.ui.generated.resources.player_shader_post_thin
 import zenith.core.ui.generated.resources.player_shader_post_thin_desc
 import zenith.core.ui.generated.resources.player_shader_post_title
+import zenith.core.ui.generated.resources.shader_action_enable_gpu_next
 import kotlin.math.roundToInt
 
 @Composable
@@ -56,16 +61,34 @@ internal fun PlayerShaderPostProcessingSection(
     val playerSettingsManager = component.playerSettingsManager
 
     val anime4kStrength by playerSettingsManager.anime4kStrength.collectAsState()
-    val anime4kDarken by playerSettingsManager.anime4kDarken.collectAsState()
-    val anime4kThin by playerSettingsManager.anime4kThin.collectAsState()
-    val anime4kDeblur by playerSettingsManager.anime4kDeblur.collectAsState()
     val krigBilateralEnabled by playerSettingsManager.krigBilateralEnabled.collectAsState()
     val casSharpenEnabled by playerSettingsManager.casSharpenEnabled.collectAsState()
     val decoderType by playerSettingsManager.decoderType.collectAsState()
+    val useGpuNext by playerSettingsManager.useGpuNext.collectAsState()
+    val useVulkan by playerSettingsManager.useVulkan.collectAsState()
+    val isVulkanSupported = rememberVulkanSupported()
     val isDesktop = LocalPlatformInfoProvider.current.platform == AppPlatform.Desktop
-    val isHwDecoder = !isDesktop && decoderType == "mediacodec"
+    val isMobile = !isDesktop
+    val effectiveDecoderType = if (isDesktop && decoderType == "mediacodec") "auto" else decoderType
+    val isSoftwareRenderTier by component.player.isSoftwareRenderTier.collectAsState()
+    val videoSize by component.player.videoSize.collectAsState()
+    val playbackStats by component.player.playbackStats.collectAsState()
+    val activeVo = playbackStats.vo.takeIf { it.isNotBlank() }
 
-    val contentEnabled = !isHwDecoder
+    val postAvailability =
+        ShaderAvailabilityValidator.checkShader(
+            shaderName = "KrigBilateral",
+            decoderType = effectiveDecoderType,
+            useGpuNext = useGpuNext,
+            useVulkan = useVulkan,
+            isVulkanHardwareSupported = isVulkanSupported,
+            isMobile = isMobile,
+            isSoftwareRenderTier = isSoftwareRenderTier,
+            videoWidth = videoSize.first,
+            videoHeight = videoSize.second,
+            activeVo = activeVo,
+        )
+    val contentEnabled = postAvailability.isAvailable
     val titleColor = if (contentEnabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
     val descColor = if (contentEnabled) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
 
@@ -92,46 +115,7 @@ internal fun PlayerShaderPostProcessingSection(
                     titleBold = true,
                     onCheckedChange = {
                         playerSettingsManager.setKrigBilateralEnabled(it)
-                        component.player.updateAnime4kPostFilters(darken = anime4kDarken, thin = anime4kThin, deblur = anime4kDeblur)
-                    },
-                )
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                PostProcessingSwitchRow(
-                    title = stringResource(Res.string.player_shader_post_darken),
-                    description = stringResource(Res.string.player_shader_post_darken_desc),
-                    checked = anime4kDarken,
-                    enabled = contentEnabled,
-                    onCheckedChange = {
-                        playerSettingsManager.setAnime4kDarken(it)
-                        component.player.updateAnime4kPostFilters(darken = it, thin = anime4kThin, deblur = anime4kDeblur)
-                    },
-                )
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                PostProcessingSwitchRow(
-                    title = stringResource(Res.string.player_shader_post_thin),
-                    description = stringResource(Res.string.player_shader_post_thin_desc),
-                    checked = anime4kThin,
-                    enabled = contentEnabled,
-                    onCheckedChange = {
-                        playerSettingsManager.setAnime4kThin(it)
-                        component.player.updateAnime4kPostFilters(darken = anime4kDarken, thin = it, deblur = anime4kDeblur)
-                    },
-                )
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                PostProcessingSwitchRow(
-                    title = stringResource(Res.string.player_shader_post_deblur),
-                    description = stringResource(Res.string.player_shader_post_deblur_desc),
-                    checked = anime4kDeblur,
-                    enabled = contentEnabled,
-                    onCheckedChange = {
-                        playerSettingsManager.setAnime4kDeblur(it)
-                        component.player.updateAnime4kPostFilters(darken = anime4kDarken, thin = anime4kThin, deblur = it)
+                        component.player.updateAnime4kPostFilters(darken = false, thin = false, deblur = false)
                     },
                 )
 
@@ -144,74 +128,71 @@ internal fun PlayerShaderPostProcessingSection(
                     enabled = contentEnabled,
                     onCheckedChange = {
                         playerSettingsManager.setCasSharpenEnabled(it)
-                        component.player.updateAnime4kPostFilters(darken = anime4kDarken, thin = anime4kThin, deblur = anime4kDeblur)
+                        component.player.updateAnime4kPostFilters(darken = false, thin = false, deblur = false)
                     },
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                if (casSharpenEnabled) {
+                    Spacer(modifier = Modifier.height(16.dp))
 
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    Text(
-                        text = stringResource(Res.string.player_shader_post_cas_intensity),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = titleColor,
-                    )
-                    val roundedStrength = ((anime4kStrength * 10).roundToInt() / 10.0)
-                    Text(
-                        text = "${roundedStrength}x",
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = if (contentEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primary.copy(alpha = 0.38f),
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Text(
+                            text = stringResource(Res.string.player_shader_post_cas_intensity),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = titleColor,
+                        )
+                        val roundedStrength = ((anime4kStrength * 10).roundToInt() / 10.0)
+                        Text(
+                            text = "${roundedStrength}x",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = if (contentEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primary.copy(alpha = 0.38f),
+                        )
+                    }
+                    Slider(
+                        value = anime4kStrength,
+                        enabled = contentEnabled,
+                        onValueChange = {
+                            playerSettingsManager.setAnime4kStrength(it)
+                            component.player.updateShaderOptions(
+                                anime4kStrength = it,
+                                hdrExposure = 1.0f,
+                                hdrContrast = 1.0f,
+                            )
+                        },
+                        valueRange = 0.0f..3.0f,
                     )
                 }
-                Slider(
-                    value = anime4kStrength,
-                    enabled = contentEnabled,
-                    onValueChange = {
-                        playerSettingsManager.setAnime4kStrength(it)
-                        component.player.updateShaderOptions(
-                            anime4kStrength = it,
-                            hdrExposure = 1.0f,
-                            hdrContrast = 1.0f,
-                        )
-                    },
-                    valueRange = 0.0f..3.0f,
-                )
             }
         }
 
-        if (isHwDecoder) {
-            Spacer(modifier = Modifier.height(12.dp))
-            Card(
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.errorContainer,
-                ),
-                shape = MaterialTheme.shapes.medium,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(modifier = Modifier.padding(12.dp)) {
-                    Text(
-                        text = stringResource(Res.string.player_shader_engine_hw_disabled_warning),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onErrorContainer,
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Button(
-                        onClick = {
-                            playerSettingsManager.setDecoderType("mediacodec-copy")
-                            component.player.updateDecoder("mediacodec-copy")
-                        },
-                        modifier = Modifier
-                            .minimumInteractiveComponentSize()
-                            .zenithFocusRing(shape = MaterialTheme.shapes.extraLarge, focusable = false),
-                    ) {
-                        Text(text = stringResource(Res.string.player_shader_action_switch_to_hw_copy))
+        val postConflictReason = postAvailability.reason?.localizedMessage()
+        if (!contentEnabled && postConflictReason != null) {
+            val primaryAction: Pair<String, () -> Unit>? =
+                when (postAvailability.resolution) {
+                    ShaderConflictResolution.SWITCH_TO_HW_COPY -> {
+                        val targetDecoder = if (isDesktop) "auto-copy" else "mediacodec-copy"
+                        stringResource(Res.string.player_shader_action_switch_to_hw_copy) to {
+                            playerSettingsManager.setDecoderType(targetDecoder)
+                            component.player.updateDecoder(targetDecoder)
+                        }
                     }
+                    ShaderConflictResolution.ENABLE_GPU_NEXT ->
+                        stringResource(Res.string.shader_action_enable_gpu_next) to {
+                            playerSettingsManager.setUseGpuNext(true)
+                        }
+                    else -> null
                 }
-            }
+            Spacer(modifier = Modifier.height(12.dp))
+            EffectConflictBanner(
+                reason = postConflictReason,
+                solution = postAvailability.resolution?.localizedSolution(),
+                primaryActionLabel = primaryAction?.first,
+                onPrimaryAction = primaryAction?.second,
+            )
         }
     }
 }

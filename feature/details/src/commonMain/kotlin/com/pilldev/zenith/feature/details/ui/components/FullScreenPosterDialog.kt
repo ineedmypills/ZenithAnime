@@ -30,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -41,10 +42,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.pilldev.zenith.domain.model.Anime
 import com.pilldev.zenith.ui.components.ZenithAnimePoster
-import com.pilldev.zenith.ui.components.ZenithBackHandler
 import com.pilldev.zenith.ui.components.ZenithTooltip
+import com.pilldev.zenith.ui.components.rememberZenithPredictiveBackState
 import com.pilldev.zenith.ui.components.zenithFocusRing
 import com.pilldev.zenith.ui.components.zenithPointerHand
+import com.pilldev.zenith.ui.theme.LocalIsLowPerf
 import com.pilldev.zenith.ui.theme.zenithMotion
 import org.jetbrains.compose.resources.stringResource
 import zenith.core.ui.generated.resources.Res
@@ -61,10 +63,11 @@ public fun FullScreenPosterDialog(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    ZenithBackHandler(enabled = visible, onBack = onDismiss)
+    val predictiveBack = rememberZenithPredictiveBackState(enabled = visible, onBackCompleted = onDismiss)
 
     val focusRequester = remember { FocusRequester() }
     val motion = MaterialTheme.zenithMotion
+    val reduceMotion = LocalIsLowPerf.current || motion.isReducedMotion
 
     LaunchedEffect(visible) {
         if (visible) {
@@ -106,7 +109,16 @@ public fun FullScreenPosterDialog(
                 modifier =
                     Modifier
                         .fillMaxSize()
-                        .padding(horizontal = 24.dp, vertical = 64.dp),
+                        .padding(horizontal = 24.dp, vertical = 64.dp)
+                        .graphicsLayer {
+                            if (predictiveBack.isInProgress && !reduceMotion) {
+                                val p = predictiveBack.progress
+                                val scale = 1f - (0.12f * p)
+                                scaleX = scale
+                                scaleY = scale
+                                alpha = 1f - (0.25f * p)
+                            }
+                        },
                 contentAlignment = Alignment.Center,
             ) {
                 ZenithAnimePoster(

@@ -37,10 +37,14 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.pilldev.zenith.domain.model.AppPlatform
+import com.pilldev.zenith.domain.model.AppOptionId
+import com.pilldev.zenith.domain.model.OptionAvailability
+import com.pilldev.zenith.domain.model.OptionCompatibilityInput
+import com.pilldev.zenith.domain.model.OptionCompatibilityValidator
+import com.pilldev.zenith.domain.model.ProviderAvailability
 import com.pilldev.zenith.domain.model.ThemeSettingsDelegate
 import com.pilldev.zenith.feature.settings.component.SettingsComponent
-import com.pilldev.zenith.ui.LocalPlatformInfoProvider
+import com.pilldev.zenith.ui.compatibility.LocalDeviceCapabilities
 import com.pilldev.zenith.ui.components.AppIconVariant
 import com.pilldev.zenith.ui.components.ZenithAppLogo
 import com.pilldev.zenith.ui.components.zenithPointerHand
@@ -57,8 +61,6 @@ import zenith.core.ui.generated.resources.icon_secondary_inverted
 import zenith.core.ui.generated.resources.setting_app_icon
 import zenith.core.ui.generated.resources.setting_default_bookmark_tab
 import zenith.core.ui.generated.resources.setting_default_bookmark_tab_desc
-import zenith.core.ui.generated.resources.setting_dynamic_icon
-import zenith.core.ui.generated.resources.setting_dynamic_icon_desc
 import zenith.core.ui.generated.resources.status_all
 import zenith.core.ui.generated.resources.status_completed
 import zenith.core.ui.generated.resources.status_dropped
@@ -153,8 +155,18 @@ internal fun AppIconSelector(
     themeManager: ThemeSettingsDelegate,
     modifier: Modifier = Modifier,
 ) {
+    val deviceCapabilities = LocalDeviceCapabilities.current
+    val appIconAvailability = remember(deviceCapabilities) {
+        OptionCompatibilityValidator.evaluate(
+            optionId = AppOptionId.APP_ICON,
+            capabilities = deviceCapabilities,
+            providers = ProviderAvailability.NONE,
+            input = OptionCompatibilityInput(),
+        )
+    }
+    if (appIconAvailability is OptionAvailability.Hidden) return
+
     val currentAppIcon by themeManager.appIcon.collectAsState()
-    val isDynamicIcon by themeManager.isDynamicIconColorEnabled.collectAsState()
 
     val icons =
         remember {
@@ -178,46 +190,7 @@ internal fun AppIconSelector(
                 color = MaterialTheme.colorScheme.onSurface,
             )
 
-            val platform = LocalPlatformInfoProvider.current.platform
-            if (platform != AppPlatform.Desktop) {
-                Spacer(modifier = Modifier.height(10.dp))
-
-                Surface(
-                    shape = MaterialTheme.shapes.large,
-                    color = MaterialTheme.colorScheme.surfaceContainer,
-                ) {
-                    ListItem(
-                        modifier =
-                            Modifier
-                                .clip(MaterialTheme.shapes.large)
-                                .toggleable(
-                                    value = isDynamicIcon,
-                                    role = Role.Switch,
-                                    onValueChange = { themeManager.setDynamicIconColorEnabled(it) },
-                                ),
-                        trailingContent = {
-                            Switch(
-                                checked = isDynamicIcon,
-                                onCheckedChange = null,
-                            )
-                        },
-                        supportingContent = {
-                            Text(
-                                text = stringResource(Res.string.setting_dynamic_icon_desc),
-                                style = MaterialTheme.typography.bodySmall,
-                            )
-                        },
-                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        headlineContent = {
-                            Text(text = stringResource(Res.string.setting_dynamic_icon))
-                        },
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(12.dp))
-            } else {
-                Spacer(modifier = Modifier.height(12.dp))
-            }
+            Spacer(modifier = Modifier.height(12.dp))
 
             val isExpanded = LocalZenithWidthSizeClass.current.isAtLeastExpandedWidth
             if (isExpanded) {

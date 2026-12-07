@@ -27,7 +27,7 @@ public data class PlaybackPreferences(
     val anamorphicExponent: Float = 2.0f,
     val isFirstLaunch: Boolean = true,
     val isLegalAccepted: Boolean = false,
-    val maxRating: String = "pg_13",
+    val maxRating: String = "r_plus",
     val showHentai: Boolean = false,
     val isAdultConfirmed: Boolean = false,
     val defaultBookmarkTab: String = "all",

@@ -158,9 +158,8 @@ public fun SearchScreen(
             )
         },
     ) { padding ->
-        val isNavRail = rememberNavigationSuiteType() == NavigationSuiteType.NavigationRail
         val bottomPadding by animateDpAsState(
-            targetValue = if (isNavRail) 24.dp else 100.dp,
+            targetValue = com.pilldev.zenith.ui.layout.zenithBottomContentPadding(),
             animationSpec = motion.defaultSpatial(),
             label = "search_bottom_padding",
         )

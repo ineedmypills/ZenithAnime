@@ -36,6 +36,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -44,6 +45,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.pilldev.zenith.domain.model.InterpolationAvailabilityValidator
+import com.pilldev.zenith.domain.model.InterpolationConflictResolution
 import com.pilldev.zenith.domain.model.InterpolationEngine
 import com.pilldev.zenith.domain.model.InterpolationTargetFps
 import com.pilldev.zenith.domain.model.MpvTemporalConfig
@@ -53,15 +55,21 @@ import com.pilldev.zenith.domain.model.MvToolsPreset
 import com.pilldev.zenith.domain.model.RifeConfig
 import com.pilldev.zenith.domain.model.RifeModel
 import com.pilldev.zenith.feature.settings.component.SettingsComponent
+import com.pilldev.zenith.ui.components.EffectConflictBanner
 import com.pilldev.zenith.ui.components.rememberIsMobile
+import com.pilldev.zenith.ui.components.rememberVulkanSupported
 import com.pilldev.zenith.ui.components.zenithPointerHand
 import com.pilldev.zenith.ui.format.localizedMessage
+import com.pilldev.zenith.ui.format.localizedSolution
 import com.pilldev.zenith.ui.theme.LocalEmphasizedTypography
 import com.pilldev.zenith.ui.theme.SegmentedListGap
-import com.pilldev.zenith.ui.theme.segmentedItemShape
+import com.pilldev.zenith.ui.theme.animateSegmentedItemShape
+import com.pilldev.zenith.ui.theme.zenithExpressivePress
 import com.pilldev.zenith.ui.theme.zenithMotion
 import org.jetbrains.compose.resources.stringResource
 import zenith.core.ui.generated.resources.Res
+import zenith.core.ui.generated.resources.interpolation_action_disable
+import zenith.core.ui.generated.resources.interpolation_action_switch_to_auto_copy
 import zenith.core.ui.generated.resources.interpolation_engine_mpv
 import zenith.core.ui.generated.resources.interpolation_engine_mpv_desc
 import zenith.core.ui.generated.resources.interpolation_engine_mvtools
@@ -114,31 +122,54 @@ internal fun InterpolationSettingsSection(
     val decoderType by settings.decoderType.collectAsState()
     val vsStatus by settings.vapourSynthStatus.collectAsState()
     val isMobile = rememberIsMobile()
+    val isVulkanSupported = rememberVulkanSupported()
+    val deviceCapabilities = com.pilldev.zenith.ui.compatibility.LocalDeviceCapabilities.current
+    val isDesktopPlatform = deviceCapabilities.platform == com.pilldev.zenith.domain.model.AppPlatform.Desktop
 
-    val isHwDecoder = decoderType == "mediacodec"
+    val activeAvailability =
+        InterpolationAvailabilityValidator.checkEngine(
+            engine = activeEngine,
+            decoderType = decoderType,
+            isMobile = isMobile,
+            vsStatus = vsStatus,
+            isVulkanHardwareSupported = isVulkanSupported,
+            rifeModel = rifeConfig.model,
+            rifeCustomVpyPath = rifeConfig.customVpyPath,
+        )
+    val isActiveEngineAvailable = activeAvailability.isAvailable
 
-    val engines = listOf(
-        SettingsEngineItem(
-            InterpolationEngine.OFF,
-            stringResource(Res.string.interpolation_engine_off),
-            stringResource(Res.string.interpolation_engine_off_desc),
-        ),
-        SettingsEngineItem(
-            InterpolationEngine.MPV_TEMPORAL,
-            stringResource(Res.string.interpolation_engine_mpv),
-            stringResource(Res.string.interpolation_engine_mpv_desc),
-        ),
-        SettingsEngineItem(
-            InterpolationEngine.MOTION_OPTICAL_FLOW,
-            stringResource(Res.string.interpolation_engine_mvtools),
-            stringResource(Res.string.interpolation_engine_mvtools_desc),
-        ),
-        SettingsEngineItem(
-            InterpolationEngine.AI_RIFE,
-            stringResource(Res.string.interpolation_engine_rife),
-            stringResource(Res.string.interpolation_engine_rife_desc),
-        ),
-    )
+    val engines = buildList {
+        add(
+            SettingsEngineItem(
+                InterpolationEngine.OFF,
+                stringResource(Res.string.interpolation_engine_off),
+                stringResource(Res.string.interpolation_engine_off_desc),
+            ),
+        )
+        add(
+            SettingsEngineItem(
+                InterpolationEngine.MPV_TEMPORAL,
+                stringResource(Res.string.interpolation_engine_mpv),
+                stringResource(Res.string.interpolation_engine_mpv_desc),
+            ),
+        )
+        if (isDesktopPlatform) {
+            add(
+                SettingsEngineItem(
+                    InterpolationEngine.MOTION_OPTICAL_FLOW,
+                    stringResource(Res.string.interpolation_engine_mvtools),
+                    stringResource(Res.string.interpolation_engine_mvtools_desc),
+                ),
+            )
+            add(
+                SettingsEngineItem(
+                    InterpolationEngine.AI_RIFE,
+                    stringResource(Res.string.interpolation_engine_rife),
+                    stringResource(Res.string.interpolation_engine_rife_desc),
+                ),
+            )
+        }
+    }
 
     Column(modifier = modifier.fillMaxWidth()) {
         Text(
@@ -159,21 +190,35 @@ internal fun InterpolationSettingsSection(
                     decoderType = decoderType,
                     isMobile = isMobile,
                     vsStatus = vsStatus,
+                    isVulkanHardwareSupported = isVulkanSupported,
+                    rifeModel = rifeConfig.model,
+                    rifeCustomVpyPath = rifeConfig.customVpyPath,
                 )
                 val isSelected = activeEngine == item.engine
                 val isEnabled = availability.isAvailable
-                val itemShape = segmentedItemShape(index, engines.size, selected = isSelected)
+                val itemShape = animateSegmentedItemShape(index, engines.size, selected = isSelected)
+                val itemInteraction = remember {
+                    androidx.compose.foundation.interaction
+                        .MutableInteractionSource()
+                }
+                val itemContainerColor by androidx.compose.animation.animateColorAsState(
+                    targetValue =
+                        if (isSelected) {
+                            MaterialTheme.colorScheme.secondaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.surfaceContainer
+                        },
+                    animationSpec = MaterialTheme.zenithMotion.fastEffects(),
+                    label = "interpolation_engine_bg_$index",
+                )
 
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .alpha(if (isEnabled) 1f else 0.38f),
+                        .alpha(if (isEnabled) 1f else 0.38f)
+                        .zenithExpressivePress(itemInteraction, enabled = isEnabled),
                     shape = itemShape,
-                    color = if (isSelected) {
-                        MaterialTheme.colorScheme.secondaryContainer
-                    } else {
-                        MaterialTheme.colorScheme.surfaceContainer
-                    },
+                    color = itemContainerColor,
                 ) {
                     Column(
                         modifier = Modifier
@@ -184,6 +229,8 @@ internal fun InterpolationSettingsSection(
                                 selected = isSelected,
                                 enabled = isEnabled,
                                 role = Role.RadioButton,
+                                interactionSource = itemInteraction,
+                                indication = androidx.compose.foundation.LocalIndication.current,
                                 onClick = { settings.setInterpolationEngine(item.engine) },
                             ).padding(vertical = 10.dp, horizontal = 12.dp),
                     ) {
@@ -219,9 +266,15 @@ internal fun InterpolationSettingsSection(
                             }
                         }
                         val disabledReason = availability.reason?.localizedMessage()
+                        val disabledSolution = availability.resolution?.localizedSolution()
                         if (!isEnabled && disabledReason != null) {
                             Text(
-                                text = disabledReason,
+                                text =
+                                    if (disabledSolution != null) {
+                                        "$disabledReason $disabledSolution"
+                                    } else {
+                                        disabledReason
+                                    },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.error,
                                 modifier = Modifier.padding(start = 36.dp, top = 2.dp, bottom = 2.dp),
@@ -232,34 +285,50 @@ internal fun InterpolationSettingsSection(
             }
         }
 
-        if (isHwDecoder && activeEngine != InterpolationEngine.OFF) {
-            Spacer(modifier = Modifier.height(12.dp))
-            Surface(
-                color = MaterialTheme.colorScheme.errorContainer,
-                contentColor = MaterialTheme.colorScheme.onErrorContainer,
-                shape = MaterialTheme.shapes.large,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(modifier = Modifier.padding(12.dp)) {
-                    Text(
-                        text = stringResource(Res.string.interpolation_warning_mediacodec),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onErrorContainer,
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Button(
-                        onClick = { settings.setDecoderType("mediacodec-copy") },
-                        modifier = Modifier.defaultMinSize(minHeight = 48.dp),
-                        shape = CircleShape,
-                    ) {
-                        Text(text = stringResource(Res.string.interpolation_switch_to_hw_plus))
+        val activeConflictReason = activeAvailability.reason?.localizedMessage()
+        if (!isActiveEngineAvailable && activeConflictReason != null) {
+            val resolution = activeAvailability.resolution
+            val primaryAction: Pair<String, () -> Unit>? =
+                when (resolution) {
+                    InterpolationConflictResolution.SWITCH_TO_HW_COPY -> {
+                        val targetDecoder = if (isMobile) "mediacodec-copy" else "auto-copy"
+                        val label =
+                            if (isMobile) {
+                                stringResource(Res.string.interpolation_switch_to_hw_plus)
+                            } else {
+                                stringResource(Res.string.interpolation_action_switch_to_auto_copy)
+                            }
+                        label to { settings.setDecoderType(targetDecoder) }
                     }
+                    InterpolationConflictResolution.USE_MPV_TEMPORAL ->
+                        stringResource(Res.string.interpolation_engine_mpv) to {
+                            settings.setInterpolationEngine(InterpolationEngine.MPV_TEMPORAL)
+                        }
+                    else -> null
                 }
-            }
+            Spacer(modifier = Modifier.height(12.dp))
+            EffectConflictBanner(
+                reason = activeConflictReason,
+                solution = resolution?.localizedSolution(),
+                primaryActionLabel = primaryAction?.first,
+                onPrimaryAction = primaryAction?.second,
+                secondaryActionLabel =
+                    if (activeEngine != InterpolationEngine.OFF) {
+                        stringResource(Res.string.interpolation_action_disable)
+                    } else {
+                        null
+                    },
+                onSecondaryAction =
+                    if (activeEngine != InterpolationEngine.OFF) {
+                        { settings.setInterpolationEngine(InterpolationEngine.OFF) }
+                    } else {
+                        null
+                    },
+            )
         }
 
         AnimatedVisibility(
-            visible = activeEngine == InterpolationEngine.MPV_TEMPORAL && !isHwDecoder,
+            visible = activeEngine == InterpolationEngine.MPV_TEMPORAL && isActiveEngineAvailable,
             enter = fadeIn() + expandVertically(),
             exit = fadeOut() + shrinkVertically(),
         ) {
@@ -271,7 +340,7 @@ internal fun InterpolationSettingsSection(
         }
 
         AnimatedVisibility(
-            visible = activeEngine == InterpolationEngine.MOTION_OPTICAL_FLOW && !isHwDecoder,
+            visible = activeEngine == InterpolationEngine.MOTION_OPTICAL_FLOW && isActiveEngineAvailable,
             enter = fadeIn() + expandVertically(),
             exit = fadeOut() + shrinkVertically(),
         ) {
@@ -283,7 +352,7 @@ internal fun InterpolationSettingsSection(
         }
 
         AnimatedVisibility(
-            visible = activeEngine == InterpolationEngine.AI_RIFE && !isHwDecoder,
+            visible = activeEngine == InterpolationEngine.AI_RIFE && isActiveEngineAvailable,
             enter = fadeIn() + expandVertically(),
             exit = fadeOut() + shrinkVertically(),
         ) {
@@ -363,35 +432,6 @@ private fun SettingsMpvTemporalCard(
                 Spacer(modifier = Modifier.width(16.dp))
                 Switch(checked = config.tscaleClamp, onCheckedChange = null)
             }
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            val antiringPercent = (config.tscaleAntiring * 100).toInt()
-            AnimatedContent(
-                targetState = antiringPercent,
-                transitionSpec = {
-                    (
-                        fadeIn(motion.fastEffects()) +
-                            slideInVertically(motion.fastSpatial()) { -it / 4 }
-                    ) togetherWith (
-                        fadeOut(motion.fastEffects()) +
-                            slideOutVertically(motion.fastSpatial()) { it / 4 }
-                    ) using SizeTransform(clip = false)
-                },
-                label = "interpolation_antiring",
-            ) { percent ->
-                Text(
-                    text = stringResource(Res.string.interpolation_tscale_antiring_title, "$percent%"),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            Slider(
-                value = config.tscaleAntiring,
-                onValueChange = { onConfigChanged(config.copy(tscaleAntiring = it)) },
-                valueRange = 0.0f..1.0f,
-                modifier = Modifier.fillMaxWidth(),
-            )
         }
     }
 }

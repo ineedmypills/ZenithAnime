@@ -17,6 +17,17 @@ internal class MpvVideoEnhancer(
     private var thermalThrottled: Boolean = false
     private var videoWidth: Int = 0
     private var videoHeight: Int = 0
+    private var activeVo: String? = null
+
+    fun onVo(
+        engine: MpvEngine?,
+        vo: String,
+        fileLoaded: Boolean,
+    ) {
+        if (vo == activeVo) return
+        activeVo = vo
+        if (fileLoaded && engine != null) reapply(engine)
+    }
 
     fun onWidth(
         engine: MpvEngine?,
@@ -103,6 +114,8 @@ internal class MpvVideoEnhancer(
                 videoHeight >= 2160 ||
                 (videoWidth > 0 && videoHeight > 0 && videoWidth.toLong() * videoHeight >= 3840L * 2160L)
         val effectiveMode = if (thermalThrottled) "Энергосбережение" else presetMode
+        // Build the requested shader chain without silently erasing it on mediacodec,
+        // so MpvShaderPipeline can run the strict compatibility check and telegraph the exact conflict.
         val shaders =
             VideoEnhancerPipelineBuilder.buildPipeline(
                 presetType = presetType,
@@ -114,7 +127,7 @@ internal class MpvVideoEnhancer(
                 thin = !thermalThrottled && thin,
                 deblur = !thermalThrottled && deblur,
                 casSharpen = playerSettings?.casSharpenEnabled?.value ?: false,
-                isDirectMediaCodec = platform.isMobile && playerSettings?.decoderType?.value == "mediacodec",
+                isDirectMediaCodec = false,
                 anamorphicStretch = false,
             )
         val anamorphicKey =
@@ -123,6 +136,6 @@ internal class MpvVideoEnhancer(
             } else {
                 ""
             }
-        pipeline.apply(engine, shaders, strength, videoWidth, videoHeight, anamorphicKey)
+        pipeline.apply(engine, shaders, strength, videoWidth, videoHeight, anamorphicKey, activeVo)
     }
 }

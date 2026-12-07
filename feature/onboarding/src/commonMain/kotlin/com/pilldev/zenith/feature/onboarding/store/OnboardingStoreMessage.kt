@@ -32,6 +32,14 @@ internal sealed class OnboardingStoreMessage {
         val type: String,
     ) : OnboardingStoreMessage()
 
+    data class SetUseGpuNext(
+        val enabled: Boolean,
+    ) : OnboardingStoreMessage()
+
+    data class SetUseVulkan(
+        val enabled: Boolean,
+    ) : OnboardingStoreMessage()
+
     data class SetAnime4kType(
         val type: String,
     ) : OnboardingStoreMessage()

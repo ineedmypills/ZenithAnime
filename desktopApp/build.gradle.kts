@@ -76,7 +76,7 @@ dependencies {
     implementation(project(":core:di"))
     implementation(project(":core:data"))
     implementation(project(":core:ui"))
-    implementation(libs.zenith.provider.sdk)
+    implementation(project(":core:provider-contract"))
     implementation(libs.kotlin.inject.runtime)
     ksp(libs.kotlin.inject.compiler)
     implementation(project(":feature:home"))

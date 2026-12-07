@@ -70,10 +70,10 @@ public class DefaultRootComponent
         private val navigation = StackNavigation<RootComponent.Config>()
         private val overlayNavigation = SlotNavigation<OverlayConfig>()
 
-        private val _isReady =
-            MutableValue(
-                if (platformInfoProvider.platform == AppPlatform.Desktop) true else themeManager.isReady.value,
-            )
+        private val isInitiallyReady =
+            platformInfoProvider.platform == AppPlatform.Desktop || themeManager.isReady.value
+
+        private val _isReady = MutableValue(isInitiallyReady)
         override val isReady: Value<Boolean> = _isReady
 
         private val rootChildFactory =
@@ -100,14 +100,8 @@ public class DefaultRootComponent
                 source = navigation,
                 serializer = RootComponent.Config.serializer(),
                 initialConfiguration =
-                    if (platformInfoProvider.platform == AppPlatform.Desktop) {
-                        RootComponent.Config.Main()
-                    } else if (themeManager.isReady.value) {
-                        if (themeManager.isOnboarded.value) {
-                            RootComponent.Config.Main()
-                        } else {
-                            RootComponent.Config.Onboarding
-                        }
+                    if (isInitiallyReady) {
+                        resolveStartConfig()
                     } else {
                         RootComponent.Config.Splash
                     },
@@ -132,26 +126,31 @@ public class DefaultRootComponent
             lifecycle.doOnDestroy {
                 scope.cancel()
             }
-            if (platformInfoProvider.platform != AppPlatform.Desktop && !themeManager.isReady.value) {
+            if (platformInfoProvider.platform == AppPlatform.Desktop || themeManager.isReady.value) {
+                replaceSplashIfPresent()
+                _isReady.value = true
+            } else {
                 scope.launch {
                     themeManager.isReady.first { it }
-                    val targetConfig =
-                        if (themeManager.isOnboarded.value) {
-                            RootComponent.Config.Main()
-                        } else {
-                            RootComponent.Config.Onboarding
-                        }
-                    navigation.navigate { stack ->
-                        if (stack.size == 1 && stack.first() is RootComponent.Config.Splash) {
-                            listOf(targetConfig)
-                        } else {
-                            listOf(targetConfig) + stack.filterNot { it is RootComponent.Config.Splash }
-                        }
-                    }
+                    replaceSplashIfPresent()
                     _isReady.value = true
                 }
+            }
+        }
+
+        private fun resolveStartConfig(): RootComponent.Config =
+            if (platformInfoProvider.platform == AppPlatform.Desktop || themeManager.isOnboarded.value) {
+                RootComponent.Config.Main()
             } else {
-                _isReady.value = true
+                RootComponent.Config.Onboarding
+            }
+
+        private fun replaceSplashIfPresent() {
+            val hasSplash = childStack.value.items.any { it.configuration is RootComponent.Config.Splash }
+            if (!hasSplash) return
+            val targetConfig = resolveStartConfig()
+            navigation.navigate { stack ->
+                resolveSplashReplacementStack(stack, targetConfig)
             }
         }
 
@@ -361,3 +360,18 @@ public class DefaultRootComponent
                 },
             )
     }
+
+internal fun resolveSplashReplacementStack(
+    stack: List<RootComponent.Config>,
+    targetConfig: RootComponent.Config,
+): List<RootComponent.Config> {
+    if (stack.none { it is RootComponent.Config.Splash }) {
+        return stack
+    }
+    val withoutSplash = stack.filterNot { it is RootComponent.Config.Splash }
+    return when {
+        withoutSplash.isEmpty() -> listOf(targetConfig)
+        withoutSplash.any { it == targetConfig } -> withoutSplash
+        else -> listOf(targetConfig) + withoutSplash
+    }
+}

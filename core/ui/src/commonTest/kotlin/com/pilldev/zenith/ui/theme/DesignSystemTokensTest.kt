@@ -77,6 +77,7 @@ class DesignSystemTokensTest {
         val schemePairs =
             listOf(
                 LightColorScheme to ZenithSemanticColors.Light,
+                ZenithLightColorScheme to ZenithSemanticColors.Light,
                 StandardDarkColorScheme to ZenithSemanticColors.Dark,
                 ZenithNeonColorScheme to ZenithSemanticColors.Dark,
                 StandardDarkColorScheme.toAmoled() to ZenithSemanticColors.Dark,
@@ -101,6 +102,22 @@ class DesignSystemTokensTest {
                 "onSuccessContainer on successContainer failed WCAG AA",
             )
         }
+    }
+
+    @Test
+    fun zenithLightAndDarkSchemesMeetWcagAaAndStayDistinctFromAmoled() {
+        assertFalse(ZenithNeonColorScheme.background == Color.Black)
+        assertFalse(ZenithNeonColorScheme.surface == Color.Black)
+        assertEquals(Color.Black, ZenithNeonColorScheme.toAmoled().background)
+
+        assertTrue(wcagContrast(ZenithLightColorScheme.primary, ZenithLightColorScheme.surface) >= 4.5)
+        assertTrue(wcagContrast(ZenithLightColorScheme.onPrimary, ZenithLightColorScheme.primary) >= 4.5)
+        assertTrue(wcagContrast(ZenithLightColorScheme.onSurface, ZenithLightColorScheme.surface) >= 4.5)
+        assertTrue(wcagContrast(ZenithLightColorScheme.onSurfaceVariant, ZenithLightColorScheme.surface) >= 4.5)
+
+        assertTrue(wcagContrast(ZenithNeonColorScheme.primary, ZenithNeonColorScheme.surface) >= 4.5)
+        assertTrue(wcagContrast(ZenithNeonColorScheme.onPrimary, ZenithNeonColorScheme.primary) >= 4.5)
+        assertTrue(wcagContrast(ZenithNeonColorScheme.onSurface, ZenithNeonColorScheme.surface) >= 4.5)
     }
 
     @Test

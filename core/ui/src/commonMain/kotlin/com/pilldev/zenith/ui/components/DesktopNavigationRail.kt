@@ -69,7 +69,7 @@ public fun DesktopNavigationRail(
         header = {
             ZenithAppLogo(
                 size = 36.dp,
-                modifier = Modifier.padding(top = 44.dp, bottom = 20.dp),
+                modifier = Modifier.padding(top = 16.dp, bottom = 16.dp),
             )
         },
     ) {
@@ -107,7 +107,7 @@ public fun DesktopNavigationRail(
                     colors =
                         NavigationRailItemDefaults.colors(
                             selectedIconColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                            selectedTextColor = MaterialTheme.colorScheme.secondary,
+                            selectedTextColor = MaterialTheme.colorScheme.onSurface,
                             indicatorColor = MaterialTheme.colorScheme.secondaryContainer,
                             unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
                             unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,

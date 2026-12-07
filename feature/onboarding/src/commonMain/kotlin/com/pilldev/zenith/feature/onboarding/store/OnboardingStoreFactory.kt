@@ -35,6 +35,8 @@ public class OnboardingStoreFactory
                             darkModeConfig = themeManager.darkModeConfig.value,
                             isImmersiveMode = themeManager.isImmersiveModeEnabled.value,
                             decoderType = normalizeOnboardingDecoderType(playerSettingsManager.decoderType.value),
+                            useGpuNext = playerSettingsManager.useGpuNext.value,
+                            useVulkan = playerSettingsManager.useVulkan.value,
                             anime4kType = playerSettingsManager.anime4kType.value,
                             debandingEnabled = playerSettingsManager.debandingEnabled.value,
                             casSharpenEnabled = playerSettingsManager.casSharpenEnabled.value,
@@ -67,6 +69,8 @@ public class OnboardingStoreFactory
                     is OnboardingStoreMessage.SetDarkModeConfig -> copy(darkModeConfig = msg.config)
                     is OnboardingStoreMessage.SetImmersiveMode -> copy(isImmersiveMode = msg.enabled)
                     is OnboardingStoreMessage.SetDecoderType -> copy(decoderType = normalizeOnboardingDecoderType(msg.type))
+                    is OnboardingStoreMessage.SetUseGpuNext -> copy(useGpuNext = msg.enabled)
+                    is OnboardingStoreMessage.SetUseVulkan -> copy(useVulkan = msg.enabled)
                     is OnboardingStoreMessage.SetAnime4kType -> copy(anime4kType = msg.type)
                     is OnboardingStoreMessage.SetDebandingEnabled -> copy(debandingEnabled = msg.enabled)
                     is OnboardingStoreMessage.SetCasSharpenEnabled -> copy(casSharpenEnabled = msg.enabled)
@@ -81,10 +85,12 @@ public class OnboardingStoreFactory
     }
 
 internal fun normalizeOnboardingDecoderType(rawDecoderType: String): String =
-    if (rawDecoderType.equals("hw", ignoreCase = true) ||
-        rawDecoderType.equals("mediacodec", ignoreCase = true)
-    ) {
-        "hw"
-    } else {
-        "hw+"
+    when {
+        rawDecoderType.equals("no", ignoreCase = true) ||
+            rawDecoderType.equals("sw", ignoreCase = true) ||
+            rawDecoderType.equals("software", ignoreCase = true) ||
+            rawDecoderType.equals("программный", ignoreCase = true) -> "no"
+        rawDecoderType.equals("hw", ignoreCase = true) ||
+            rawDecoderType.equals("mediacodec", ignoreCase = true) -> "hw"
+        else -> "hw+"
     }

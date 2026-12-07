@@ -1,11 +1,13 @@
 package com.pilldev.zenith.ui.components
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -40,6 +42,8 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.pilldev.zenith.ui.theme.LocalIsLowPerf
+import com.pilldev.zenith.ui.theme.zenithMotion
 import org.jetbrains.compose.resources.stringResource
 import zenith.core.ui.generated.resources.Res
 import zenith.core.ui.generated.resources.spoiler_default_title
@@ -197,19 +201,31 @@ private fun SpoilerBlockView(
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                 }
-                Text(
-                    text = if (isExpanded) stringResource(Res.string.spoiler_hide) else stringResource(Res.string.spoiler_show),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = primaryColor,
-                )
+                val motion = MaterialTheme.zenithMotion
+                val reduceMotion = LocalIsLowPerf.current || motion.isReducedMotion
+                val fadeSpec = if (reduceMotion) snap() else motion.fastEffects<Float>()
+                val expandSpec = if (reduceMotion) snap() else motion.defaultSpatial<androidx.compose.ui.unit.IntSize>()
+                AnimatedContent(
+                    targetState = isExpanded,
+                    transitionSpec = { fadeIn(fadeSpec) togetherWith fadeOut(fadeSpec) },
+                    label = "SpoilerToggleLabel",
+                ) { expanded ->
+                    Text(
+                        text = if (expanded) stringResource(Res.string.spoiler_hide) else stringResource(Res.string.spoiler_show),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = primaryColor,
+                    )
+                }
             }
 
+            val spoilerMotion = MaterialTheme.zenithMotion
+            val spoilerReduce = LocalIsLowPerf.current || spoilerMotion.isReducedMotion
+            val spoilerFade = if (spoilerReduce) snap() else spoilerMotion.defaultEffects<Float>()
+            val spoilerExpand = if (spoilerReduce) snap() else spoilerMotion.defaultSpatial<androidx.compose.ui.unit.IntSize>()
             AnimatedVisibility(
                 visible = isExpanded,
-                enter = fadeIn(spring(dampingRatio = 1.0f, stiffness = 1600f)) +
-                    expandVertically(spring(dampingRatio = 0.8f, stiffness = 380f)),
-                exit = fadeOut(spring(dampingRatio = 1.0f, stiffness = 1600f)) +
-                    shrinkVertically(spring(dampingRatio = 0.8f, stiffness = 380f)),
+                enter = fadeIn(spoilerFade) + expandVertically(spoilerExpand),
+                exit = fadeOut(spoilerFade) + shrinkVertically(spoilerExpand),
             ) {
                 Column(modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                     val annotated = remember(block.content, primaryColor) {

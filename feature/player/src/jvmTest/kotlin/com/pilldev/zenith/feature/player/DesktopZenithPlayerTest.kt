@@ -67,15 +67,16 @@ class DesktopZenithPlayerTest {
             VideoEnhancerPipelineBuilder.buildPipeline(
                 presetType = "Mode A",
                 presetMode = "HQ",
-                darken = true,
-                thin = true,
-                deblur = false,
+                krigBilateral = true,
+                casSharpen = true,
             )
 
         assertTrue(shaders.isNotEmpty())
+        assertTrue(shaders.contains("KrigBilateral"))
         assertTrue(shaders.contains("Anime4K_Clamp_Highlights"))
-        assertTrue(shaders.contains("Anime4K_Restore_CNN_L"))
-        assertTrue(shaders.contains("Anime4K_Darken_HQ"))
+        assertTrue(shaders.contains("Anime4K_Restore_CNN_VL"))
+        assertTrue(shaders.contains("Anime4K_Upscale_CNN_x2_M"))
+        assertTrue(shaders.contains("AMD_CAS"))
     }
 
     @Test

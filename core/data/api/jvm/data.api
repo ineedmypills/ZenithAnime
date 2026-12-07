@@ -1851,6 +1851,8 @@ public class com/pilldev/zenith/data/repository/AnimeRepository : com/pilldev/ze
 	public fun clearCache ()V
 	public fun getAnimeDetails (ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getBookmarksFlow ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun getCatalogContentPolicy (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getCatalogFilters (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getHomeData (Ljava/lang/String;ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getMalId (ILjava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getPopularAnime (IILjava/lang/String;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;

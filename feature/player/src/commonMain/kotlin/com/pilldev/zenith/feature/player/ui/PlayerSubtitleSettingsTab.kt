@@ -24,6 +24,7 @@ import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -186,6 +187,29 @@ internal fun PlayerSubtitleSettingsTab(
                     },
                     valueRange = 0.5f..2.5f,
                 )
+                val deviceCapabilities = com.pilldev.zenith.ui.compatibility.LocalDeviceCapabilities.current
+                val subtitleCompat = remember(deviceCapabilities, scale) {
+                    com.pilldev.zenith.domain.model.OptionCompatibilityValidator.evaluate(
+                        optionId = com.pilldev.zenith.domain.model.AppOptionId.SUBTITLE_SCALE,
+                        capabilities = deviceCapabilities,
+                        providers = com.pilldev.zenith.domain.model.ProviderAvailability.NONE,
+                        input = com.pilldev.zenith.domain.model.OptionCompatibilityInput(subtitleScale = scale),
+                    )
+                }
+                val advisories = (subtitleCompat as? com.pilldev.zenith.domain.model.OptionAvailability.Available)?.advisories.orEmpty()
+                if (advisories.isNotEmpty()) {
+                    com.pilldev.zenith.ui.compatibility.OptionAdvisoryBanner(
+                        advisories = advisories,
+                        onResolve = { res ->
+                            if (res is com.pilldev.zenith.domain.model.OptionResolution.ReduceSubtitleScale) {
+                                component.player.setSubtitleScale(1.0f)
+                                component.playerSettingsManager.setSubtitleFontScale(1.0f)
+                            }
+                        },
+                        modifier = Modifier.padding(top = 6.dp),
+                        testTag = "player_advisory_subtitle_scale",
+                    )
+                }
 
                 Spacer(modifier = Modifier.height(8.dp))
 

@@ -125,15 +125,9 @@ public fun DetailsScreen(
             label = "details_ui_alpha",
         )
 
-        LaunchedEffect(showFullScreenPoster) {
-            if (showFullScreenPoster) {
-                scrollState.animateScrollTo(0)
-            }
-        }
-
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
             val widthSizeClass = LocalZenithWidthSizeClass.current
-            val isExpanded = widthSizeClass.isAtLeastExpandedWidth || maxWidth >= 840.dp
+            val isExpanded = widthSizeClass.isAtLeastExpandedWidth
             val horizontalMargin = widthSizeClass.horizontalMargin
             val isShortHeight = maxHeight < 620.dp
             val watchClick =

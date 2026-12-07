@@ -9,6 +9,22 @@ public final class com/pilldev/zenith/ui/PlatformInfoKt {
 	public static final fun getLocalPlatformInfoProvider ()Landroidx/compose/runtime/ProvidableCompositionLocal;
 }
 
+public final class com/pilldev/zenith/ui/compatibility/DeviceCapabilitiesProviderKt {
+	public static final fun getLocalDeviceCapabilities ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
+public final class com/pilldev/zenith/ui/compatibility/DeviceCapabilitiesProvider_jvmKt {
+	public static final fun rememberPlatformDeviceCapabilities (ZZZZZZLjava/lang/String;ZLjava/util/Set;FZLandroidx/compose/runtime/Composer;III)Lcom/pilldev/zenith/domain/model/DeviceCapabilities;
+}
+
+public final class com/pilldev/zenith/ui/compatibility/OptionCompatibilityBannersKt {
+	public static final fun GroupBlockBanner (Lcom/pilldev/zenith/domain/model/OptionAvailability$Blocked;Lcom/pilldev/zenith/domain/model/AppPlatform;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun OptionAdvisoryBanner (Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun OptionBlockNotice (Lcom/pilldev/zenith/domain/model/OptionAvailability$Blocked;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun formatOptionBlockReason (Lcom/pilldev/zenith/domain/model/OptionBlockReason;Landroidx/compose/runtime/Composer;I)Ljava/lang/String;
+	public static final fun formatOptionResolutionLabel (Lcom/pilldev/zenith/domain/model/OptionResolution;Landroidx/compose/runtime/Composer;I)Ljava/lang/String;
+}
+
 public final class com/pilldev/zenith/ui/components/AnimeGridItemKt {
 	public static final fun AnimeGridItem (Lcom/pilldev/zenith/domain/model/Anime;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun AnimeGridItem (Lcom/pilldev/zenith/domain/model/Anime;Lkotlin/jvm/functions/Function0;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLandroidx/compose/ui/Modifier;Lcom/pilldev/zenith/ui/system/SystemStatusManager;ZLandroidx/compose/runtime/Composer;II)V
@@ -168,12 +184,12 @@ public final class com/pilldev/zenith/ui/components/CatalogTextKt {
 public final class com/pilldev/zenith/ui/components/ComposableSingletons$CatalogProviderMissingPlaceholderKt {
 	public static final field INSTANCE Lcom/pilldev/zenith/ui/components/ComposableSingletons$CatalogProviderMissingPlaceholderKt;
 	public fun <init> ()V
-	public final fun getLambda$-580990282$Zenith_core_ui ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-586077196$Zenith_core_ui ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$1539002900$Zenith_core_ui ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-379605222$Zenith_core_ui ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-922940159$Zenith_core_ui ()Lkotlin/jvm/functions/Function3;
 	public final fun getLambda$1587651778$Zenith_core_ui ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$1753653005$Zenith_core_ui ()Lkotlin/jvm/functions/Function3;
 	public final fun getLambda$181798147$Zenith_core_ui ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1984911674$Zenith_core_ui ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$2109707832$Zenith_core_ui ()Lkotlin/jvm/functions/Function3;
 	public final fun getLambda$315576713$Zenith_core_ui ()Lkotlin/jvm/functions/Function2;
 	public final fun getLambda$771604548$Zenith_core_ui ()Lkotlin/jvm/functions/Function3;
 }
@@ -250,6 +266,26 @@ public final class com/pilldev/zenith/ui/components/DesktopNavigationRailKt {
 	public static final fun DesktopNavigationRail (Lcom/pilldev/zenith/ui/components/DesktopNavDestination;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
+public final class com/pilldev/zenith/ui/components/DesktopVulkanCapabilities {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/pilldev/zenith/ui/components/DesktopVulkanCapabilities;
+	public final fun probe ()Lcom/pilldev/zenith/ui/components/DesktopVulkanProbeResult;
+}
+
+public final class com/pilldev/zenith/ui/components/DesktopVulkanProbeResult {
+	public static final field $stable I
+	public fun <init> (ZZ)V
+	public final fun component1 ()Z
+	public final fun component2 ()Z
+	public final fun copy (ZZ)Lcom/pilldev/zenith/ui/components/DesktopVulkanProbeResult;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/ui/components/DesktopVulkanProbeResult;ZZILjava/lang/Object;)Lcom/pilldev/zenith/ui/components/DesktopVulkanProbeResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHasVulkanHardware ()Z
+	public fun hashCode ()I
+	public final fun isSoftwareRenderer ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class com/pilldev/zenith/ui/components/DialogOption {
 	public static final field $stable I
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)V
@@ -281,6 +317,11 @@ public final class com/pilldev/zenith/ui/components/DubbingStudioLogoKt {
 	public static final fun StudioAvatar-PwSej8w (Lcom/pilldev/zenith/domain/model/DubbingStudio;FLandroidx/compose/ui/Modifier;Landroidx/compose/ui/graphics/Color;FLandroidx/compose/runtime/Composer;II)V
 }
 
+public final class com/pilldev/zenith/ui/components/EffectConflictBannerKt {
+	public static final fun EffectConflictBanner (Ljava/lang/String;Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+	public static final fun EffectInteractionBanner (Lcom/pilldev/zenith/domain/model/EffectInteractionSeverity;Ljava/lang/String;Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class com/pilldev/zenith/ui/components/ExpressiveListItemsKt {
 	public static final fun ExpressiveLeadingAvatar-t6yy7ic (Landroidx/compose/ui/graphics/painter/Painter;Landroidx/compose/ui/Modifier;JJLjava/lang/String;Landroidx/compose/runtime/Composer;II)V
 	public static final fun ExpressiveLeadingAvatar-t6yy7ic (Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/Modifier;JJLjava/lang/String;Landroidx/compose/runtime/Composer;II)V
@@ -306,6 +347,24 @@ public final class com/pilldev/zenith/ui/components/PlatformVulkanKt {
 
 public final class com/pilldev/zenith/ui/components/PlatformVulkan_jvmKt {
 	public static final fun rememberVulkanSupported (Landroidx/compose/runtime/Composer;I)Z
+}
+
+public final class com/pilldev/zenith/ui/components/PredictiveBackState {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (ZFI)V
+	public synthetic fun <init> (ZFIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()F
+	public final fun component3 ()I
+	public final fun copy (ZFI)Lcom/pilldev/zenith/ui/components/PredictiveBackState;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/ui/components/PredictiveBackState;ZFIILjava/lang/Object;)Lcom/pilldev/zenith/ui/components/PredictiveBackState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getProgress ()F
+	public final fun getSwipeEdge ()I
+	public fun hashCode ()I
+	public final fun isInProgress ()Z
+	public fun toString ()Ljava/lang/String;
 }
 
 public final class com/pilldev/zenith/ui/components/ProviderCardItem {
@@ -346,6 +405,7 @@ public final class com/pilldev/zenith/ui/components/ZenithAppLogoKt {
 
 public final class com/pilldev/zenith/ui/components/ZenithBackHandlerKt {
 	public static final fun ZenithBackHandler (ZLkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+	public static final fun rememberZenithPredictiveBackState (ZLkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)Lcom/pilldev/zenith/ui/components/PredictiveBackState;
 }
 
 public final class com/pilldev/zenith/ui/components/ZenithButtonsKt {
@@ -504,8 +564,13 @@ public final class com/pilldev/zenith/ui/file/MediaFileResult {
 }
 
 public final class com/pilldev/zenith/ui/format/AvailabilityMessagesKt {
+	public static final fun localizedActionLabel (Lcom/pilldev/zenith/domain/model/EffectInteractionResolution;Landroidx/compose/runtime/Composer;I)Ljava/lang/String;
+	public static final fun localizedMessage (Lcom/pilldev/zenith/domain/model/EffectInteractionReason;Landroidx/compose/runtime/Composer;I)Ljava/lang/String;
 	public static final fun localizedMessage (Lcom/pilldev/zenith/domain/model/InterpolationUnavailabilityReason;Landroidx/compose/runtime/Composer;I)Ljava/lang/String;
 	public static final fun localizedMessage (Lcom/pilldev/zenith/domain/model/ShaderUnavailabilityReason;Landroidx/compose/runtime/Composer;I)Ljava/lang/String;
+	public static final fun localizedSolution (Lcom/pilldev/zenith/domain/model/EffectInteractionResolution;Landroidx/compose/runtime/Composer;I)Ljava/lang/String;
+	public static final fun localizedSolution (Lcom/pilldev/zenith/domain/model/InterpolationConflictResolution;Landroidx/compose/runtime/Composer;I)Ljava/lang/String;
+	public static final fun localizedSolution (Lcom/pilldev/zenith/domain/model/ShaderConflictResolution;Landroidx/compose/runtime/Composer;I)Ljava/lang/String;
 }
 
 public final class com/pilldev/zenith/ui/format/TimeFormattersKt {
@@ -560,6 +625,7 @@ public final class com/pilldev/zenith/ui/layout/NavigationSuiteType : java/lang/
 public final class com/pilldev/zenith/ui/layout/WindowSizeClassKt {
 	public static final fun getHorizontalMargin (Landroidx/compose/material3/windowsizeclass/WindowSizeClass;)F
 	public static final fun getHorizontalMargin (Lcom/pilldev/zenith/ui/layout/ZenithWidthSizeClass;)F
+	public static final fun getLocalBottomBarHeight ()Landroidx/compose/runtime/ProvidableCompositionLocal;
 	public static final fun getLocalNavigationSuiteType ()Landroidx/compose/runtime/ProvidableCompositionLocal;
 	public static final fun getLocalWindowSizeClass ()Landroidx/compose/runtime/ProvidableCompositionLocal;
 	public static final fun getLocalZenithWidthSizeClass ()Landroidx/compose/runtime/ProvidableCompositionLocal;
@@ -578,6 +644,7 @@ public final class com/pilldev/zenith/ui/layout/WindowSizeClassKt {
 	public static final fun isMediumWidth (Lcom/pilldev/zenith/ui/layout/ZenithWidthSizeClass;)Z
 	public static final fun rememberIsExpandedScreen (Landroidx/compose/runtime/Composer;I)Z
 	public static final fun rememberNavigationSuiteType (Landroidx/compose/runtime/Composer;I)Lcom/pilldev/zenith/ui/layout/NavigationSuiteType;
+	public static final fun zenithBottomContentPadding-kHDZbjc (FLandroidx/compose/runtime/Composer;II)F
 }
 
 public final class com/pilldev/zenith/ui/layout/WindowSizeClass_jvmKt {
@@ -736,6 +803,26 @@ public final class com/pilldev/zenith/ui/theme/DefaultCoverColorCalculator : com
 	public fun calculateColor-6MYuD4A (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
+public final class com/pilldev/zenith/ui/theme/DesktopAccentColorProber {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/pilldev/zenith/ui/theme/DesktopAccentColorProber;
+	public final fun probe ()Lcom/pilldev/zenith/ui/theme/DesktopSystemAccentResult;
+}
+
+public final class com/pilldev/zenith/ui/theme/DesktopSystemAccentResult {
+	public static final field $stable I
+	public synthetic fun <init> (Landroidx/compose/ui/graphics/Color;ZLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-QN2ZGVo ()Landroidx/compose/ui/graphics/Color;
+	public final fun component2 ()Z
+	public final fun copy-fRWUv9g (Landroidx/compose/ui/graphics/Color;Z)Lcom/pilldev/zenith/ui/theme/DesktopSystemAccentResult;
+	public static synthetic fun copy-fRWUv9g$default (Lcom/pilldev/zenith/ui/theme/DesktopSystemAccentResult;Landroidx/compose/ui/graphics/Color;ZILjava/lang/Object;)Lcom/pilldev/zenith/ui/theme/DesktopSystemAccentResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAccentColor-QN2ZGVo ()Landroidx/compose/ui/graphics/Color;
+	public fun hashCode ()I
+	public final fun isSupported ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
 public class com/pilldev/zenith/ui/theme/PaletteCache {
 	public static final field $stable I
 	public fun <init> ()V
@@ -769,6 +856,7 @@ public final class com/pilldev/zenith/ui/theme/PlatformThemeKt {
 }
 
 public final class com/pilldev/zenith/ui/theme/ShapesKt {
+	public static final fun animateSegmentedItemShape (IIZLandroidx/compose/runtime/Composer;I)Landroidx/compose/foundation/shape/RoundedCornerShape;
 	public static final fun getCornerExtraExtraLarge ()Landroidx/compose/foundation/shape/RoundedCornerShape;
 	public static final fun getCornerExtraLarge ()Landroidx/compose/foundation/shape/RoundedCornerShape;
 	public static final fun getCornerExtraLargeEnd ()Landroidx/compose/foundation/shape/RoundedCornerShape;
@@ -796,6 +884,8 @@ public final class com/pilldev/zenith/ui/theme/ShapesKt {
 	public static final fun nestedCornerShape-YgX7TsA (FF)Landroidx/compose/foundation/shape/RoundedCornerShape;
 	public static final fun segmentedItemShape (IIZ)Landroidx/compose/foundation/shape/RoundedCornerShape;
 	public static synthetic fun segmentedItemShape$default (IIZILjava/lang/Object;)Landroidx/compose/foundation/shape/RoundedCornerShape;
+	public static final fun zenithExpressivePress (Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/interaction/InteractionSource;ZF)Landroidx/compose/ui/Modifier;
+	public static synthetic fun zenithExpressivePress$default (Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/interaction/InteractionSource;ZFILjava/lang/Object;)Landroidx/compose/ui/Modifier;
 }
 
 public final class com/pilldev/zenith/ui/theme/ThemeKt {
@@ -813,6 +903,7 @@ public final class com/pilldev/zenith/ui/theme/ThemeKt {
 	public static final fun getLocalIsLowPerf ()Landroidx/compose/runtime/ProvidableCompositionLocal;
 	public static final fun getLocalZenithMotionScheme ()Landroidx/compose/runtime/ProvidableCompositionLocal;
 	public static final fun getZenithMotion (Landroidx/compose/material3/MaterialTheme;Landroidx/compose/runtime/Composer;I)Lcom/pilldev/zenith/ui/theme/ZenithMotionScheme;
+	public static final fun rememberExpressivePreviewSwatches (ZLandroidx/compose/runtime/Composer;I)Ljava/util/List;
 }
 
 public final class com/pilldev/zenith/ui/theme/TypeKt {
@@ -833,6 +924,7 @@ public final class com/pilldev/zenith/ui/theme/ZenithMotionScheme {
 	public final fun fastEffects ()Landroidx/compose/animation/core/SpringSpec;
 	public final fun fastSpatial ()Landroidx/compose/animation/core/FiniteAnimationSpec;
 	public final fun isReducedMotion ()Z
+	public final fun screenTransitionSpatial ()Landroidx/compose/animation/core/FiniteAnimationSpec;
 	public final fun slowEffects ()Landroidx/compose/animation/core/SpringSpec;
 	public final fun slowSpatial ()Landroidx/compose/animation/core/FiniteAnimationSpec;
 }
@@ -1117,20 +1209,166 @@ public final class zenith/core/ui/generated/resources/String0_commonMainKt {
 	public static final fun getAnime4k_preset_mode_ca (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getAnime4k_preset_mode_ca_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getAnime4k_preset_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getApp_name (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getApp_name_caps (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getAppearance_zenith_dark_mode_warning (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getArtcnn_model_c4f16 (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getArtcnn_model_c4f16_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getArtcnn_model_c4f32 (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getArtcnn_model_c4f32_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getArtcnn_model_current_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getArtcnn_model_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getBack_content_description (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getBadge_recommended (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getAnime4k_ultra_base (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getAnime4k_ultra_base_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getAnime4k_ultra_chip_dbh (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getAnime4k_ultra_chip_dbh_sharp (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getAnime4k_ultra_chip_dbl (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getAnime4k_ultra_chip_dbm (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getAnime4k_ultra_chip_sh (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getAnime4k_ultra_chip_ssh (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getAnime4k_ultra_dbh (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getAnime4k_ultra_dbh_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getAnime4k_ultra_dbh_sharp (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 }
 
 public final class zenith/core/ui/generated/resources/String10_commonMainKt {
+	public static final fun getPlayer_tone_mapping_mobius (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPlayer_tone_mapping_reinhard (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPlayer_tone_mapping_spline (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPlayer_torrent_hud_buffering (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPlayer_torrent_hud_completed (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPlayer_torrent_hud_error (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPlayer_torrent_hud_idle (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPlayer_torrent_hud_metadata (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPlayer_torrent_hud_paused (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPlayer_torrent_hud_peers (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPlayer_torrent_hud_peers_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPlayer_torrent_hud_speed_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPlayer_torrents_not_found (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPlayer_torrents_release (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPlayer_torrents_seeds_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPlayer_torrents_torrents_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPlayer_video_debanding_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPlayer_video_debanding_hw_warning (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPlayer_video_debanding_mode_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPlayer_video_debanding_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPlayer_video_decoder_auto (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPlayer_video_decoder_hw_copy (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPlayer_video_decoder_mediacodec (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPlayer_video_decoder_sw (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPlayer_video_decoder_type (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPlayer_video_decoding_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPlayer_video_interpolation_hw_warning (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPlayer_video_quality_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPlayer_video_tone_mapping_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPlayer_video_tone_mapping_hw_warning (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPlayer_video_tone_mapping_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPost_cas_sharpen (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPost_cas_sharpen_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPost_darken (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPost_darken_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPost_debanding (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPost_debanding_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPost_deblur (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPost_deblur_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPost_krig_bilateral (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPost_krig_bilateral_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPost_processing_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPost_sharpen_strength_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPost_thin_lines (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPost_thin_lines_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPreset_all (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPreset_auth (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPreset_clear (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPreset_no_auth (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPreset_sub (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_alphabetical_hint (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_catalog_metadata_count_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_catalog_single_choice_hint (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_current_rating_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_fallback_all_disabled (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_fallback_chain_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_fallback_drag_hint (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_fallback_hint (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_fallback_limit_warning (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_filtering_and_censorship (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_info (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_mirrors_auto_active_badge (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_mirrors_auto_active_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_mirrors_auto_select_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_mirrors_auto_select_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_mirrors_available_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_mirrors_check_availability (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_mirrors_choose_or_enter (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_mirrors_custom_url_label (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_mirrors_latency_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_mirrors_manual_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_mirrors_official_badge (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_mirrors_offline_status (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_mirrors_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_mode_api (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_mode_api_builtin (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_mode_api_custom (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_mode_api_only (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_mode_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_mode_scraping (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_mode_scraping_only (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_mode_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_no_settings (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_rating_g_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_rating_pg13_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_rating_r17_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_rating_r_plus_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_security_warning (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_security_warning_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_selftest_btn_default (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_selftest_btn_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_selftest_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_selftest_error (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_selftest_running (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_selftest_success_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_selftest_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_settings_info_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_settings_login_label (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_settings_no_custom_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_settings_not_found (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+}
+
+public final class zenith/core/ui/generated/resources/String11_commonMainKt {
+	public static final fun getProvider_settings_open_website (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_settings_params_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_settings_password_label (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_settings_password_toggle (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_settings_title_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_show_hentai_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_show_hentai_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_tab_balancers (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_tab_catalog (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_tab_empty_balancers (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_tab_empty_catalog (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_tab_empty_media (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_tab_empty_posters (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_tab_empty_streaming (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_tab_empty_subtitles (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_tab_empty_sync (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_tab_empty_timecodes (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_tab_empty_torrents (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_tab_general (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_tab_media (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_tab_posters (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_tab_streaming (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_tab_subtitles (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_tab_sync (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_tab_timecodes (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProvider_tab_torrents (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProviders_badge_catalog (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProviders_badge_import (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProviders_badge_media (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProviders_badge_posters (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProviders_badge_subtitles (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProviders_badge_timecodes (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProviders_badge_torrents (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProviders_badge_tracker (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProviders_delete (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProviders_install_direct_link (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProviders_install_direct_link_full (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProviders_installed_empty_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProviders_installed_empty_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProviders_installed_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProviders_open_store (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProviders_unavailable_installed_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getProviders_uninstall_confirm_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getProviders_uninstall_confirm_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getRate_limit_cooldown_generic (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getRate_limit_cooldown_provider (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
@@ -1188,6 +1426,9 @@ public final class zenith/core/ui/generated/resources/String10_commonMainKt {
 	public static final fun getSelect_quality (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getSelect_source (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getSelect_status (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+}
+
+public final class zenith/core/ui/generated/resources/String12_commonMainKt {
 	public static final fun getService_health_best_mirror (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getService_health_best_mirror_selected (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getService_health_check_services (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
@@ -1231,9 +1472,6 @@ public final class zenith/core/ui/generated/resources/String10_commonMainKt {
 	public static final fun getSetting_color_scheme (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getSetting_default_bookmark_tab (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getSetting_default_bookmark_tab_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-}
-
-public final class zenith/core/ui/generated/resources/String11_commonMainKt {
 	public static final fun getSetting_default_shader (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getSetting_default_shader_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getSetting_developer (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
@@ -1291,11 +1529,15 @@ public final class zenith/core/ui/generated/resources/String11_commonMainKt {
 	public static final fun getSetting_torrent_sources_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getSetting_user_agent (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getSetting_volume (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+}
+
+public final class zenith/core/ui/generated/resources/String13_commonMainKt {
 	public static final fun getSetting_volume_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getSetting_volume_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getSettings_about_app (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getSettings_amoled_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getSettings_amoled_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getSettings_amoled_zenith_recommended (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getSettings_anime4k_active_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getSettings_anime4k_active_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getSettings_anime4k_cnn_upscale_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
@@ -1334,9 +1576,6 @@ public final class zenith/core/ui/generated/resources/String11_commonMainKt {
 	public static final fun getSettings_player_color_preset_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getSettings_player_color_preset_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getSettings_player_contrast_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-}
-
-public final class zenith/core/ui/generated/resources/String12_commonMainKt {
 	public static final fun getSettings_player_current_decoder_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getSettings_player_gamma_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getSettings_player_hue_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
@@ -1362,16 +1601,40 @@ public final class zenith/core/ui/generated/resources/String12_commonMainKt {
 	public static final fun getSettings_section_providers_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getSettings_theme_mode (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getSettings_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getShader_action_disable_effect (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getShader_action_disable_vulkan (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getShader_action_enable_gpu_next (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getShader_action_enable_gpu_next_vulkan (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getShader_action_enable_vulkan (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getShader_none (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getShader_solution_check_gpu_drivers (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getShader_solution_choose_lighter_engine (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getShader_solution_disable_shader (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getShader_solution_disable_vulkan (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getShader_solution_enable_gpu_next (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getShader_solution_enable_gpu_next_and_vulkan (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getShader_solution_enable_vulkan (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getShader_solution_lower_resolution (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getShader_solution_restart_player (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getShader_solution_switch_to_hw_copy (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getShader_unavailable_backend_restart (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getShader_unavailable_file_missing (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getShader_unavailable_gpu_next_disabled (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getShader_unavailable_mediacodec (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getShader_unavailable_mediacodec_hint (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getShader_unavailable_mpv_apply_failed (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getShader_unavailable_resolution_mobile (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getShader_unavailable_software_renderer (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getShader_unavailable_vulkan_disabled (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getShader_unavailable_vulkan_hardware (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getShader_unavailable_vulkan_requires_gpu_next (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getShader_warning (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getShare_content_description (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getShare_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getShare_via (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+}
+
+public final class zenith/core/ui/generated/resources/String14_commonMainKt {
 	public static final fun getSize_bytes_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getSize_gb_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getSize_kb_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
@@ -1437,9 +1700,6 @@ public final class zenith/core/ui/generated/resources/String12_commonMainKt {
 	public static final fun getStore_install_all (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getStore_install_button (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getStore_install_error (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-}
-
-public final class zenith/core/ui/generated/resources/String13_commonMainKt {
 	public static final fun getStore_install_item_error (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getStore_install_item_success (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getStore_install_selected (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
@@ -1475,6 +1735,9 @@ public final class zenith/core/ui/generated/resources/String13_commonMainKt {
 	public static final fun getSubtitles_external_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getSubtitles_font_size (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getSubtitles_font_size_percent (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+}
+
+public final class zenith/core/ui/generated/resources/String15_commonMainKt {
 	public static final fun getSubtitles_lang_all (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getSubtitles_lang_english (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getSubtitles_lang_russian (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
@@ -1537,6 +1800,35 @@ public final class zenith/core/ui/generated/resources/String13_commonMainKt {
 }
 
 public final class zenith/core/ui/generated/resources/String1_commonMainKt {
+	public static final fun getAnime4k_ultra_dbh_sharp_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getAnime4k_ultra_dbl (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getAnime4k_ultra_dbl_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getAnime4k_ultra_dbm (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getAnime4k_ultra_dbm_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getAnime4k_ultra_mode_base (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getAnime4k_ultra_mode_base_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getAnime4k_ultra_mode_deblur (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getAnime4k_ultra_mode_deblur_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getAnime4k_ultra_mode_sharp (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getAnime4k_ultra_mode_sharp_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getAnime4k_ultra_preset_current_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getAnime4k_ultra_preset_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getAnime4k_ultra_sh (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getAnime4k_ultra_sh_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getAnime4k_ultra_ssh (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getAnime4k_ultra_ssh_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getAnime4k_ultra_sub_deblur_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getAnime4k_ultra_sub_sharp_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getApp_name (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getApp_name_caps (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getArtcnn_model_c4f16 (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getArtcnn_model_c4f16_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getArtcnn_model_c4f32 (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getArtcnn_model_c4f32_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getArtcnn_model_current_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getArtcnn_model_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getBack_content_description (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getBadge_recommended (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getBadge_status_available (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getBadge_status_checking (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getBadge_status_error (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
@@ -1604,6 +1896,47 @@ public final class zenith/core/ui/generated/resources/String1_commonMainKt {
 	public static final fun getColor_dark (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getColor_light (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getColor_system (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_action_disable_offline (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_action_enable_dark_theme (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_action_enable_gestures (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_action_grant_permission (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+}
+
+public final class zenith/core/ui/generated/resources/String2_commonMainKt {
+	public static final fun getCompat_action_open_memory (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_action_open_notification_settings (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_action_open_providers (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_action_reduce_subtitles (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_action_switch_api_mode (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_action_switch_hwdec_copy (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_action_switch_renderer_gpu (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_action_switch_smart_skip (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_reason_desktop_accent_unavailable (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_reason_direct_hwdec (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_reason_fixed_skip_mode (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_reason_gpu_next_sharpness (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_reason_low_disk_space (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_reason_low_ram (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_reason_metered_network (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_reason_missing_skip_timings (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_reason_missing_streaming (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_reason_missing_torrent (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_reason_mpv_missing (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_reason_narrow_viewport (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_reason_no_swipe_gestures (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_reason_notification_channel_blocked (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_reason_notification_permission (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_reason_offline (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_reason_oversized_subtitles (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_reason_power_save (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_reason_provider_policy_unsupported (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_reason_requires_android_api (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_reason_requires_dark_theme (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_reason_thermal_throttling (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_reason_vapoursynth_missing (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_reason_vapoursynth_missing_generic (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_reason_vulkan_missing (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getCompat_reason_vulkan_software (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getContent_desc_back (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getContent_desc_bookmarks (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getContent_desc_collapse (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
@@ -1637,9 +1970,6 @@ public final class zenith/core/ui/generated/resources/String1_commonMainKt {
 	public static final fun getDesktop_command_palette_category_extensions (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getDesktop_command_palette_category_help (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getDesktop_command_palette_category_navigation (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-}
-
-public final class zenith/core/ui/generated/resources/String2_commonMainKt {
 	public static final fun getDesktop_command_palette_category_playback (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getDesktop_command_palette_hint (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getDesktop_command_palette_no_results (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
@@ -1673,6 +2003,9 @@ public final class zenith/core/ui/generated/resources/String2_commonMainKt {
 	public static final fun getDiagnostic_action_testing (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getDiagnostic_badge_fail (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getDiagnostic_badge_pass (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+}
+
+public final class zenith/core/ui/generated/resources/String3_commonMainKt {
 	public static final fun getDiagnostic_completed_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getDiagnostic_copied (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getDiagnostic_copy_report (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
@@ -1740,9 +2073,6 @@ public final class zenith/core/ui/generated/resources/String2_commonMainKt {
 	public static final fun getDiagnostic_shader_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getDiagnostic_snackbar_completed (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getDiagnostic_sysinfo_engine (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-}
-
-public final class zenith/core/ui/generated/resources/String3_commonMainKt {
 	public static final fun getDiagnostic_sysinfo_platform_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getDiagnostic_sysinfo_probe (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getDiagnostic_sysinfo_providers (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
@@ -1776,9 +2106,14 @@ public final class zenith/core/ui/generated/resources/String3_commonMainKt {
 	public static final fun getDownload_status_completed (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getDownload_status_queued (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getEnhancer_engine_3dcgi (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+}
+
+public final class zenith/core/ui/generated/resources/String4_commonMainKt {
 	public static final fun getEnhancer_engine_3dcgi_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getEnhancer_engine_anime4k (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getEnhancer_engine_anime4k_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getEnhancer_engine_anime4k_ultra (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getEnhancer_engine_anime4k_ultra_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getEnhancer_engine_artcnn (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getEnhancer_engine_artcnn_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getEnhancer_engine_cas (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
@@ -1843,9 +2178,6 @@ public final class zenith/core/ui/generated/resources/String3_commonMainKt {
 	public static final fun getGenre_adventure (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getGenre_comedy (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getGenre_drama (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-}
-
-public final class zenith/core/ui/generated/resources/String4_commonMainKt {
 	public static final fun getGenre_fantasy (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getGenre_romance (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getGenre_scifi (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
@@ -1867,6 +2199,48 @@ public final class zenith/core/ui/generated/resources/String4_commonMainKt {
 	public static final fun getIcon_primary_inverted (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getIcon_secondary (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getIcon_secondary_inverted (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_action_disable_ambient (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_action_disable_antiringing (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_action_disable_cas (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_action_disable_debanding (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_action_disable_hq_scaling (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_action_disable_interpolation (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_action_disable_krig (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_action_reset_sharpness (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_action_switch_c4f16 (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_action_switch_optimal (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+}
+
+public final class zenith/core/ui/generated/resources/String5_commonMainKt {
+	public static final fun getInteraction_action_switch_ravu (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_ambient_heavy_upscaler_mobile (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_antiringing_redundant_shaders (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_artcnn_c4f32_mobile (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_cas_with_anime4k_sharp (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_cas_with_mpv_sharpen (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_cas_with_ultra_deblur (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_cas_with_ultra_fsr (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_deband_with_cas (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_heavy_anime4k_mobile (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_heavy_upscaler_with_rife (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_hq_scaling_with_upscaler (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_krig_overrides_cscale (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_krig_with_ultra_ssh (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_sharpen_ignored_gpu_next (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_solution_anime4k_optimal (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_solution_artcnn_c4f16 (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_solution_disable_ambient (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_solution_disable_antiringing (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_solution_disable_cas (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_solution_disable_debanding (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_solution_disable_hq_scaling (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_solution_disable_interpolation (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_solution_disable_krig (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_solution_lighter_upscaler (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_solution_reset_sharpness (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInteraction_upscaler_with_interpolation (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInterpolation_action_disable (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInterpolation_action_switch_to_auto_copy (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getInterpolation_engine_mpv (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getInterpolation_engine_mpv_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getInterpolation_engine_mvtools (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
@@ -1887,6 +2261,15 @@ public final class zenith/core/ui/generated/resources/String4_commonMainKt {
 	public static final fun getInterpolation_rife_model_v4 (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getInterpolation_rife_scdetect_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getInterpolation_rife_scdetect_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInterpolation_solution_check_gpu_drivers (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInterpolation_solution_disable (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInterpolation_solution_install_mvtools (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInterpolation_solution_install_rife (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInterpolation_solution_install_vapoursynth (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInterpolation_solution_select_rife_model (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInterpolation_solution_switch_to_hw_copy (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInterpolation_solution_use_mpv_temporal (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInterpolation_solution_use_vapoursynth_or_disable (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getInterpolation_switch_to_hw_plus (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getInterpolation_target_fps_2x (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getInterpolation_target_fps_60 (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
@@ -1895,12 +2278,19 @@ public final class zenith/core/ui/generated/resources/String4_commonMainKt {
 	public static final fun getInterpolation_tscale_clamp_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getInterpolation_tscale_clamp_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getInterpolation_tscale_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInterpolation_unavailable_custom_vpy_missing (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getInterpolation_unavailable_desktop_only (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInterpolation_unavailable_direct_hwdec (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInterpolation_unavailable_libmpv_no_display_sync (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getInterpolation_unavailable_mediacodec_hint (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInterpolation_unavailable_mpv_apply_failed (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getInterpolation_unavailable_mvtools_missing (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getInterpolation_unavailable_platform (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getInterpolation_unavailable_rife_missing (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInterpolation_unavailable_software_renderer (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getInterpolation_unavailable_vapoursynth_missing (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInterpolation_unavailable_vpy_write_failed (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getInterpolation_unavailable_vulkan_hardware (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getInterpolation_vs_missing (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getInterpolation_warning_mediacodec (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getKind_movie (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
@@ -1922,6 +2312,9 @@ public final class zenith/core/ui/generated/resources/String4_commonMainKt {
 	public static final fun getManga_adaptations_zenith_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getManga_anime_adaptations (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getManga_chapters (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+}
+
+public final class zenith/core/ui/generated/resources/String6_commonMainKt {
 	public static final fun getManga_open_source (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getManga_score_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getManga_status_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
@@ -1946,9 +2339,6 @@ public final class zenith/core/ui/generated/resources/String4_commonMainKt {
 	public static final fun getMemory_no_downloads (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getMemory_quick_actions (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getMemory_size_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-}
-
-public final class zenith/core/ui/generated/resources/String5_commonMainKt {
 	public static final fun getMemory_storage_cache (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getMemory_storage_free (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getMemory_storage_other (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
@@ -1984,9 +2374,12 @@ public final class zenith/core/ui/generated/resources/String5_commonMainKt {
 	public static final fun getNotification_status_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOffline (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_accept_continue (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getOnboarding_accept_hint (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_amoled (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_amoled_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getOnboarding_amoled_zenith_recommended (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_appearance (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getOnboarding_appearance_subtitle (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_auto_skip_opening (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_auto_skip_opening_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_back (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
@@ -2001,6 +2394,7 @@ public final class zenith/core/ui/generated/resources/String5_commonMainKt {
 	public static final fun getOnboarding_decoder_hw_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_decoder_hw_plus (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_decoder_hw_plus_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getOnboarding_decoder_sw_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_decoder_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_disclaimer (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_disclaimer_text (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
@@ -2012,14 +2406,25 @@ public final class zenith/core/ui/generated/resources/String5_commonMainKt {
 	public static final fun getOnboarding_max_rating (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_media_services (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_next (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getOnboarding_playback_section_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_player (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getOnboarding_player_subtitle (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_poster_fallback_chain (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_poster_fallback_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getOnboarding_postprocessing_hw_disabled (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getOnboarding_preview_sample_chip (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getOnboarding_preview_sample_subtitle (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getOnboarding_preview_sample_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+}
+
+public final class zenith/core/ui/generated/resources/String7_commonMainKt {
+	public static final fun getOnboarding_preview_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_provider_backup_warning (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_providers_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_providers_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_ready (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_ready_text (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getOnboarding_renderer_section_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_repo_clean_mode (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_repo_connect_and_finish (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_repo_custom (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
@@ -2030,6 +2435,7 @@ public final class zenith/core/ui/generated/resources/String5_commonMainKt {
 	public static final fun getOnboarding_repo_skip_and_finish (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_repo_skip_button (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_repo_url_hint (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getOnboarding_repo_url_invalid (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_repo_url_label (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_repo_with_url_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_scheme_auto (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
@@ -2042,6 +2448,11 @@ public final class zenith/core/ui/generated/resources/String5_commonMainKt {
 	public static final fun getOnboarding_skip_fallback_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_start (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_start_zenith (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getOnboarding_step_appearance_label (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getOnboarding_step_counter_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getOnboarding_step_player_label (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getOnboarding_step_sources_label (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getOnboarding_step_welcome_label (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_switch_to_hw_plus (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_theme_material (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_theme_material_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
@@ -2049,9 +2460,6 @@ public final class zenith/core/ui/generated/resources/String5_commonMainKt {
 	public static final fun getOnboarding_theme_standard_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_theme_zenith (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_theme_zenith_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-}
-
-public final class zenith/core/ui/generated/resources/String6_commonMainKt {
 	public static final fun getOnboarding_upscaler_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_upscaler_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getOnboarding_volume_norm_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
@@ -2110,6 +2518,9 @@ public final class zenith/core/ui/generated/resources/String6_commonMainKt {
 	public static final fun getPlayer_audio_voiceover_not_found (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getPlayer_audio_voiceover_tab (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getPlayer_completion_replay (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+}
+
+public final class zenith/core/ui/generated/resources/String8_commonMainKt {
 	public static final fun getPlayer_completion_text (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getPlayer_completion_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getPlayer_completion_to_details (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
@@ -2152,9 +2563,6 @@ public final class zenith/core/ui/generated/resources/String6_commonMainKt {
 	public static final fun getPlayer_diag_msg_loading (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getPlayer_diag_msg_opening_skipped_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getPlayer_diag_msg_searching_timings (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-}
-
-public final class zenith/core/ui/generated/resources/String7_commonMainKt {
 	public static final fun getPlayer_diag_msg_stream_active_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getPlayer_diag_msg_tracks_synced (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getPlayer_diag_msg_url_error (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
@@ -2213,11 +2621,15 @@ public final class zenith/core/ui/generated/resources/String7_commonMainKt {
 	public static final fun getPlayer_shader_anime4k_mode_ca_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getPlayer_shader_anime4k_preset_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getPlayer_shader_artcnn_c4f16 (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+}
+
+public final class zenith/core/ui/generated/resources/String9_commonMainKt {
 	public static final fun getPlayer_shader_artcnn_c4f16_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getPlayer_shader_artcnn_c4f32 (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getPlayer_shader_artcnn_c4f32_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getPlayer_shader_artcnn_model_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getPlayer_shader_engine_anime4k_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
+	public static final fun getPlayer_shader_engine_anime4k_ultra_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getPlayer_shader_engine_artcnn_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getPlayer_shader_engine_cgi_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getPlayer_shader_engine_gan_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
@@ -2255,9 +2667,6 @@ public final class zenith/core/ui/generated/resources/String7_commonMainKt {
 	public static final fun getPlayer_shader_post_thin_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getPlayer_shader_post_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getPlayer_skip_button_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-}
-
-public final class zenith/core/ui/generated/resources/String8_commonMainKt {
 	public static final fun getPlayer_skip_ed (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getPlayer_skip_fixed_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getPlayer_skip_forward_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
@@ -2315,151 +2724,5 @@ public final class zenith/core/ui/generated/resources/String8_commonMainKt {
 	public static final fun getPlayer_tab_video (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getPlayer_tone_mapping_auto (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 	public static final fun getPlayer_tone_mapping_bt2446a (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPlayer_tone_mapping_mobius (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPlayer_tone_mapping_reinhard (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPlayer_tone_mapping_spline (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPlayer_torrent_hud_buffering (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPlayer_torrent_hud_completed (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPlayer_torrent_hud_error (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPlayer_torrent_hud_idle (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPlayer_torrent_hud_metadata (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPlayer_torrent_hud_paused (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPlayer_torrent_hud_peers (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPlayer_torrent_hud_peers_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPlayer_torrent_hud_speed_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPlayer_torrents_not_found (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPlayer_torrents_release (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPlayer_torrents_seeds_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPlayer_torrents_torrents_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPlayer_video_debanding_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPlayer_video_debanding_hw_warning (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPlayer_video_debanding_mode_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPlayer_video_debanding_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPlayer_video_decoder_auto (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPlayer_video_decoder_hw_copy (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPlayer_video_decoder_mediacodec (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPlayer_video_decoder_sw (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPlayer_video_decoder_type (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPlayer_video_decoding_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPlayer_video_interpolation_hw_warning (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPlayer_video_quality_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPlayer_video_tone_mapping_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPlayer_video_tone_mapping_hw_warning (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPlayer_video_tone_mapping_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPost_cas_sharpen (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPost_cas_sharpen_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPost_darken (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPost_darken_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPost_debanding (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPost_debanding_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPost_deblur (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPost_deblur_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPost_krig_bilateral (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPost_krig_bilateral_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPost_processing_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPost_sharpen_strength_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-}
-
-public final class zenith/core/ui/generated/resources/String9_commonMainKt {
-	public static final fun getPost_thin_lines (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPost_thin_lines_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPreset_all (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPreset_auth (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPreset_clear (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPreset_no_auth (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getPreset_sub (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_alphabetical_hint (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_catalog_metadata_count_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_catalog_single_choice_hint (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_current_rating_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_fallback_all_disabled (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_fallback_chain_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_fallback_drag_hint (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_fallback_hint (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_fallback_limit_warning (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_filtering_and_censorship (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_info (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_mirrors_auto_active_badge (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_mirrors_auto_active_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_mirrors_auto_select_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_mirrors_auto_select_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_mirrors_available_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_mirrors_check_availability (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_mirrors_choose_or_enter (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_mirrors_custom_url_label (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_mirrors_latency_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_mirrors_manual_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_mirrors_official_badge (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_mirrors_offline_status (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_mirrors_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_mode_api (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_mode_api_builtin (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_mode_api_custom (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_mode_api_only (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_mode_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_mode_scraping (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_mode_scraping_only (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_mode_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_no_settings (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_rating_g_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_rating_pg13_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_rating_r17_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_rating_r_plus_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_security_warning (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_security_warning_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_selftest_btn_default (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_selftest_btn_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_selftest_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_selftest_error (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_selftest_running (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_selftest_success_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_selftest_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_settings_info_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_settings_login_label (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_settings_no_custom_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_settings_not_found (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_settings_open_website (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_settings_params_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_settings_password_label (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_settings_password_toggle (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_settings_title_format (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_show_hentai_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_show_hentai_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_tab_balancers (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_tab_catalog (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_tab_empty_balancers (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_tab_empty_catalog (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_tab_empty_media (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_tab_empty_posters (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_tab_empty_streaming (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_tab_empty_subtitles (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_tab_empty_sync (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_tab_empty_timecodes (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_tab_empty_torrents (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_tab_general (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_tab_media (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_tab_posters (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_tab_streaming (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_tab_subtitles (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_tab_sync (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_tab_timecodes (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProvider_tab_torrents (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProviders_badge_catalog (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProviders_badge_import (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProviders_badge_media (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProviders_badge_posters (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProviders_badge_subtitles (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProviders_badge_timecodes (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProviders_badge_torrents (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProviders_badge_tracker (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProviders_delete (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProviders_install_direct_link (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProviders_install_direct_link_full (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProviders_installed_empty_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProviders_installed_empty_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProviders_installed_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProviders_open_store (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProviders_unavailable_installed_title (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
-	public static final fun getProviders_uninstall_confirm_desc (Lzenith/core/ui/generated/resources/Res$string;)Lorg/jetbrains/compose/resources/StringResource;
 }
 
