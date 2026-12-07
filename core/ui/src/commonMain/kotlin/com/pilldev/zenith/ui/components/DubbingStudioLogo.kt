@@ -210,6 +210,7 @@ public fun StudioAvatar(
                     model = studio.logoFilePath,
                     contentDescription = studio.name,
                     contentScale = ContentScale.Fit,
+                    colorFilter = ColorFilter.tint(contentColor),
                     modifier = Modifier
                         .size(size * 0.68f)
                         .padding(1.dp),

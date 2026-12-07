@@ -383,6 +383,9 @@ private fun TranslationGroupRow(
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                         color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false),
                     )
                     TypeBadge(group.type)
                 }
@@ -480,6 +483,8 @@ private fun TypeBadge(type: TranslationType) {
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.Medium,
             color = contentColor,
+            maxLines = 1,
+            softWrap = false,
         )
     }
 }
