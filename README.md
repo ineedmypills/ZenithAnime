@@ -84,12 +84,6 @@ Additional architecture specifications live in [`docs/`](docs/):
 - JDK 21
 - Android SDK (for `:app` builds)
 - `libmpv` installed on the host system (for Desktop playback)
-- [`ZenithAnimeSDK`](https://github.com/ineedmypills/ZenithAnimeSDK) published to Maven Local:
-
-```bash
-git clone https://github.com/ineedmypills/ZenithAnimeSDK.git
-cd ZenithAnimeSDK && ./gradlew publishToMavenLocal
-```
 
 ### Commands
 

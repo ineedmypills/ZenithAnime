@@ -25,20 +25,20 @@ class ZpkPackagerTest {
         name = "Test Provider",
         version = "0.1.0",
         capabilities = setOf(ProviderCapability.MEDIA_SOURCE, ProviderCapability.CATALOG),
-        entry = PluginArtifactEntry(jvm = "provider.jar", android = "provider.dex"),
-        entryClass = "org.example.TestProvider",
+        entry = PluginArtifactEntry(js = "index.js"),
+        entrypoint = "index.js",
         settings = "settings.json",
         icon = "icon.png",
     )
 
     @Test
     fun pack_withoutSigningMaterial_createsInstallableUnsignedPackage() {
-        val jarBytes = "provider bytecode".encodeToByteArray()
+        val jsBytes = "globalThis.__zenith_provider = {};".encodeToByteArray()
         val settingsJson = """{"enable_cache": true}"""
         val packageBytes = packager
             .pack(
                 manifest = sampleManifest,
-                jarBytes = jarBytes,
+                jsBytes = jsBytes,
                 settingsJson = settingsJson,
             ).getOrNull() ?: error("Unsigned package creation failed")
 
@@ -57,9 +57,28 @@ class ZpkPackagerTest {
             ?: error("Unsigned package parsing failed")
 
         assertEquals(sampleManifest.id, parsed.manifest.id)
-        assertEquals("provider.jar", parsed.binaryName)
-        assertArrayEquals(jarBytes, parsed.binaryBytes)
+        assertEquals("index.js", parsed.binaryName)
+        assertArrayEquals(jsBytes, parsed.binaryBytes)
         assertEquals(settingsJson, parsed.rawSettingsJson)
+    }
+
+    @Test
+    fun parse_portablePackageWithForbiddenJar_returnsSecurityError() {
+        val packageBytes = packager
+            .pack(
+                manifest = sampleManifest,
+                jarBytes = "jar bytecode".encodeToByteArray(),
+                jsBytes = "globalThis.__zenith_provider = {};".encodeToByteArray(),
+            ).getOrNull() ?: error("Package creation failed")
+        val packageFile = File.createTempFile("forbidden_jar", ".zpk").apply {
+            writeBytes(packageBytes)
+            deleteOnExit()
+        }
+
+        val result = parser.parse(packageFile.absolutePath.toPath())
+
+        assertTrue(result is Either.Left)
+        assertTrue((result as Either.Left).value is DomainError.Security)
     }
 
     @Test
@@ -104,7 +123,7 @@ class ZpkPackagerTest {
             }
             """.trimIndent()
         val packageBytes = packager
-            .pack(manifest = sampleManifest, jarBytes = byteArrayOf(1), settingsJson = settingsJson)
+            .pack(manifest = sampleManifest, jsBytes = "1;".encodeToByteArray(), settingsJson = settingsJson)
             .getOrNull() ?: error("Package creation failed")
         val packageFile = File.createTempFile("settings_schema", ".zpk").apply {
             writeBytes(packageBytes)
@@ -134,7 +153,7 @@ class ZpkPackagerTest {
         val packageBytes = packager
             .pack(
                 manifest = sampleManifest,
-                jarBytes = byteArrayOf(1),
+                jsBytes = "1;".encodeToByteArray(),
                 settingsJson = """[{"type":"text","key":"invalid key"}]""",
             ).getOrNull() ?: error("Package creation failed")
         val packageFile = File.createTempFile("invalid_settings_schema", ".zpk").apply {
@@ -163,15 +182,15 @@ class ZpkPackagerTest {
             mkdir()
             deleteOnExit()
         }
-        val jarFile = File(tempDir, "provider.jar").apply {
-            writeBytes("jar data".encodeToByteArray())
+        val jsFile = File(tempDir, "index.js").apply {
+            writeBytes("globalThis.__zenith_provider = {};".encodeToByteArray())
         }
         val outputFile = File(tempDir, "provider.zpk")
 
         val result = packager.packToFile(
             outputPath = outputFile.absolutePath.toPath(),
             manifest = sampleManifest,
-            jarPath = jarFile.absolutePath.toPath(),
+            jsPath = jsFile.absolutePath.toPath(),
         )
 
         assertTrue(result is Either.Right)
@@ -184,8 +203,8 @@ class ZpkPackagerTest {
         val packageBytes = packager
             .pack(
                 manifest = sampleManifest,
-                jarBytes = byteArrayOf(1),
-                settingsJson = "x".repeat(2 * 1024 * 1024 + 1),
+                jsBytes = "1;".encodeToByteArray(),
+                settingsJson = "x".repeat(256 * 1024 + 1),
             ).getOrNull() ?: error("Package creation failed")
         val packageFile = File.createTempFile("oversized_settings", ".zpk").apply {
             writeBytes(packageBytes)

@@ -86,7 +86,7 @@ kotlin {
         commonMain {
             kotlin.srcDir(generateSecrets.flatMap { it.outputDir })
             dependencies {
-                implementation(libs.zenith.provider.sdk)
+                implementation(project(path = ":core:provider-contract"))
                 implementation(project(path = ":core:domain"))
                 implementation(project(path = ":core:di"))
                 implementation(libs.kotlinx.coroutines.core)

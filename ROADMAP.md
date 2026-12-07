@@ -8,7 +8,7 @@ This document tracks the current implementation status and planned work for Zeni
 
 ### Media Engine & Player
 - [x] **MPV Core**: Hardware-accelerated playback via `libmpv` (`mpv-android` JNI on Android, `libmpv` JNA + Skiko OpenGL FBO / software buffer fallback on Desktop).
-- [x] **Real-Time GPU Shaders**: 54 shared GLSL shaders including ArtCNN (C4F32/C4F16), Anime4K (CNN/GAN), AMD FidelityFX CAS, RAVU Lite, and KrigBilateral (4:2:0 to 4:4:4).
+- [x] **Real-Time GPU Shaders**: 61 shared GLSL shaders including ArtCNN (C4F32/C4F16), Anime4K (CNN/GAN), Anime4K-Ultra (FSR + modified Anime4K), AMD FidelityFX CAS, RAVU Lite, and KrigBilateral (4:2:0 to 4:4:4).
 - [x] **Post-Processing**: Debanding, 3D CGI anti-aliasing, and audio volume normalization.
 - [x] **Frame Interpolation (MEMC)**: MPV Temporal, MVTools Optical Flow, and AI RIFE via VapourSynth on Desktop.
 - [x] **Timecode Skip**: Opening and ending skip support via timecode plugins.
@@ -41,7 +41,7 @@ This document tracks the current implementation status and planned work for Zeni
 ## Upcoming Priorities
 
 ### 1. Offline Video Pre-Upscaling & Export
-- Background worker pipeline for applying configured GLSL super-resolution shaders to downloaded/cached episodes.
+- Background worker pipeline for applying configured GLSL super-resolution shaders to downloaded/cached episodes (architecture spec: [docs/offline-pre-upscaling.md](docs/offline-pre-upscaling.md), adapted from `Anime4K-Batch`'s `ffmpeg` + `vf_libplacebo` + Vulkan pipeline on Desktop and offscreen GPU + `MediaCodec` on Android).
 - Storage budget controls and export to user-accessible media directories.
 
 ### 2. Android Hardware Acceleration & AI Video

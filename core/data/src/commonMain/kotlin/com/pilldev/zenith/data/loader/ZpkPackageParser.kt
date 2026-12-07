@@ -6,7 +6,9 @@ import arrow.core.raise.ensure
 import arrow.core.raise.ensureNotNull
 import co.touchlab.kermit.Logger
 import com.pilldev.zenith.domain.model.DomainError
+import com.pilldev.zenith.provider.model.PACKAGE_FORMAT
 import com.pilldev.zenith.provider.model.PluginManifest
+import com.pilldev.zenith.provider.model.ZpkPackageEnvelope
 import kotlinx.serialization.json.Json
 import okio.Buffer
 import okio.FileSystem
@@ -15,13 +17,13 @@ import okio.Path.Companion.toPath
 import okio.openZip
 import okio.use
 
-private const val MAX_PACKAGE_BYTES = 256L * 1024 * 1024
-private const val MAX_MANIFEST_BYTES = 1024L * 1024
-private const val MAX_EXECUTABLE_BYTES = 128L * 1024 * 1024
-private const val MAX_SETTINGS_BYTES = 2L * 1024 * 1024
-private const val MAX_ICON_BYTES = 8L * 1024 * 1024
-private const val MAX_RESOURCE_BYTES = 8L * 1024 * 1024
-private const val MAX_PACKAGE_ENTRIES = 64
+private const val MAX_PACKAGE_BYTES = ZpkPackageEnvelope.MAX_TOTAL_UNCOMPRESSED_BYTES
+private const val MAX_MANIFEST_BYTES = ZpkPackageEnvelope.MAX_MANIFEST_BYTES
+private const val MAX_EXECUTABLE_BYTES = ZpkPackageEnvelope.MAX_ENTRYPOINT_BYTES
+private const val MAX_SETTINGS_BYTES = ZpkPackageEnvelope.MAX_SETTINGS_BYTES
+private const val MAX_ICON_BYTES = ZpkPackageEnvelope.MAX_ICON_BYTES
+private const val MAX_RESOURCE_BYTES = ZpkPackageEnvelope.MAX_RESOURCE_BYTES
+private const val MAX_PACKAGE_ENTRIES = ZpkPackageEnvelope.MAX_ENTRY_COUNT
 
 public data class ZpkPackage(
     val manifest: PluginManifest,
@@ -202,6 +204,21 @@ public class ZpkPackageParser(
                     packageEntries[relName] = bytes
                 }
             }
+            if (manifest.packageFormat == PACKAGE_FORMAT) {
+                val allEntrySizes = buildMap {
+                    put("manifest.json", manifestBytes.size.toLong())
+                    packageEntries.forEach { (name, bytes) -> put(name, bytes.size.toLong()) }
+                }
+                val envelopeResult = ZpkPackageEnvelope.validateEnvelope(manifest, allEntrySizes)
+                if (envelopeResult is ZpkPackageEnvelope.ValidationResult.Invalid) {
+                    raise(
+                        DomainError.Security(
+                            "Invalid portable package envelope for ${manifest.id.value}: ${envelopeResult.errors.joinToString("; ")}",
+                        ),
+                    )
+                }
+            }
+
             val executableArtifacts = packageEntries.filterKeys { name ->
                 name.lowercase().let {
                     it.endsWith(".jar") || it.endsWith(".dex") || it.endsWith(".apk") || it.endsWith(".js")

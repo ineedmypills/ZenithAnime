@@ -7032,7 +7032,8 @@ if (typeof globalThis !== "undefined") {
       const opType = (op.kind ?? op.type ?? op.operation ?? "").replace(/^.*[.$]/, "");
       const provider = globalThis.__zenith_provider;
       const importer = globalThis.__zenith_bookmark_importer;
-      const context = new ProviderContext(op.providerId ?? "quickjs-provider", op.settings ?? {});
+      const providerId = globalThis.__zenith_provider_id ?? op.providerId ?? "quickjs-provider";
+      const context = new ProviderContext(providerId, op.settings ?? {});
       let resultValue = null;
       switch (opType) {
         case "Test": {
@@ -7175,6 +7176,19 @@ if (typeof globalThis !== "undefined") {
             kind: "CatalogFilterList",
             type: "CatalogFilterList",
             groups: filterGroups
+          };
+          break;
+        }
+        case "CatalogContentPolicy": {
+          const policy = provider?.getContentPolicy ? await provider.getContentPolicy(context) : {
+            supportsAgeRating: false,
+            ratingTiers: [],
+            supportsAdultToggle: false
+          };
+          resultValue = {
+            kind: "CatalogContentPolicy",
+            type: "CatalogContentPolicy",
+            ...policy
           };
           break;
         }
@@ -7473,7 +7487,8 @@ if (typeof globalThis !== "undefined") {
           if (!importer?.readBookmarks) {
             throw new Error("Bookmark importer readBookmarks not implemented");
           }
-          const source = new MemoryBookmarkSource(op.lines ?? op.sampleLines ?? []);
+          const lines = Array.isArray(op.lines) ? op.lines : Array.isArray(op.sampleLines) ? op.sampleLines : typeof op.content === "string" ? op.content.split(/\r?\n/) : [];
+          const source = new MemoryBookmarkSource(lines);
           const importCtx = {
             bookmark: (c) => c,
             logger: context.logger
@@ -7490,7 +7505,7 @@ if (typeof globalThis !== "undefined") {
           resultValue = {
             kind: "ImportData",
             type: "ImportData",
-            result: { sourceName: op.providerId ?? "importer", entries }
+            result: { sourceName: providerId, entries }
           };
           break;
         }

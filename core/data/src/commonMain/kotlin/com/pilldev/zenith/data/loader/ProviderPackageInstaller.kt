@@ -82,6 +82,12 @@ internal class ProviderPackageInstaller(
             }
             return emptyList()
         }
+        if (!parsed.binaryName.endsWith(".js", ignoreCase = true)) {
+            logger.w {
+                "Skipping provider ${parsed.manifest.id.value}: unsupported non-JS entrypoint '${parsed.binaryName}'"
+            }
+            return emptyList()
+        }
         val binaryFile = extensionsDir / "${parsed.manifest.id.value}_extracted_${parsed.binaryName}"
         if (!packageFiles.writeBinaryIfDifferent(binaryFile, parsed.binaryBytes)) {
             logger.e { "Failed to write extracted binary for $zpkPath" }
@@ -170,6 +176,15 @@ internal class ProviderPackageInstaller(
             return error.left()
         }
 
+        if (!zpk.binaryName.endsWith(".js", ignoreCase = true)) {
+            runCatching { fileSystem.delete(tempZpk) }
+            val error = DomainError.Security(
+                "Unsupported non-JS provider entrypoint '${zpk.binaryName}' for ${zpk.manifest.id.value}",
+            )
+            logger.w { error.message }
+            return error.left()
+        }
+
         if (expectedProviderId != null && zpk.manifest.id != expectedProviderId) {
             runCatching { fileSystem.delete(tempZpk) }
             val error = DomainError.Security(
@@ -188,6 +203,7 @@ internal class ProviderPackageInstaller(
         }
 
         val localIcon = packageFiles.saveIcon(extensionsDir, zpk.manifest.id, zpk.iconBytes)
+        packageFiles.saveAssets(extensionsDir, zpk.manifest.id, zpk.packageEntries)
         val manifest = localIcon?.let { zpk.manifest.copy(icon = it) } ?: zpk.manifest
         val provider = try {
             createProvider(manifest, zpk.binaryBytes)

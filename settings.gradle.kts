@@ -19,7 +19,6 @@ plugins {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
-        mavenLocal()
         google()
         maven { url = uri("https://repo1.maven.org/maven2/") }
         maven {
@@ -34,6 +33,7 @@ dependencyResolutionManagement {
 rootProject.name = "Zenith"
 include(":app")
 include(":core:di")
+include(":core:provider-contract")
 include(":core:domain")
 include(":core:data")
 include(":core:ui")

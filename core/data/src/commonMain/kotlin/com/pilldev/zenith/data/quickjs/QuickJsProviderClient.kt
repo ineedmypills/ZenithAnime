@@ -113,12 +113,47 @@ public class QuickJsProviderClient(
     }
 
     override suspend fun importBackup(data: ByteArray): ProviderWorkerResult {
-        val blob = ProviderWorkerBlob(
-            transferId = "import-${data.size}",
-            sizeBytes = data.size.toLong(),
-            sha256 = data.toByteString().sha256().hex(),
-        )
-        return invoke(ProviderWorkerOperation.ImportBackup(input = blob))
+        if (data.size > MAX_IMPORT_BACKUP_BYTES) {
+            return ProviderWorkerResult.Failed(
+                code = ProviderWorkerFailureCode.RESOURCE_LIMIT,
+                message = "Import backup exceeds ${MAX_IMPORT_BACKUP_BYTES}-byte limit",
+            )
+        }
+        val content = data.decodeToString()
+        val opJson = buildJsonObject {
+            put("type", JsonPrimitive("ImportBackup"))
+            put("providerId", JsonPrimitive(manifest.id.value))
+            put("content", JsonPrimitive(content))
+            put(
+                "input",
+                buildJsonObject {
+                    put("transferId", JsonPrimitive("import-${data.size}"))
+                    put("sizeBytes", JsonPrimitive(data.size.toLong()))
+                    put("sha256", JsonPrimitive(data.toByteString().sha256().hex()))
+                },
+            )
+        }.toString()
+        val key = manifest.id.value
+        return try {
+            pool.withRuntime(key) { lease ->
+                ensureInitialized(lease)
+                dispatchRawOperation(lease, opJson)
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: QuickJsInterruptedException) {
+            logger.w(e) { "Provider importBackup interrupted / timed out" }
+            ProviderWorkerResult.Failed(
+                code = ProviderWorkerFailureCode.PROVIDER_FAILURE,
+                message = "Provider execution timed out: ${e.message}",
+            )
+        } catch (e: Throwable) {
+            logger.e(e) { "Unexpected provider importBackup failure" }
+            ProviderWorkerResult.Failed(
+                code = ProviderWorkerFailureCode.PROVIDER_FAILURE,
+                message = "Unexpected provider failure: ${e.message}",
+            )
+        }
     }
 
     override suspend fun dispose() {
@@ -143,7 +178,8 @@ public class QuickJsProviderClient(
             }
             if (!isInitialized) {
                 setupHostBindings(qjs)
-                qjs.evaluate<Any?>("globalThis.__zenith_host_locale = '$defaultLocale';")
+                qjs.evaluate<Any?>("globalThis.__zenith_provider_id = ${json.encodeToString(manifest.id.value)};")
+                qjs.evaluate<Any?>("globalThis.__zenith_host_locale = ${json.encodeToString(defaultLocale)};")
                 qjs.evaluate<Any?>(code = jsCode, filename = "${manifest.id.value}.bundle.js")
                 queryImporterMetadata(qjs)
             }
@@ -328,12 +364,18 @@ public class QuickJsProviderClient(
         lease: QuickJsRuntimeLease,
         operation: ProviderWorkerOperation,
     ): ProviderWorkerResult {
+        val opJson = json.encodeToString(ProviderWorkerOperation.serializer(), operation)
+        return dispatchRawOperation(lease, opJson)
+    }
+
+    private suspend fun dispatchRawOperation(
+        lease: QuickJsRuntimeLease,
+        opJson: String,
+    ): ProviderWorkerResult {
         val deferred = CompletableDeferred<String>()
         val callbackId = "${Clock.System.now().toEpochMilliseconds()}_${Random.nextInt(100000, 999999)}"
         val onResultName = "__zenith_res_$callbackId"
         val onErrorName = "__zenith_err_$callbackId"
-
-        val opJson = json.encodeToString(ProviderWorkerOperation.serializer(), operation)
 
         lease.runConfined { qjs ->
             qjs.function(onResultName) { args -> deferred.complete(args.firstOrNull()?.toString().orEmpty()) }
@@ -364,6 +406,8 @@ public class QuickJsProviderClient(
     }
 
     public companion object {
+        private const val MAX_IMPORT_BACKUP_BYTES: Int = 16 * 1024 * 1024
+
         private fun extractInitialExtensions(
             code: String,
             hasImport: Boolean

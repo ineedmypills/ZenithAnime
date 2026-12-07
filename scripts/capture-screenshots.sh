@@ -50,7 +50,7 @@ Usage: $(basename "$0") [options]
 Options:
   --out <dir>       Output directory (default: build/screenshots)
   --screens <csv>   Comma-separated screens: home,search,bookmarks,details,settings,onboarding,player_controls,player_episodes
-  --themes <csv>    Comma-separated themes: zenith,expressive-dark,expressive-amoled,expressive-light,standard-dark,standard-light
+  --themes <csv>    Comma-separated themes: zenith-dark,zenith-amoled,zenith-light,expressive-dark,expressive-amoled,expressive-light,standard-dark,standard-light
   --devices <csv>   Comma-separated devices: phone,foldable,tablet,desktop
   --locales <csv>   Comma-separated locales: en,ru (optional; nests output under <locale>/<theme>/<device>/<screen>.png)
   --minify          Render simplified, anonymized screenshots (mock titles + softened details)

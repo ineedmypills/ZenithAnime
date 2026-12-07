@@ -17,7 +17,7 @@ plugins {
 spotless {
     kotlin {
         target("**/*.kt")
-        targetExclude("**/build/**", ".gradle/**", "**/generated/**", "_provider-sdk/**", "**/_provider-sdk/**", "_sdk/**", "**/_sdk/**")
+        targetExclude("**/build/**", ".gradle/**", "**/generated/**")
         ktlint(libs.versions.ktlint.get()).editorConfigOverride(
             mapOf(
                 "ktlint_code_style" to "ktlint_official",
@@ -39,26 +39,26 @@ spotless {
     }
     kotlinGradle {
         target("*.gradle.kts", "build-logic/**/*.gradle.kts")
-        targetExclude("**/build/**", ".gradle/**", "_provider-sdk/**", "**/_provider-sdk/**", "_sdk/**", "**/_sdk/**")
+        targetExclude("**/build/**", ".gradle/**")
         ktlint()
         trimTrailingWhitespace()
         endWithNewline()
     }
     format("markdown") {
         target("**/*.md")
-        targetExclude(".gradle/**", "**/build/**", "_provider-sdk/**", "**/_provider-sdk/**", "_sdk/**", "**/_sdk/**")
+        targetExclude(".gradle/**", "**/build/**")
         trimTrailingWhitespace()
         endWithNewline()
     }
     format("json") {
         target("**/*.json")
-        targetExclude(".gradle/**", "**/build/**", "**/assets/**", "_provider-sdk/**", "**/_provider-sdk/**", "_sdk/**", "**/_sdk/**")
+        targetExclude(".gradle/**", "**/build/**", "**/assets/**")
         trimTrailingWhitespace()
         endWithNewline()
     }
     format("yaml") {
         target("**/*.yml", "**/*.yaml")
-        targetExclude(".gradle/**", "**/build/**", "_provider-sdk/**", "**/_provider-sdk/**", "_sdk/**", "**/_sdk/**")
+        targetExclude(".gradle/**", "**/build/**")
         trimTrailingWhitespace()
         endWithNewline()
     }

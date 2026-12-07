@@ -84,12 +84,6 @@
 - JDK 21
 - Android SDK (для сборки `:app`)
 - Установленный `libmpv` в системе (для воспроизведения на Desktop)
-- Опубликованный в Maven Local [`ZenithAnimeSDK`](https://github.com/ineedmypills/ZenithAnimeSDK):
-
-```bash
-git clone https://github.com/ineedmypills/ZenithAnimeSDK.git
-cd ZenithAnimeSDK && ./gradlew publishToMavenLocal
-```
 
 ### Основные команды
 

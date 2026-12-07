@@ -7,20 +7,11 @@ Zenith.App is a **Kotlin Multiplatform (KMP)** application targeting **Android**
 - **Reliability and Maintainability**: Development prioritizes architectural clarity, reliability, and long-term maintainability over short-term workarounds.
 - **Standard Library & Ecosystem Reuse**: Use established, maintained libraries and platform tooling across every layer (networking, serialization, UI components, concurrency, media playback, image decoding, collections) rather than writing custom wrappers or reimplementing standard functionality.
 
-### 1.1 Repository Ownership & Provider SDK
+### 1.1 Repository Ownership & Provider Contract
 
-The canonical provider SDK and testkit sources live in the separate `ineedmypills/ZenithAnimeSDK` repository. `Zenith.App`, `zenith-providers`, and `template/` consume Maven artifacts; the application must not contain copied SDK source modules. During development, CI checks out the SDK repository and publishes its artifacts to Maven Local before building.
+Host-side Kotlin provider contracts, DTOs, and worker IPC protocol models live directly in this repository in `:core:provider-contract` (`com.pilldev.zenith.provider.*`), so `ZenithAnime` builds standalone without Gradle `mavenLocal()` or external Kotlin SDK publishing.
 
-The SDK Maven artifact and provider contract identifier are both `0.1.0` during pre-release development. These are internal, unpublished versions; breaking changes do not require a major version bump. The contract identifier is checked by the host before class loading.
-
-For local development, publish the SDK before building this repository:
-
-```bash
-cd ../ZenithAnimeSDK
-./gradlew publishToMavenLocal
-cd ../Zenith.App
-./gradlew check
-```
+Third-party provider authors build portable TypeScript/QuickJS plugins against the separate `ineedmypills/ZenithAnimeSDK` repository (`sdk-ts/`, `template/`, `docs/`, `fixtures/`). Wire-format compatibility between the host Kotlin DTOs and the TypeScript SDK is verified via golden serialization tests in `:core:provider-contract`.
 
 The system is designed around strict Clean Architecture, unidirectional data flow (MVIKotlin), and hierarchical navigation (Decompose).
 
