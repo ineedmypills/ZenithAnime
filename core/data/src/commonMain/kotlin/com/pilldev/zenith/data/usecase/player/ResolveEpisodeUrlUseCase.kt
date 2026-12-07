@@ -107,6 +107,8 @@ public class DefaultResolveEpisodeUrlUseCase(
                         }
                         val bestStream = sortedStreams.first()
                         val isDirect = bestStream.isHls ||
+                            bestStream.format?.lowercase() in setOf("mp4", "hls", "dash", "webm", "mkv") ||
+                            bestStream.session != null ||
                             bestStream.url.contains(".m3u8") ||
                             bestStream.url.contains(".mp4") ||
                             bestStream.url.contains(".mpd") ||
