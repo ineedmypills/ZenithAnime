@@ -127,4 +127,68 @@ class InterpolationAvailabilityValidatorTest {
         assertTrue(fullyAvailable.isAvailable)
         assertNull(fullyAvailable.reason)
     }
+
+    @Test
+    fun desktop_vapourSynthBlocksDirectHardwareDecoders() {
+        val directDecoders = listOf("auto", "auto-safe", "vaapi", "nvdec", "d3d11va", "vulkan")
+        val vsInstalled = VapourSynthStatus(isVapourSynthInstalled = true, isMvToolsFound = true, isRifePluginFound = true)
+
+        for (decoder in directDecoders) {
+            val mv = InterpolationAvailabilityValidator.checkEngine(
+                engine = InterpolationEngine.MOTION_OPTICAL_FLOW,
+                decoderType = decoder,
+                isMobile = false,
+                vsStatus = vsInstalled,
+            )
+            assertFalse(mv.isAvailable, "MVTools should be blocked for direct decoder $decoder")
+            assertEquals(InterpolationUnavailabilityReason.DIRECT_HWDEC_INCOMPATIBLE_WITH_VAPOURSYNTH, mv.reason)
+            assertEquals(InterpolationConflictResolution.SWITCH_TO_HW_COPY, mv.resolution)
+        }
+
+        val swAllowed = InterpolationAvailabilityValidator.checkEngine(
+            engine = InterpolationEngine.MOTION_OPTICAL_FLOW,
+            decoderType = "no",
+            isMobile = false,
+            vsStatus = vsInstalled,
+        )
+        assertTrue(swAllowed.isAvailable)
+    }
+
+    @Test
+    fun desktop_mpvTemporalBlockedOnSoftwareAndLibmpvVo() {
+        val swResult = InterpolationAvailabilityValidator.checkEngine(
+            engine = InterpolationEngine.MPV_TEMPORAL,
+            decoderType = "auto-copy",
+            isMobile = false,
+            vsStatus = VapourSynthStatus(),
+            isSoftwareRenderTier = true,
+        )
+        assertFalse(swResult.isAvailable)
+        assertEquals(InterpolationUnavailabilityReason.SOFTWARE_RENDERER_ACTIVE, swResult.reason)
+
+        val libmpvResult = InterpolationAvailabilityValidator.checkEngine(
+            engine = InterpolationEngine.MPV_TEMPORAL,
+            decoderType = "auto-copy",
+            isMobile = false,
+            vsStatus = VapourSynthStatus(),
+            activeVo = "libmpv",
+        )
+        assertFalse(libmpvResult.isAvailable)
+        assertEquals(InterpolationUnavailabilityReason.LIBMPV_NO_DISPLAY_SYNC, libmpvResult.reason)
+    }
+
+    @Test
+    fun desktop_rifeRequiresVulkanHardwareSupport() {
+        val vsInstalled = VapourSynthStatus(isVapourSynthInstalled = true, isRifePluginFound = true)
+
+        val noVulkan = InterpolationAvailabilityValidator.checkEngine(
+            engine = InterpolationEngine.AI_RIFE,
+            decoderType = "auto-copy",
+            isMobile = false,
+            vsStatus = vsInstalled,
+            isVulkanHardwareSupported = false,
+        )
+        assertFalse(noVulkan.isAvailable)
+        assertEquals(InterpolationUnavailabilityReason.VULKAN_HARDWARE_UNSUPPORTED, noVulkan.reason)
+    }
 }

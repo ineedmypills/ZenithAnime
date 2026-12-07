@@ -25,11 +25,9 @@ class ShaderAvailabilityValidatorTest {
     fun nonOffEngines_areUnavailableOnMediaCodec() {
         val nonOffEngines = listOf(
             EnhancerEngine.ANIME4K,
+            EnhancerEngine.ANIME4K_ULTRA,
             EnhancerEngine.ART_CNN,
-            EnhancerEngine.GAN,
             EnhancerEngine.RAVU,
-            EnhancerEngine.CGI_3D,
-            EnhancerEngine.AMD_CAS,
         )
 
         for (engine in nonOffEngines) {
@@ -212,5 +210,79 @@ class ShaderAvailabilityValidatorTest {
             isVulkanHardwareSupported = true,
         )
         assertFalse(artCnnOnlyWithoutVulkan.isAvailable)
+    }
+
+    @Test
+    fun vulkanWithoutGpuNextOnMobile_isBlockedWithClearResolution() {
+        val backend = ShaderAvailabilityValidator.checkRenderBackend(
+            useGpuNext = false,
+            useVulkan = true,
+            isVulkanHardwareSupported = true,
+            isMobile = true,
+        )
+        assertFalse(backend.isAvailable)
+        assertEquals(ShaderUnavailabilityReason.VULKAN_REQUIRES_GPU_NEXT, backend.reason)
+        assertEquals(ShaderConflictResolution.ENABLE_GPU_NEXT, backend.resolution)
+
+        val engine = ShaderAvailabilityValidator.checkEngine(
+            engine = EnhancerEngine.ANIME4K,
+            decoderType = "mediacodec-copy",
+            useGpuNext = false,
+            useVulkan = true,
+            isVulkanHardwareSupported = true,
+            isMobile = true,
+        )
+        assertFalse(engine.isAvailable)
+        assertEquals(ShaderUnavailabilityReason.VULKAN_REQUIRES_GPU_NEXT, engine.reason)
+        assertEquals(ShaderConflictResolution.ENABLE_GPU_NEXT, engine.resolution)
+    }
+
+    @Test
+    fun softwareRenderTier_blocksAllShaders() {
+        val result = ShaderAvailabilityValidator.checkPipeline(
+            shaders = listOf("Anime4K_Restore_CNN_M"),
+            decoderType = "auto",
+            useGpuNext = true,
+            useVulkan = true,
+            isVulkanHardwareSupported = true,
+            isMobile = false,
+            isSoftwareRenderTier = true,
+        )
+        assertFalse(result.isAvailable)
+        assertEquals(ShaderUnavailabilityReason.SOFTWARE_RENDERER_ACTIVE, result.reason)
+        assertEquals(ShaderConflictResolution.CHECK_GPU_DRIVERS, result.resolution)
+    }
+
+    @Test
+    fun highResolutionVideoOnMobile_blocksShaderPipeline() {
+        val result1440p = ShaderAvailabilityValidator.checkPipeline(
+            shaders = listOf("Anime4K_Restore_CNN_M"),
+            decoderType = "mediacodec-copy",
+            useGpuNext = true,
+            useVulkan = true,
+            isVulkanHardwareSupported = true,
+            isMobile = true,
+            videoWidth = 2560,
+            videoHeight = 1440,
+        )
+        assertFalse(result1440p.isAvailable)
+        assertEquals(ShaderUnavailabilityReason.VIDEO_RESOLUTION_TOO_HIGH_MOBILE, result1440p.reason)
+        assertEquals(ShaderConflictResolution.LOWER_VIDEO_RESOLUTION, result1440p.resolution)
+    }
+
+    @Test
+    fun artCnnOnMobile_requiresActiveVoGpuNext() {
+        val result = ShaderAvailabilityValidator.checkEngine(
+            engine = EnhancerEngine.ART_CNN,
+            decoderType = "mediacodec-copy",
+            useGpuNext = true,
+            useVulkan = true,
+            isVulkanHardwareSupported = true,
+            isMobile = true,
+            activeVo = "gpu",
+        )
+        assertFalse(result.isAvailable)
+        assertEquals(ShaderUnavailabilityReason.BACKEND_RESTART_REQUIRED, result.reason)
+        assertEquals(ShaderConflictResolution.RESTART_PLAYER, result.resolution)
     }
 }

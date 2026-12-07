@@ -77,7 +77,7 @@ public enum class RifeModel(
     RIFE_ANIME("rife_anime"),
     RIFE_V4_6("rife_v4_6"),
     RIFE_LITE("rife_lite"),
-    CUSTOM_VPY("custom_vpy");
+    ;
 
     public companion object {
         public fun fromRawId(rawId: String): RifeModel = entries.find { it.rawId == rawId } ?: RIFE_ANIME
