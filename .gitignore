@@ -20,3 +20,5 @@ __pycache__/
 *.pyc
 scratch/
 
+
+hs_err_pid*.log
