@@ -33,12 +33,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
-import androidx.compose.material3.rememberBottomSheetState
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -129,7 +128,8 @@ public fun SearchScreen(
         }
     }
     val filtersSlot by component.filtersSlot.subscribeAsState()
-    val sheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden)
+    @Suppress("DEPRECATION")
+    val sheetState = rememberModalBottomSheetState()
     val widthSizeClass = LocalZenithWidthSizeClass.current
     val motion = MaterialTheme.zenithMotion
 
