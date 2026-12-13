@@ -262,7 +262,7 @@ class DownloadHttpEngineTest {
                         animeId = 404,
                         episodeNumber = 4,
                     )
-                }
+                }.let { }
 
             assertTrue(result.isFailure)
             assertFalse(FileSystem.SYSTEM.exists(destFile))
@@ -309,7 +309,7 @@ class DownloadHttpEngineTest {
                         animeId = 505,
                         episodeNumber = 5,
                     )
-                }
+                }.let { }
 
             assertTrue(result.isFailure)
             assertFalse(FileSystem.SYSTEM.exists(destFile))

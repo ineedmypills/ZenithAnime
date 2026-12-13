@@ -12,13 +12,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
@@ -52,6 +51,7 @@ import zenith.core.ui.generated.resources.interpolation_rife_scdetect_title
 import zenith.core.ui.generated.resources.interpolation_target_fps_2x
 import zenith.core.ui.generated.resources.interpolation_target_fps_60
 import zenith.core.ui.generated.resources.interpolation_target_fps_title
+import zenith.core.ui.generated.resources.interpolation_tscale_antiring_title
 import zenith.core.ui.generated.resources.interpolation_tscale_clamp_desc
 import zenith.core.ui.generated.resources.interpolation_tscale_clamp_title
 import zenith.core.ui.generated.resources.interpolation_tscale_title
@@ -67,13 +67,7 @@ internal fun MpvTemporalOptionsCard(
     onConfigChanged: (MpvTemporalConfig) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Card(
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-        ),
-        shape = MaterialTheme.shapes.medium,
-        modifier = modifier.fillMaxWidth(),
-    ) {
+    PlayerSheetCard(modifier = modifier) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
                 text = stringResource(Res.string.interpolation_tscale_title),
@@ -157,13 +151,7 @@ internal fun MvToolsOptionsCard(
     onConfigChanged: (MvToolsConfig) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Card(
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-        ),
-        shape = MaterialTheme.shapes.medium,
-        modifier = modifier.fillMaxWidth(),
-    ) {
+    PlayerSheetCard(modifier = modifier) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
                 text = stringResource(Res.string.interpolation_target_fps_title),
@@ -186,6 +174,7 @@ internal fun MvToolsOptionsCard(
                         selected = config.targetFps == fps,
                         onClick = { onConfigChanged(config.copy(targetFps = fps)) },
                         shape = shape,
+                        colors = playerSheetSegmentedColors(),
                         modifier = Modifier.zenithFocusRing(shape = shape, focusable = false),
                     ) {
                         Text(text = stringResource(labelRes), maxLines = 1, softWrap = false)
@@ -240,13 +229,7 @@ internal fun RifeOptionsCard(
     onConfigChanged: (RifeConfig) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Card(
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-        ),
-        shape = MaterialTheme.shapes.medium,
-        modifier = modifier.fillMaxWidth(),
-    ) {
+    PlayerSheetCard(modifier = modifier) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
                 text = stringResource(Res.string.interpolation_target_fps_title),
@@ -269,6 +252,7 @@ internal fun RifeOptionsCard(
                         selected = config.targetFps == fps,
                         onClick = { onConfigChanged(config.copy(targetFps = fps)) },
                         shape = shape,
+                        colors = playerSheetSegmentedColors(),
                         modifier = Modifier.zenithFocusRing(shape = shape, focusable = false),
                     ) {
                         Text(text = stringResource(labelRes), maxLines = 1, softWrap = false)
@@ -300,6 +284,7 @@ internal fun RifeOptionsCard(
                         selected = config.model == model,
                         onClick = { onConfigChanged(config.copy(model = model)) },
                         shape = shape,
+                        colors = playerSheetSegmentedColors(),
                         modifier = Modifier.zenithFocusRing(shape = shape, focusable = false),
                     ) {
                         Text(text = stringResource(labelRes), maxLines = 1, softWrap = false)

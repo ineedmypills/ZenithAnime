@@ -3,7 +3,7 @@ package com.pilldev.zenith.domain.model
 /**
  * Intelligent filter for ASS (Advanced SubStation Alpha) subtitle tracks.
  * Separates dialogue lines from screen signs, song lyrics, title cards, and visual typesetting,
- * generating a clean "Captions Only" (Только надписи) subtitle track.
+ * generating a clean "Captions Only" subtitle track.
  *
  * Designed for anime viewing with dubbing + signboards.
  */

@@ -66,12 +66,18 @@ import com.pilldev.zenith.ui.format.localizedSolution
 import com.pilldev.zenith.ui.theme.zenithMotion
 import org.jetbrains.compose.resources.stringResource
 import zenith.core.ui.generated.resources.Res
+import zenith.core.ui.generated.resources.enhancer_engine_3dcgi
+import zenith.core.ui.generated.resources.enhancer_engine_3dcgi_desc
 import zenith.core.ui.generated.resources.enhancer_engine_anime4k
 import zenith.core.ui.generated.resources.enhancer_engine_anime4k_desc
 import zenith.core.ui.generated.resources.enhancer_engine_anime4k_ultra
 import zenith.core.ui.generated.resources.enhancer_engine_anime4k_ultra_desc
 import zenith.core.ui.generated.resources.enhancer_engine_artcnn
 import zenith.core.ui.generated.resources.enhancer_engine_artcnn_desc
+import zenith.core.ui.generated.resources.enhancer_engine_cas
+import zenith.core.ui.generated.resources.enhancer_engine_cas_desc
+import zenith.core.ui.generated.resources.enhancer_engine_gan
+import zenith.core.ui.generated.resources.enhancer_engine_gan_desc
 import zenith.core.ui.generated.resources.enhancer_engine_off
 import zenith.core.ui.generated.resources.enhancer_engine_ravu
 import zenith.core.ui.generated.resources.enhancer_engine_ravu_desc
@@ -214,7 +220,7 @@ internal fun Anime4kSettingsSection(
                 )
             },
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-            headlineContent = {
+            content = {
                 Text(
                     text = stringResource(Res.string.settings_anime4k_active_title),
                 )
@@ -337,7 +343,7 @@ internal fun Anime4kSettingsSection(
                     }
                 },
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                headlineContent = {
+                content = {
                     Text(text = stringResource(Res.string.enhancer_engine_title))
                 },
             )

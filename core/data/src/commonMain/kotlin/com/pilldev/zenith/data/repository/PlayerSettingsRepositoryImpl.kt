@@ -80,7 +80,7 @@ public open class PlayerSettingsRepositoryImpl(
         applicationScope.launch(appDispatchers.io) {
             runCatching {
                 googleDriveManagerLazy().setPlayerSettingsRepository { this@PlayerSettingsRepositoryImpl }
-            }
+            }.let { }
         }
         checkVapourSynthEnvironment()
     }

@@ -107,7 +107,7 @@ internal fun ColorCorrectionSettingsSection(
             },
             supportingContent = { Text(selectedPresetEnum.descriptionRu) },
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-            headlineContent = {
+            content = {
                 Text(
                     text = stringResource(Res.string.settings_player_color_preset_format, currentColorPreset),
                 )
@@ -284,15 +284,21 @@ private fun ColorParamSlider(
             color = if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
+    val colorSliderState = remember(steps, valueRange) {
+        androidx.compose.material3.SliderState(
+            value = sliderVal.toFloat(),
+            steps = steps,
+            trackRange = valueRange,
+        )
+    }
+    colorSliderState.value = sliderVal.toFloat()
     Slider(
-        value = sliderVal.toFloat(),
+        state = colorSliderState,
         onValueChange = {
             val rounded = it.roundToInt()
             sliderVal = rounded
             onValueChanged(rounded)
         },
-        valueRange = valueRange,
-        steps = steps,
         enabled = enabled,
         modifier = Modifier.fillMaxWidth(),
     )

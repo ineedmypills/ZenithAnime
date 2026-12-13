@@ -60,7 +60,7 @@ public class MpvShaderLibrary(
                     ShaderPatcher.patch(name, content, strength) ?: content
                 }
             fileSystem.write(tmpFilePath) { writeUtf8(modifiedContent) }
-            runCatching { fileSystem.delete(appliedFilePath) }
+            runCatching { fileSystem.delete(appliedFilePath) }.let { }
             fileSystem.atomicMove(tmpFilePath, appliedFilePath)
             appliedFilePath.toString().replace('\\', '/')
         } catch (e: Exception) {

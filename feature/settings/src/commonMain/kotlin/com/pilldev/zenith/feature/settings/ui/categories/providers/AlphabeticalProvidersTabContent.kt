@@ -172,12 +172,7 @@ public fun AlphabeticalProvidersTabContent(
                 }
             }
 
-            Spacer(
-                modifier = Modifier.height(
-                    com.pilldev.zenith.ui.layout
-                        .zenithBottomContentPadding()
-                )
-            )
+            Spacer(modifier = Modifier.height(com.pilldev.zenith.ui.layout.zenithBottomContentPadding()))
         }
     }
 }

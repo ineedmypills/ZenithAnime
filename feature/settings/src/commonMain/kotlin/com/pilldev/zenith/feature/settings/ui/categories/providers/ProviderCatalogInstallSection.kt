@@ -10,9 +10,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import com.pilldev.zenith.ui.theme.zenithShapes
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -34,7 +36,6 @@ import com.pilldev.zenith.domain.model.ProviderSandboxState
 import com.pilldev.zenith.domain.repository.ProviderLoader
 import com.pilldev.zenith.provider.ZenithProvider
 import com.pilldev.zenith.provider.model.ProviderId
-import com.pilldev.zenith.ui.theme.zenithShapes
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import zenith.core.ui.generated.resources.Res

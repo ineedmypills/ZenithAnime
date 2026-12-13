@@ -46,7 +46,7 @@ public object DesktopAccentColorProber {
             if (awtColor is java.awt.Color) {
                 return Color(awtColor.red, awtColor.green, awtColor.blue)
             }
-        }
+        }.let { }
         val regOutput = runCommand(
             listOf("reg", "query", "HKCU\\Software\\Microsoft\\Windows\\DWM", "/v", "AccentColor"),
         ) ?: return null
@@ -63,13 +63,13 @@ public object DesktopAccentColorProber {
         val code = output.toIntOrNull() ?: return null
         return when (code) {
             -1 -> Color(0xFF8E8E93) // Graphite
-            0 -> Color(0xFFFF3B30) // Red
-            1 -> Color(0xFFFF9500) // Orange
-            2 -> Color(0xFFFFCC00) // Yellow
-            3 -> Color(0xFF34C759) // Green
-            4 -> Color(0xFF007AFF) // Blue
-            5 -> Color(0xFFAF52DE) // Purple
-            6 -> Color(0xFFFF2D55) // Pink
+            0 -> Color(0xFFFF3B30)  // Red
+            1 -> Color(0xFFFF9500)  // Orange
+            2 -> Color(0xFFFFCC00)  // Yellow
+            3 -> Color(0xFF34C759)  // Green
+            4 -> Color(0xFF007AFF)  // Blue
+            5 -> Color(0xFFAF52DE)  // Purple
+            6 -> Color(0xFFFF2D55)  // Pink
             else -> null
         }
     }

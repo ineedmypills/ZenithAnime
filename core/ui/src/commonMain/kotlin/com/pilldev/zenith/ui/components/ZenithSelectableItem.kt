@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
@@ -68,18 +69,21 @@ fun ZenithSelectableItem(
         label = "SelectableItemBottomRadius",
     )
 
+    val itemShape =
+        RoundedCornerShape(
+            topStart = topRadius,
+            topEnd = topRadius,
+            bottomStart = bottomRadius,
+            bottomEnd = bottomRadius,
+        )
+
     Surface(
-        shape =
-            RoundedCornerShape(
-                topStart = topRadius,
-                topEnd = topRadius,
-                bottomStart = bottomRadius,
-                bottomEnd = bottomRadius,
-            ),
+        shape = itemShape,
         color = containerColor,
         modifier =
             modifier
                 .fillMaxWidth()
+                .clip(itemShape)
                 .zenithPointerHand()
                 .selectable(
                     selected = selected,

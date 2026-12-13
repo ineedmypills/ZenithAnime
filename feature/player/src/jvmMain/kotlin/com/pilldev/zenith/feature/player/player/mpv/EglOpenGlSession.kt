@@ -227,7 +227,7 @@ internal class EglOpenGlSession private constructor(
             egl.eglMakeCurrent(display, null, null, null)
             egl.eglDestroySurface(display, surface)
             egl.eglDestroyContext(display, context)
-        }
+        }.let { }
     }
 
     private fun destroyFbo() {

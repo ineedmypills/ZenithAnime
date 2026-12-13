@@ -44,63 +44,31 @@ public enum class AppOptionId {
  * Structured reason explaining why an option is blocked or carries an advisory.
  */
 public sealed interface OptionBlockReason {
-    public data class RequiresAndroidApi(
-        val minSdk: Int
-    ) : OptionBlockReason
-
+    public data class RequiresAndroidApi(val minSdk: Int) : OptionBlockReason
     public data object DesktopAccentUnavailable : OptionBlockReason
-
     public data object RequiresDarkTheme : OptionBlockReason
-
     public data object PowerSaveModeActive : OptionBlockReason
-
     public data object MpvEngineMissing : OptionBlockReason
-
     public data object DirectHwdecActive : OptionBlockReason
-
     public data object GpuNextRendererActive : OptionBlockReason
-
     public data object VulkanHardwareMissing : OptionBlockReason
-
     public data object VulkanSoftwareOnly : OptionBlockReason
-
-    public data class VapourSynthMissing(
-        val detail: String? = null
-    ) : OptionBlockReason
-
+    public data class VapourSynthMissing(val detail: String? = null) : OptionBlockReason
     public data object MissingSkipTimingsProvider : OptionBlockReason
-
     public data object FixedSkipModeActive : OptionBlockReason
-
     public data object NoSwipeGesturesEnabled : OptionBlockReason
-
     public data object OfflineActive : OptionBlockReason
-
     public data object NotificationPermissionDenied : OptionBlockReason
-
-    public data class NotificationChannelBlocked(
-        val channelId: String
-    ) : OptionBlockReason
-
+    public data class NotificationChannelBlocked(val channelId: String) : OptionBlockReason
     public data object MissingStreamingProvider : OptionBlockReason
-
     public data object MissingTorrentProvider : OptionBlockReason
-
     public data object LowDiskSpace : OptionBlockReason
-
     public data object ThermalThrottling : OptionBlockReason
-
     public data object LowRamDevice : OptionBlockReason
-
     public data object MeteredNetwork : OptionBlockReason
-
     public data object NarrowViewportOrPip : OptionBlockReason
-
     public data object OversizedSubtitlesOnNarrowScreen : OptionBlockReason
-
-    public data class ProviderPolicyUnsupported(
-        val customMessage: String? = null
-    ) : OptionBlockReason
+    public data class ProviderPolicyUnsupported(val customMessage: String? = null) : OptionBlockReason
 }
 
 /**
@@ -108,30 +76,17 @@ public sealed interface OptionBlockReason {
  */
 public sealed interface OptionResolution {
     public data object EnableDarkTheme : OptionResolution
-
     public data object SwitchHwdecCopy : OptionResolution
-
     public data object SwitchRendererGpu : OptionResolution
-
     public data object OpenProvidersCatalog : OptionResolution
-
     public data object SwitchSkipModeSmart : OptionResolution
-
     public data object EnableAnySwipeGesture : OptionResolution
-
     public data object DisableOfflineMode : OptionResolution
-
     public data object RequestNotificationPermission : OptionResolution
-
     public data object OpenSystemNotificationSettings : OptionResolution
-
     public data object OpenMemoryManagement : OptionResolution
-
     public data object ReduceSubtitleScale : OptionResolution
-
-    public data class SwitchProviderApiMode(
-        val providerId: String
-    ) : OptionResolution
+    public data class SwitchProviderApiMode(val providerId: String) : OptionResolution
 }
 
 /**

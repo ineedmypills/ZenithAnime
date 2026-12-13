@@ -60,7 +60,7 @@ public fun PlayerPanelsOverlay(
     LaunchedEffect(selectionMode) {
         if (selectionMode != SelectionMode.NONE) {
             withFrameNanos { }
-            runCatching { panelFocusRequester.requestFocus() }
+            runCatching { panelFocusRequester.requestFocus() }.let { }
         }
     }
 

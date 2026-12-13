@@ -21,6 +21,10 @@ public interface PlatformPlayerBridge {
     public fun enterPip(): Boolean = false
 
     public fun setAutoPipEnabled(enabled: Boolean) {}
+
+    public fun setKeepScreenOn(enabled: Boolean) {}
+
+    public fun setSystemBarsVisible(visible: Boolean) {}
 }
 
 public val LocalPlatformPlayerBridge: androidx.compose.runtime.ProvidableCompositionLocal<PlatformPlayerBridge> =

@@ -263,8 +263,7 @@ public fun NotificationsCategory(
                         optionId = com.pilldev.zenith.domain.model.AppOptionId.HAPTIC_FEEDBACK,
                         capabilities = baseCapabilities,
                         providers = com.pilldev.zenith.domain.model.ProviderAvailability.NONE,
-                        input = com.pilldev.zenith.domain.model
-                            .OptionCompatibilityInput(),
+                        input = com.pilldev.zenith.domain.model.OptionCompatibilityInput(),
                     )
                 }
                 val channelsAvailability = remember(baseCapabilities, isPermissionGranted) {
@@ -272,8 +271,7 @@ public fun NotificationsCategory(
                         optionId = com.pilldev.zenith.domain.model.AppOptionId.NOTIFICATION_CHANNELS,
                         capabilities = baseCapabilities.copy(notificationsGranted = isPermissionGranted),
                         providers = com.pilldev.zenith.domain.model.ProviderAvailability.NONE,
-                        input = com.pilldev.zenith.domain.model
-                            .OptionCompatibilityInput(),
+                        input = com.pilldev.zenith.domain.model.OptionCompatibilityInput(),
                     )
                 }
 
@@ -411,7 +409,7 @@ public fun NotificationsCategory(
                                     contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
                                 )
                             },
-                            headlineContent = {
+                            content = {
                                 Text(text = stringResource(Res.string.notification_haptics_title))
                             },
                             supportingContent = {
@@ -430,8 +428,7 @@ public fun NotificationsCategory(
 
                 Spacer(
                     modifier = Modifier.height(
-                        padding.calculateBottomPadding() + com.pilldev.zenith.ui.layout
-                            .zenithBottomContentPadding(),
+                        padding.calculateBottomPadding() + com.pilldev.zenith.ui.layout.zenithBottomContentPadding(),
                     ),
                 )
             }
@@ -466,7 +463,7 @@ private fun NotificationChannelRow(
                         role = Role.Switch,
                         onValueChange = onCheckedChange,
                     ),
-            headlineContent = {
+            content = {
                 Text(text = title)
             },
             supportingContent = {

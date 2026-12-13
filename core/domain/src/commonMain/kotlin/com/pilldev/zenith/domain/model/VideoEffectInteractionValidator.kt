@@ -207,8 +207,7 @@ public object VideoEffectInteractionValidator {
                     resolution = EffectInteractionResolution.RESET_MPV_SHARPNESS,
                 )
         }
-        if (mpvAntiRinging &&
-            krigBilateralEnabled &&
+        if (mpvAntiRinging && krigBilateralEnabled &&
             (engine == EnhancerEngine.ANIME4K || engine == EnhancerEngine.ANIME4K_ULTRA || engine == EnhancerEngine.ART_CNN)
         ) {
             issues +=

@@ -10,6 +10,7 @@
 //!BIND HOOKED
 //!SAVE LOWRES_Y
 //!WIDTH LUMA.w
+//!COMPONENTS 2
 //!WHEN CHROMA.w LUMA.w <
 //!DESC KrigBilateral Downscaling Y pass 1
 
@@ -35,7 +36,9 @@ vec4 hook() {
         avg += w * y;
         W += w;
     }
-    avg /= W;
+    if (W > 0.0) {
+        avg /= W;
+    }
     avg.y = abs(avg.y - avg.x * avg.x);
     return avg;
 }
@@ -44,6 +47,7 @@ vec4 hook() {
 //!BIND LOWRES_Y
 //!BIND HOOKED
 //!SAVE LOWRES_Y
+//!COMPONENTS 2
 //!WHEN CHROMA.w LUMA.w <
 //!DESC KrigBilateral Downscaling Y pass 2
 
@@ -195,5 +199,9 @@ vec4 hook() {
     b[0] -= M(0, 1) * b[1]; b[0] -= M(0, 2) * b[2]; b[0] -= M(0, 3) * b[3]; b[0] -= M(0, 4) * b[4]; b[0] -= M(0, 5) * b[5]; b[0] -= M(0, 6) * b[6]; b[0] -= M(0, 7) * b[7]; b[0] /= M(0, 0);
     interp += b[0] * (X[0] - X[N]).zw;
 
+    if (any(isnan(interp)) || any(isinf(interp))) {
+        return HOOKED_tex(HOOKED_pos);
+    }
+    interp = clamp(interp, vec2(0.0), vec2(1.0));
     return interp.xyxy;
 }

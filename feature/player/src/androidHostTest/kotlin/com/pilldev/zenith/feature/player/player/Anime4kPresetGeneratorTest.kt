@@ -44,11 +44,12 @@ class Anime4kPresetGeneratorTest {
             )
 
         assertEquals("Anime4K_Clamp_Highlights", shaders[0])
-        assertTrue(shaders.contains("Anime4K_Restore_CNN_M"))
-        assertTrue(shaders.contains("Anime4K_Upscale_CNN_x2_M"))
-        assertTrue(shaders.contains("Anime4K_AutoDownscalePre_x2"))
-        assertTrue(shaders.contains("Anime4K_AutoDownscalePre_x4"))
+        assertTrue(shaders.contains("Anime4K_Restore_CNN_S"))
         assertTrue(shaders.contains("Anime4K_Upscale_CNN_x2_S"))
+        assertTrue(shaders.contains("Anime4K_AutoDownscalePre_x2"))
+        assertTrue(shaders.contains("Anime4K_Deblur_DoG"))
+        assertTrue(shaders.contains("Anime4K_Darken_Fast"))
+        assertTrue(shaders.contains("Anime4K_Thin_Fast"))
     }
 
     @Test

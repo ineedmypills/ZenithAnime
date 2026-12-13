@@ -37,6 +37,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -68,8 +69,10 @@ import com.pilldev.zenith.ui.components.ZenithScaffold
 import com.pilldev.zenith.ui.components.zenithFocusRing
 import com.pilldev.zenith.ui.components.zenithPointerHand
 import com.pilldev.zenith.ui.layout.LocalZenithWidthSizeClass
+import com.pilldev.zenith.ui.layout.NavigationSuiteType
 import com.pilldev.zenith.ui.layout.ZenithWidthSizeClass
 import com.pilldev.zenith.ui.layout.horizontalMargin
+import com.pilldev.zenith.ui.layout.rememberNavigationSuiteType
 import com.pilldev.zenith.ui.preview.FormFactorPreviews
 import com.pilldev.zenith.ui.theme.ZenithTheme
 import com.pilldev.zenith.ui.theme.zenithMotion
@@ -128,7 +131,6 @@ public fun SearchScreen(
         }
     }
     val filtersSlot by component.filtersSlot.subscribeAsState()
-
     @Suppress("DEPRECATION")
     val sheetState = rememberModalBottomSheetState()
     val widthSizeClass = LocalZenithWidthSizeClass.current
@@ -159,8 +161,7 @@ public fun SearchScreen(
         },
     ) { padding ->
         val bottomPadding by animateDpAsState(
-            targetValue = com.pilldev.zenith.ui.layout
-                .zenithBottomContentPadding(),
+            targetValue = com.pilldev.zenith.ui.layout.zenithBottomContentPadding(),
             animationSpec = motion.defaultSpatial(),
             label = "search_bottom_padding",
         )

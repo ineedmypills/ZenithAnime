@@ -52,14 +52,14 @@ public class AndroidDownloadNetworkObserver(
 
         runCatching {
             connectivityManager.registerNetworkCallback(request, callback)
-        }
+        }.let { }
     }
 
     override fun unregister() {
         val connectivityManager =
             context.getSystemService(android.content.Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return
         networkCallback?.let {
-            runCatching { connectivityManager.unregisterNetworkCallback(it) }
+            runCatching { connectivityManager.unregisterNetworkCallback(it) }.let { }
         }
     }
 }

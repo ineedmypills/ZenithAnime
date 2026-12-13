@@ -141,11 +141,17 @@ public fun PlayerSubtitlesSettingsCard(
                 }
             }
 
+            val subtitleSliderState = androidx.compose.runtime.remember {
+                androidx.compose.material3.SliderState(
+                    value = subtitleScale,
+                    steps = 29,
+                    trackRange = 0.5f..2.0f,
+                )
+            }
+            subtitleSliderState.value = subtitleScale
             Slider(
-                value = subtitleScale,
+                state = subtitleSliderState,
                 onValueChange = { playerSettingsManager.setSubtitleFontScale(it) },
-                valueRange = 0.5f..2.0f,
-                steps = 29,
                 modifier = Modifier.fillMaxWidth(),
             )
             val deviceCapabilities = com.pilldev.zenith.ui.compatibility.LocalDeviceCapabilities.current
@@ -154,8 +160,7 @@ public fun PlayerSubtitlesSettingsCard(
                     optionId = com.pilldev.zenith.domain.model.AppOptionId.SUBTITLE_SCALE,
                     capabilities = deviceCapabilities,
                     providers = com.pilldev.zenith.domain.model.ProviderAvailability.NONE,
-                    input = com.pilldev.zenith.domain.model
-                        .OptionCompatibilityInput(subtitleScale = subtitleScale),
+                    input = com.pilldev.zenith.domain.model.OptionCompatibilityInput(subtitleScale = subtitleScale),
                 )
             }
             val advisories = (subtitleAvailability as? com.pilldev.zenith.domain.model.OptionAvailability.Available)?.advisories.orEmpty()

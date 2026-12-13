@@ -8,6 +8,7 @@ import com.pilldev.zenith.domain.model.InterpolationUnavailabilityReason
 import com.pilldev.zenith.domain.model.MpvTemporalConfig
 import com.pilldev.zenith.domain.model.MvToolsConfig
 import com.pilldev.zenith.domain.model.RifeConfig
+import com.pilldev.zenith.domain.model.RifeModel
 import com.pilldev.zenith.domain.model.VapourSynthStatus
 import com.pilldev.zenith.domain.repository.PlayerSettingsRepository
 import com.pilldev.zenith.feature.player.player.mpv.vpy.VpyScriptGenerator

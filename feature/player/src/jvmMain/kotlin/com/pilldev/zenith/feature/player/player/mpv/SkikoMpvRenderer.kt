@@ -185,7 +185,7 @@ public class SkikoMpvRenderer(
             runCatching {
                 lib?.mpvRenderContextSetUpdateCallback(ctx, null, null)
                 lib?.mpvRenderContextFree(ctx)
-            }
+            }.let { }
             renderContext = null
         }
         glSession?.release()

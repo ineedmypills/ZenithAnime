@@ -45,6 +45,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.pilldev.zenith.feature.player.component.PlayerComponent
@@ -233,6 +234,8 @@ public fun PlayerContent(
 
     var hudInteractionTick by remember { mutableLongStateOf(0L) }
     var isHudControlFocused by remember { mutableStateOf(false) }
+    var isPointerOverControls by remember { mutableStateOf(false) }
+    var isSeekingSlider by remember { mutableStateOf(false) }
 
     LaunchedEffect(isPlaying) {
         if (!isPlaying) {
@@ -240,8 +243,40 @@ public fun PlayerContent(
         }
     }
 
-    LaunchedEffect(showControls, isPlaying, isLocked, selectionMode, hudInteractionTick) {
-        if (showControls && isPlaying && !isLocked && selectionMode == SelectionMode.NONE) {
+    DisposableEffect(platformBridge, isPlaying) {
+        platformBridge.setKeepScreenOn(isPlaying)
+        onDispose {
+            platformBridge.setKeepScreenOn(false)
+        }
+    }
+
+    LaunchedEffect(platformBridge, showControls, selectionMode, isLocked) {
+        val shouldShowBars = (showControls && !isLocked) || selectionMode != SelectionMode.NONE
+        platformBridge.setSystemBarsVisible(shouldShowBars)
+    }
+
+    DisposableEffect(platformBridge) {
+        onDispose {
+            platformBridge.setSystemBarsVisible(true)
+        }
+    }
+
+    LaunchedEffect(
+        showControls,
+        isPlaying,
+        isLocked,
+        selectionMode,
+        hudInteractionTick,
+        isPointerOverControls,
+        isSeekingSlider,
+    ) {
+        if (showControls &&
+            isPlaying &&
+            !isLocked &&
+            selectionMode == SelectionMode.NONE &&
+            !isPointerOverControls &&
+            !isSeekingSlider
+        ) {
             delay(3500)
             showControls = false
         }
@@ -255,9 +290,9 @@ public fun PlayerContent(
         if (selectionMode == SelectionMode.NONE) {
             if (showControls && !isLocked) {
                 withFrameNanos { }
-                runCatching { playFocusRequester.requestFocus() }
+                runCatching { playFocusRequester.requestFocus() }.let { }
             } else if (!isLocked || !showLockHint) {
-                runCatching { focusRequester.requestFocus() }
+                runCatching { focusRequester.requestFocus() }.let { }
             }
         }
     }
@@ -271,6 +306,7 @@ public fun PlayerContent(
 
     val isMediaLoading = (isBuffering || state.isResolving || state.isLoading) && state.error == null
 
+    val fullscreenController = com.pilldev.zenith.ui.LocalWindowFullscreenController.current
     val onKeyEventAction: (androidx.compose.ui.input.key.KeyEvent) -> Boolean = { event ->
         if (isMpvMissing) {
             if (event.type == KeyEventType.KeyDown && (event.key == Key.Escape || event.key == Key.Back)) {
@@ -305,6 +341,7 @@ public fun PlayerContent(
                 onSelectionModeChange = { selectionMode = it },
                 onBack = onBack,
                 hasFocusedControl = isHudControlFocused && showControls && !isLocked,
+                onToggleFullscreen = fullscreenController?.toggleFullscreen,
             )
         }
     }
@@ -332,6 +369,24 @@ public fun PlayerContent(
                         hudInteractionTick++
                     }
                     false
+                }.pointerInput(isLocked, selectionMode) {
+                    var lastMoveBumpMs = 0L
+                    awaitPointerEventScope {
+                        while (true) {
+                            val event = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial)
+                            if (event.type == androidx.compose.ui.input.pointer.PointerEventType.Move &&
+                                !isLocked &&
+                                selectionMode == SelectionMode.NONE
+                            ) {
+                                val now = event.changes.firstOrNull()?.uptimeMillis ?: 0L
+                                if (!showControls || now - lastMoveBumpMs >= 300L) {
+                                    lastMoveBumpMs = now
+                                    showControls = true
+                                    hudInteractionTick++
+                                }
+                            }
+                        }
+                    }
                 }.onKeyEvent(onKeyEventAction),
         ) {
             val videoCanvasContent: @Composable BoxScope.() -> Unit = {
@@ -460,6 +515,8 @@ public fun PlayerContent(
                     isPipSupported = platformBridge.isPipSupported,
                     onEnterPip = { platformBridge.enterPip() },
                     showTimelineSkipSegments = showSkipSegments,
+                    onControlsHoverChange = { isPointerOverControls = it },
+                    onSeekingChange = { isSeekingSlider = it },
                     modifier = Modifier.onFocusChanged { isHudControlFocused = it.hasFocus },
                 )
             }

@@ -26,6 +26,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.pilldev.zenith.domain.model.Anime
+import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.stringResource
 import zenith.core.ui.generated.resources.Res
 import zenith.core.ui.generated.resources.episodes_label_format
@@ -38,6 +39,19 @@ import zenith.core.ui.generated.resources.kind_tv
 import zenith.core.ui.generated.resources.status_anons
 import zenith.core.ui.generated.resources.status_ongoing
 import zenith.core.ui.generated.resources.status_released
+
+public fun formatAnimeScore(rawScore: String?): String? {
+    val trimmed = rawScore?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+    val numeric = trimmed.replace(',', '.').toDoubleOrNull() ?: return trimmed
+    if (numeric <= 0.0) return null
+    val rounded = (numeric * 100.0).roundToInt() / 100.0
+    val formatted = rounded.toString()
+    return if (formatted.endsWith(".0")) {
+        formatted
+    } else {
+        formatted
+    }
+}
 
 @Composable
 private fun getEpisodesLabel(anime: Anime): String {
@@ -92,7 +106,7 @@ fun AnimeGridItemOverlay(
 ) {
     Box(modifier = modifier.fillMaxSize()) {
         val badgeSurface = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.90f)
-        val scoreText = if (!anime.score.isNullOrEmpty()) anime.score else null
+        val scoreText = formatAnimeScore(anime.score)
         if (scoreText != null) {
             Box(
                 modifier =

@@ -95,7 +95,7 @@ public class QuickJsProviderClient(
         } catch (e: QuickJsException) {
             if (e.message?.contains("out of memory", ignoreCase = true) == true) {
                 logger.e(e) { "Provider exceeded QuickJS memory limit, evicting runtime" }
-                runCatching { pool.evict(key) }
+                runCatching { pool.evict(key) }.let { }
                 ProviderWorkerResult.Failed(
                     code = ProviderWorkerFailureCode.RESOURCE_LIMIT,
                     message = "Provider exceeded memory ceiling: ${e.message}",
@@ -404,7 +404,7 @@ public class QuickJsProviderClient(
             lease.runConfined { qjs ->
                 runCatching {
                     qjs.evaluate<Any?>("delete globalThis.$onResultName; delete globalThis.$onErrorName;")
-                }
+                }.let { }
             }
         }
 

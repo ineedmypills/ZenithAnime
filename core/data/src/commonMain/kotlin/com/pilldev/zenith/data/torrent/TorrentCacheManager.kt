@@ -56,7 +56,7 @@ class TorrentCacheManager
                         co.touchlab.kermit.Logger
                             .withTag("TorrentCache")
                             .d { "Deleted old cache file: ${file.name}" }
-                    }
+                    }.let { }
                     if (totalSize <= MAX_CACHE_SIZE * 0.7) break
                 }
             }

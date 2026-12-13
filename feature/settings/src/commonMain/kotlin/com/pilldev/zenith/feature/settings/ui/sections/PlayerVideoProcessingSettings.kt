@@ -63,6 +63,10 @@ import zenith.core.ui.generated.resources.player_shader_action_switch_to_hw_copy
 import zenith.core.ui.generated.resources.player_shader_engine_hw_disabled_warning
 import zenith.core.ui.generated.resources.player_video_debanding_desc
 import zenith.core.ui.generated.resources.player_video_debanding_title
+import zenith.core.ui.generated.resources.player_video_decoder_auto
+import zenith.core.ui.generated.resources.player_video_decoder_hw_copy
+import zenith.core.ui.generated.resources.player_video_decoder_mediacodec
+import zenith.core.ui.generated.resources.player_video_decoder_sw
 import zenith.core.ui.generated.resources.player_video_decoder_type
 import zenith.core.ui.generated.resources.settings_player_current_decoder_format
 import zenith.core.ui.generated.resources.settings_player_playback_desc
@@ -80,8 +84,7 @@ internal fun PlayerVideoProcessingSettings(
             optionId = com.pilldev.zenith.domain.model.AppOptionId.MPV_ENGINE_SECTION,
             capabilities = deviceCapabilities,
             providers = com.pilldev.zenith.domain.model.ProviderAvailability.NONE,
-            input = com.pilldev.zenith.domain.model
-                .OptionCompatibilityInput(),
+            input = com.pilldev.zenith.domain.model.OptionCompatibilityInput(),
         )
     }
     Column(
@@ -191,7 +194,7 @@ private fun PlayerDecoderAndAudioCard(component: SettingsComponent) {
                 .clip(MaterialTheme.shapes.medium)
                 .zenithPointerHand()
                 .clickable { isDecoderDialogVisible.value = true },
-            headlineContent = { Text(stringResource(Res.string.player_video_decoder_type)) },
+            content = { Text(stringResource(Res.string.player_video_decoder_type)) },
             supportingContent = {
                 Text(stringResource(Res.string.settings_player_current_decoder_format, currentDecoderTitle))
             },
@@ -239,7 +242,7 @@ private fun PlayerDecoderAndAudioCard(component: SettingsComponent) {
                     role = Role.Switch,
                     onValueChange = { playerSettingsManager.setDebandingEnabled(it) },
                 ),
-            headlineContent = { Text(stringResource(Res.string.player_video_debanding_title)) },
+            content = { Text(stringResource(Res.string.player_video_debanding_title)) },
             supportingContent = {
                 Text(
                     text = if (isDirectHw) {
@@ -296,7 +299,7 @@ private fun PlayerDecoderAndAudioCard(component: SettingsComponent) {
                     role = Role.Switch,
                     onValueChange = { playerSettingsManager.setVolumeNormalization(it) },
                 ),
-            headlineContent = { Text(stringResource(Res.string.player_audio_normalization_title)) },
+            content = { Text(stringResource(Res.string.player_audio_normalization_title)) },
             supportingContent = {
                 Text(
                     stringResource(Res.string.player_audio_normalization_desc),
@@ -323,7 +326,7 @@ private fun PlayerDecoderAndAudioCard(component: SettingsComponent) {
                     role = Role.Switch,
                     onValueChange = { playerSettingsManager.setAmbientModeEnabled(it) },
                 ),
-            headlineContent = { Text(stringResource(Res.string.player_ambient_mode_title)) },
+            content = { Text(stringResource(Res.string.player_ambient_mode_title)) },
             supportingContent = {
                 Text(
                     stringResource(Res.string.player_ambient_mode_desc),
@@ -360,10 +363,16 @@ private fun PlayerDecoderAndAudioCard(component: SettingsComponent) {
                         color = MaterialTheme.colorScheme.primary,
                     )
                 }
+                val ambientSliderState = remember {
+                    androidx.compose.material3.SliderState(
+                        value = ambientIntensity,
+                        trackRange = 0.2f..1.0f,
+                    )
+                }
+                ambientSliderState.value = ambientIntensity
                 Slider(
-                    value = ambientIntensity,
+                    state = ambientSliderState,
                     onValueChange = { playerSettingsManager.setAmbientModeIntensity(it) },
-                    valueRange = 0.2f..1.0f,
                 )
             }
         }

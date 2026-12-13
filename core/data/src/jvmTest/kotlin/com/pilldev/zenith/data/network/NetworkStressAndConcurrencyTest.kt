@@ -84,7 +84,7 @@ class NetworkStressAndConcurrencyTest {
                 val result =
                     runCatching {
                         client.get("https://api.zenith.app/test")
-                    }
+                    }.let { }
 
                 assertTrue("Expected result for status $status to complete request call", result.isSuccess)
                 assertEquals(status, result.getOrNull()?.status)
@@ -123,7 +123,7 @@ class NetworkStressAndConcurrencyTest {
                 val parseResult =
                     runCatching {
                         json.parseToJsonElement(responseText)
-                    }
+                    }.let { }
                 // Parsing should fail cleanly with exception or succeed if valid, never crash application JVM
                 if (payload == "null") {
                     assertTrue(parseResult.isSuccess)

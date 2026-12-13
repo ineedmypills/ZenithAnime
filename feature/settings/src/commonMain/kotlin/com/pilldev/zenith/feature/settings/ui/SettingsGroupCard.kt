@@ -27,9 +27,6 @@ import com.pilldev.zenith.ui.components.zenithPointerHand
 import com.pilldev.zenith.ui.theme.LocalEmphasizedTypography
 import com.pilldev.zenith.ui.theme.zenithMotion
 
-/**
- * Единый заголовок группы настроек внутри категории.
- */
 @Composable
 internal fun SettingsCategoryTitle(
     text: String,
@@ -44,9 +41,6 @@ internal fun SettingsCategoryTitle(
     )
 }
 
-/**
- * Единый контейнер-группа для параметров настроек с плавной анимацией размера.
- */
 @Composable
 internal fun SettingsGroupCard(
     modifier: Modifier = Modifier,
@@ -63,9 +57,6 @@ internal fun SettingsGroupCard(
     }
 }
 
-/**
- * Единый разделитель строк внутри [SettingsGroupCard].
- */
 @Composable
 internal fun SettingsGroupDivider(modifier: Modifier = Modifier) {
     HorizontalDivider(
@@ -74,9 +65,6 @@ internal fun SettingsGroupDivider(modifier: Modifier = Modifier) {
     )
 }
 
-/**
- * Единая строка-переключатель для категорий настроек.
- */
 @Composable
 internal fun SettingsToggleRow(
     title: String,
@@ -89,7 +77,7 @@ internal fun SettingsToggleRow(
 ) {
     val contentAlpha = if (enabled) 1f else 0.5f
     ListItem(
-        headlineContent = {
+        content = {
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleSmall,
@@ -139,9 +127,6 @@ internal fun SettingsToggleRow(
     )
 }
 
-/**
- * Единая кликабельная строка действия для категорий настроек.
- */
 @Composable
 internal fun SettingsActionRow(
     title: String,
@@ -154,7 +139,7 @@ internal fun SettingsActionRow(
 ) {
     val contentAlpha = if (enabled) 1f else 0.5f
     ListItem(
-        headlineContent = {
+        content = {
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleSmall,

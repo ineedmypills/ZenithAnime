@@ -50,7 +50,6 @@ public class DesktopSemanticsTest : AgentUiTestBase() {
             }
         }
 
-        // Verify Semantics Tree Text dump
         val treeDump = dumpTree()
         assertTrue(treeDump.contains("search_input"), "Tree dump must contain search_input tag")
         assertTrue(treeDump.contains("submit_search_button"), "Tree dump must contain submit_search_button tag")
@@ -108,7 +107,6 @@ public class DesktopSemanticsTest : AgentUiTestBase() {
         clickTag("nav_dest_settings")
         assertEquals(DesktopNavDestination.SETTINGS, currentDestination)
 
-        // Return to Home
         clickTag("nav_dest_home")
         assertEquals(DesktopNavDestination.HOME, currentDestination)
     }

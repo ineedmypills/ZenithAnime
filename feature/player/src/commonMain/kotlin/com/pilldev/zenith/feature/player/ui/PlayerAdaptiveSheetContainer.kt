@@ -26,6 +26,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.ProvidableCompositionLocal
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -41,18 +44,21 @@ import androidx.compose.ui.unit.dp
 import com.pilldev.zenith.domain.model.AppPlatform
 import com.pilldev.zenith.ui.LocalPlatformInfoProvider
 import com.pilldev.zenith.ui.components.zenithPointerHand
+import com.pilldev.zenith.ui.theme.CornerExtraLargeStart
 import com.pilldev.zenith.ui.theme.CornerExtraLargeTop
-import com.pilldev.zenith.ui.theme.CornerLargeStart
 import com.pilldev.zenith.ui.theme.LocalBlurSettings
 import com.pilldev.zenith.ui.theme.zenithMotion
 import dev.chrisbanes.haze.HazeInput
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.blur.HazeBlurStyle
+import dev.chrisbanes.haze.blur.HazeColorEffect
 import dev.chrisbanes.haze.blur.hazeBlur
 import dev.chrisbanes.haze.blur.material3.Material3
 import org.jetbrains.compose.resources.stringResource
 import zenith.core.ui.generated.resources.Res
 import zenith.core.ui.generated.resources.player_controls_close
+
+internal val LocalPlayerSheetUsesHaze: ProvidableCompositionLocal<Boolean> = compositionLocalOf { false }
 
 /**
  * Adaptive M3 Expressive sheet chrome:
@@ -81,7 +87,7 @@ internal fun PlayerAdaptiveSheetContainer(
     // a high-contrast translucent Material surface.
     val isHazeApplied = hazeState != null && isBlurEnabled && isDesktop
 
-    val sheetShape = if (isPortrait) CornerExtraLargeTop else CornerLargeStart
+    val sheetShape = if (isPortrait) CornerExtraLargeTop else CornerExtraLargeStart
     val baseContainerColor = MaterialTheme.colorScheme.surfaceContainerLow
     val surfaceColor = when {
         isHazeApplied -> Color.Transparent
@@ -90,7 +96,7 @@ internal fun PlayerAdaptiveSheetContainer(
     }
     val outlineBorder = BorderStroke(
         width = 1.dp,
-        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f),
+        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = if (isHazeApplied) 0.34f else 0.25f),
     )
 
     val sizeModifier = if (isPortrait) {
@@ -101,64 +107,77 @@ internal fun PlayerAdaptiveSheetContainer(
     } else {
         Modifier
             .fillMaxHeight()
-            .widthIn(min = 340.dp, max = 400.dp)
+            .widthIn(min = 360.dp, max = 400.dp)
     }
 
     val hazeModifier = if (isHazeApplied) {
         Modifier.hazeBlur(
             input = HazeInput.Backdrop(hazeState),
-            style = HazeBlurStyle.Material3(containerColor = baseContainerColor),
+            style = HazeBlurStyle.Material3(containerColor = baseContainerColor) {
+                blurRadius(32.dp)
+                noiseFactor(0.04f)
+                colorEffects(
+                    listOf(
+                        HazeColorEffect.tint(baseContainerColor.copy(alpha = 0.78f)),
+                    ),
+                )
+                fallbackColorEffect(
+                    HazeColorEffect.tint(baseContainerColor.copy(alpha = 0.94f)),
+                )
+            },
         )
     } else {
         Modifier
     }
 
-    Surface(
-        modifier = modifier.then(sizeModifier).clip(sheetShape).then(hazeModifier),
-        color = surfaceColor,
-        shape = sheetShape,
-        border = outlineBorder,
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .windowInsetsPadding(
-                    if (isPortrait) {
-                        WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)
-                    } else {
-                        WindowInsets.safeDrawing.only(WindowInsetsSides.Vertical + WindowInsetsSides.End)
-                    },
-                ),
+    CompositionLocalProvider(LocalPlayerSheetUsesHaze provides isHazeApplied) {
+        Surface(
+            modifier = modifier.then(sizeModifier).clip(sheetShape).then(hazeModifier),
+            color = surfaceColor,
+            shape = sheetShape,
+            border = outlineBorder,
         ) {
-            if (isPortrait) {
-                val dragHandleDesc = stringResource(Res.string.player_controls_close)
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .minimumInteractiveComponentSize()
-                        .zenithPointerHand()
-                        .draggable(
-                            orientation = Orientation.Vertical,
-                            state = rememberDraggableState { delta ->
-                                if (delta < -12f) isExpanded = true
-                                if (delta > 12f) isExpanded = false
-                            },
-                        ).clickable(
-                            role = Role.Button,
-                            onClick = { isExpanded = !isExpanded },
-                        ).semantics { contentDescription = dragHandleDesc },
-                    contentAlignment = Alignment.Center,
-                ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .windowInsetsPadding(
+                        if (isPortrait) {
+                            WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)
+                        } else {
+                            WindowInsets.safeDrawing.only(WindowInsetsSides.Vertical + WindowInsetsSides.End)
+                        },
+                    ),
+            ) {
+                if (isPortrait) {
+                    val dragHandleDesc = stringResource(Res.string.player_controls_close)
                     Box(
                         modifier = Modifier
-                            .width(32.dp)
-                            .height(4.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.40f)),
-                    )
+                            .fillMaxWidth()
+                            .minimumInteractiveComponentSize()
+                            .zenithPointerHand()
+                            .draggable(
+                                orientation = Orientation.Vertical,
+                                state = rememberDraggableState { delta ->
+                                    if (delta < -12f) isExpanded = true
+                                    if (delta > 12f) isExpanded = false
+                                },
+                            ).clickable(
+                                role = Role.Button,
+                                onClick = { isExpanded = !isExpanded },
+                            ).semantics { contentDescription = dragHandleDesc },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .width(32.dp)
+                                .height(4.dp)
+                                .clip(CircleShape)
+                                .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.40f)),
+                        )
+                    }
                 }
+                content()
             }
-            content()
         }
     }
 }

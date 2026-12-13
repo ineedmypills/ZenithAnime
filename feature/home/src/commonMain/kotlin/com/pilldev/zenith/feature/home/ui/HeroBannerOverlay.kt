@@ -144,7 +144,7 @@ public fun HeroBannerOverlay(
         Spacer(modifier = Modifier.height(10.dp))
 
         Row(verticalAlignment = Alignment.CenterVertically) {
-            anime.score?.let { score ->
+            com.pilldev.zenith.ui.components.formatAnimeScore(anime.score)?.let { score ->
                 ZenithBadge(
                     text = score,
                     icon = {

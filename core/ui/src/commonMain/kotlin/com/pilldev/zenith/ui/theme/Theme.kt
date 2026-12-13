@@ -74,7 +74,8 @@ public class ZenithMotionScheme(
      * Near-critically damped spring for full-viewport navigation slides so pages glide smoothly
      * without bouncing past the viewport edge and exposing background gaps.
      */
-    public fun <T> screenTransitionSpatial(): FiniteAnimationSpec<T> = if (isReducedMotion) snap() else spring(dampingRatio = 0.95f, stiffness = 320f)
+    public fun <T> screenTransitionSpatial(): FiniteAnimationSpec<T> =
+        if (isReducedMotion) snap() else spring(dampingRatio = 0.95f, stiffness = 320f)
 
     public fun <T> defaultEffects(): SpringSpec<T> = spring(dampingRatio = defaultEffectsDamping, stiffness = defaultEffectsStiffness)
 

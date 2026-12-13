@@ -54,19 +54,16 @@ class DubbingStudioParserTest {
         assertEquals("custom_alpha", xCollab[0].id)
         assertEquals("custom_beta", xCollab[1].id)
 
-        // Plus
         val plusCollab = DubbingStudioParser.parse("Gamma + Delta Films")
         assertEquals(2, plusCollab.size)
         assertEquals("custom_gamma", plusCollab[0].id)
         assertEquals("custom_delta_films", plusCollab[1].id)
 
-        // Russian 'и'
         val ruAndCollab = DubbingStudioParser.parse("Студийная Группа и VoiceA")
         assertEquals(2, ruAndCollab.size)
         assertEquals("custom_студийная_группа", ruAndCollab[0].id)
         assertEquals("custom_voicea", ruAndCollab[1].id)
 
-        // Comma
         val commaCollab = DubbingStudioParser.parse("StudioOne, StudioTwo")
         assertEquals(2, commaCollab.size)
         assertEquals("custom_studioone", commaCollab[0].id)

@@ -54,27 +54,44 @@ public open class AndroidZenithPlayer internal constructor(
     )
 
     private var androidEngine: AndroidMpvEngine? = null
+    private var currentSurface: Surface? = null
 
     init {
         MpvNativeLoader.loadLibraries()
-        val mpv = MPV()
-        mpv.create(context.applicationContext)
+        initAndroidEngine()
+    }
+
+    private fun initAndroidEngine() {
+        val mpv = MPV(context.applicationContext)
         for ((name, value) in initialOptions()) {
             mpv.setOptionString(name, value)
         }
-        mpv.init()
         val engine = AndroidMpvEngine(mpv, context.applicationContext)
         androidEngine = engine
         attachEngine(engine)
+        currentSurface?.let { surface ->
+            if (surface.isValid) {
+                engine.attachSurface(surface)
+            }
+        }
+    }
+
+    override fun recreateEngineForBackendChange() {
+        if (isReleased) return
+        detachEngine()
+        androidEngine = null
+        initAndroidEngine()
     }
 
     public fun attachSurface(surface: Surface) {
+        currentSurface = surface
         if (!isReleased) {
             androidEngine?.attachSurface(surface)
         }
     }
 
     public fun detachSurface() {
+        currentSurface = null
         if (!isReleased) {
             androidEngine?.detachSurface()
         }

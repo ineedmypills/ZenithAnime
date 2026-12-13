@@ -76,7 +76,7 @@ internal fun MemoryQuickActionsSection(
                     Text(stringResource(Res.string.memory_coil_cache_size_format, formatSize(coilCacheBytes)))
                 },
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                headlineContent = {
+                content = {
                     Text(stringResource(Res.string.memory_clear_covers_title), fontWeight = FontWeight.Bold)
                 },
             )
@@ -94,7 +94,7 @@ internal fun MemoryQuickActionsSection(
                 overlineContent = null,
                 supportingContent = { Text(stringResource(Res.string.memory_clear_metadata_desc)) },
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                headlineContent = {
+                content = {
                     Text(stringResource(Res.string.memory_clear_metadata_title), fontWeight = FontWeight.Bold)
                 },
             )

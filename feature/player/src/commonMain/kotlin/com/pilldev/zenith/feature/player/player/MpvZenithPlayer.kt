@@ -136,6 +136,9 @@ public abstract class MpvZenithPlayer internal constructor(
     @Volatile internal var isReleased: Boolean = false
         private set
 
+    private var appliedGpuNext: Boolean? = null
+    private var appliedVulkan: Boolean? = null
+
     private var lastPositionMark: TimeMark? = null
     private var videoWidth = 0
     private var videoHeight = 0
@@ -390,12 +393,28 @@ public abstract class MpvZenithPlayer internal constructor(
 
     override fun updateVolumeNormalization(enabled: Boolean): Unit = sessionState.updateVolumeNormalization(engine, enabled)
 
+    protected open fun recreateEngineForBackendChange() {
+        val current = engine ?: return
+        if (fileLoaded) enhancer.reapply(current)
+    }
+
     override fun updateRenderBackend(
         useGpuNext: Boolean,
         useVulkan: Boolean,
     ) {
-        val current = engine ?: return
-        if (fileLoaded) enhancer.reapply(current)
+        val prevGpuNext = appliedGpuNext
+        val prevVulkan = appliedVulkan
+        appliedGpuNext = useGpuNext
+        appliedVulkan = useVulkan
+        if (prevGpuNext == null || prevVulkan == null) {
+            return
+        }
+        if (prevGpuNext != useGpuNext || prevVulkan != useVulkan) {
+            recreateEngineForBackendChange()
+        } else {
+            val current = engine ?: return
+            if (fileLoaded) enhancer.reapply(current)
+        }
     }
 
     override fun setAspectRatio(mode: AspectRatioMode): Unit = sessionState.updateAspectRatio(engine, mode)

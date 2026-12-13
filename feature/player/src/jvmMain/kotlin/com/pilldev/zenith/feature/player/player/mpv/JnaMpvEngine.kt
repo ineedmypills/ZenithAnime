@@ -115,18 +115,18 @@ internal class JnaMpvEngine(
             lib.mpvSetPropertyString(handle, "wid", "0")
             lib.mpvSetPropertyString(handle, "vid", "no")
             lib.mpvSetPropertyString(handle, "vo", "null")
-        }
-        runCatching { lib.mpvWakeup(handle) }
+        }.let { }
+        runCatching { lib.mpvWakeup(handle) }.let { }
         val thread = eventThread
         eventThread = null
         if (thread != null && Thread.currentThread() !== thread) {
-            runCatching { thread.join() }
+            runCatching { thread.join() }.let { }
         }
         callGate.closeWhenIdle(onWaitStep = { Thread.yield() }) {
             runCatching {
                 lib.mpvTerminateDestroy(handle)
             }.onFailure {
-                runCatching { lib.mpvDestroy(handle) }
+                runCatching { lib.mpvDestroy(handle) }.let { }
             }
         }
     }
@@ -196,10 +196,10 @@ internal class JnaMpvEngine(
             }
             val res = lib.mpvInitialize(handle)
             if (res < 0) {
-                runCatching { lib.mpvDestroy(handle) }
+                runCatching { lib.mpvDestroy(handle) }.let { }
                 return null
             }
-            runCatching { lib.mpvRequestLogMessages(handle, "warn") }
+            runCatching { lib.mpvRequestLogMessages(handle, "warn") }.let { }
             return JnaMpvEngine(lib, handle)
         }
     }

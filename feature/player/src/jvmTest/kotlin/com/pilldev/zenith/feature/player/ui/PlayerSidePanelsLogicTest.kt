@@ -18,7 +18,6 @@ class PlayerSidePanelsLogicTest {
         var currentMode = SelectionMode.NONE
         assertEquals(SelectionMode.NONE, currentMode)
 
-        // Open Episodes
         currentMode = SelectionMode.EPISODES
         assertEquals(SelectionMode.EPISODES, currentMode)
 

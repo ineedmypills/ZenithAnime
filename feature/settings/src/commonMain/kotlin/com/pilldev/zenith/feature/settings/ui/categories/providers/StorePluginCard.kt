@@ -27,7 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.intl.Locale
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.pilldev.zenith.domain.model.ProviderCatalogEntry
@@ -69,7 +69,7 @@ public fun StorePluginCard(
     localIcon: String? = null,
     onClick: (() -> Unit)? = null,
 ) {
-    val currentLanguage = Locale.current.language
+    val currentLanguage = LocalLocale.current.language
 
     val localizedTitle = entry.localizedName(currentLanguage)
 

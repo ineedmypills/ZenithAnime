@@ -1,14 +1,20 @@
 package com.pilldev.zenith.feature.settings.ui.sections
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -16,11 +22,14 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -83,9 +92,11 @@ import zenith.core.ui.generated.resources.interpolation_switch_to_hw_plus
 import zenith.core.ui.generated.resources.interpolation_target_fps_2x
 import zenith.core.ui.generated.resources.interpolation_target_fps_60
 import zenith.core.ui.generated.resources.interpolation_target_fps_title
+import zenith.core.ui.generated.resources.interpolation_tscale_antiring_title
 import zenith.core.ui.generated.resources.interpolation_tscale_clamp_desc
 import zenith.core.ui.generated.resources.interpolation_tscale_clamp_title
 import zenith.core.ui.generated.resources.interpolation_tscale_title
+import zenith.core.ui.generated.resources.interpolation_warning_mediacodec
 import zenith.core.ui.generated.resources.settings_mpv_interpolation_mode_linear
 import zenith.core.ui.generated.resources.settings_mpv_interpolation_mode_mitchell
 import zenith.core.ui.generated.resources.settings_mpv_interpolation_mode_oversample

@@ -86,8 +86,8 @@ internal class AndroidMpvEngine(
 
     override fun setListener(listener: MpvEventListener?) {
         observer?.let { existing ->
-            runCatching { mpv.removeObserver(existing) }
-            runCatching { mpv.removeLogObserver(existing) }
+            runCatching { mpv.removeObserver(existing) }.let { }
+            runCatching { mpv.removeLogObserver(existing) }.let { }
         }
         observer =
             listener?.let {
@@ -100,26 +100,26 @@ internal class AndroidMpvEngine(
 
     fun attachSurface(surface: Surface) {
         callGate.withCall(onClosed = {}) {
-            runCatching { mpv.attachSurface(surface) }
+            runCatching { mpv.attachSurface(surface) }.let { }
         }
     }
 
     fun detachSurface() {
         callGate.withCall(onClosed = {}) {
-            runCatching { mpv.detachSurface() }
+            runCatching { mpv.detachSurface() }.let { }
         }
     }
 
     override fun release() {
         if (!callGate.beginClosing()) return
         observer?.let { existing ->
-            runCatching { mpv.removeObserver(existing) }
-            runCatching { mpv.removeLogObserver(existing) }
+            runCatching { mpv.removeObserver(existing) }.let { }
+            runCatching { mpv.removeLogObserver(existing) }.let { }
         }
         observer = null
         callGate.closeWhenIdle(onWaitStep = { Thread.yield() }) {
-            runCatching { mpv.detachSurface() }
-            runCatching { mpv.destroy() }
+            runCatching { mpv.detachSurface() }.let { }
+            runCatching { mpv.close() }.let { }
         }
     }
 }

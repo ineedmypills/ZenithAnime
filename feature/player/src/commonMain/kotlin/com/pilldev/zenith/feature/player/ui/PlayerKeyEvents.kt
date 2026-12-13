@@ -22,6 +22,7 @@ internal fun handlePlayerKeyEvent(
     onSelectionModeChange: (SelectionMode) -> Unit,
     onBack: () -> Unit,
     hasFocusedControl: Boolean = false,
+    onToggleFullscreen: (() -> Unit)? = null,
 ): Boolean {
     if (event.type != KeyEventType.KeyDown) return false
     return handlePlayerKey(
@@ -37,6 +38,7 @@ internal fun handlePlayerKeyEvent(
         onSelectionModeChange = onSelectionModeChange,
         onBack = onBack,
         hasFocusedControl = hasFocusedControl,
+        onToggleFullscreen = onToggleFullscreen,
     )
 }
 
@@ -53,6 +55,7 @@ internal fun handlePlayerKey(
     onSelectionModeChange: (SelectionMode) -> Unit,
     onBack: () -> Unit,
     hasFocusedControl: Boolean = false,
+    onToggleFullscreen: (() -> Unit)? = null,
 ): Boolean =
     when (key) {
         Key.Spacebar, Key.K, Key.MediaPlayPause -> {
@@ -130,6 +133,14 @@ internal fun handlePlayerKey(
         Key.MediaPrevious -> {
             if (state.currentEpisodeNumber > 1) {
                 component.onIntent(PlayerStore.Intent.SelectEpisode(state.currentEpisodeNumber - 1))
+                true
+            } else {
+                false
+            }
+        }
+        Key.F -> {
+            if (onToggleFullscreen != null) {
+                onToggleFullscreen()
                 true
             } else {
                 false

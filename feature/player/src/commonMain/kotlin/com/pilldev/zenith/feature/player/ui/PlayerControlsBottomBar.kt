@@ -29,10 +29,14 @@ import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SkipPrevious
+import androidx.compose.material.icons.rounded.Fullscreen
+import androidx.compose.material.icons.rounded.FullscreenExit
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
@@ -54,6 +58,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.pilldev.zenith.domain.model.AniSkipResult
 import com.pilldev.zenith.feature.player.model.SelectionMode
+import com.pilldev.zenith.ui.LocalWindowFullscreenController
 import com.pilldev.zenith.ui.components.ZenithRollingDigits
 import com.pilldev.zenith.ui.components.ZenithRollingTimeText
 import com.pilldev.zenith.ui.components.zenithFocusRing
@@ -65,6 +70,7 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import org.jetbrains.compose.resources.stringResource
 import zenith.core.ui.generated.resources.Res
+import zenith.core.ui.generated.resources.desktop_action_fullscreen_toggle
 import zenith.core.ui.generated.resources.player_controls_next_episode
 import zenith.core.ui.generated.resources.player_controls_pause
 import zenith.core.ui.generated.resources.player_controls_play
@@ -133,12 +139,12 @@ public fun PlayerControlsBottomBar(
                                     if (event.type == KeyEventType.KeyDown) {
                                         when (event.key) {
                                             Key.DirectionUp -> {
-                                                runCatching { hudRequesters.playPause.requestFocus() }
+                                                runCatching { hudRequesters.playPause.requestFocus() }.let { }
                                                 true
                                             }
                                             Key.DirectionDown -> {
                                                 if (isManualSkipVisible) {
-                                                    runCatching { hudRequesters.manualSkip.requestFocus() }
+                                                    runCatching { hudRequesters.manualSkip.requestFocus() }.let { }
                                                 }
                                                 true
                                             }
@@ -165,117 +171,166 @@ public fun PlayerControlsBottomBar(
                 )
             }
 
-            // Timecode Row & Secondary Controls
+            // Timecode, Centered Transport Cluster (Desktop), & Secondary Controls
             val displayCur = if (isDraggingSlider) dragPositionMs.toLong() else currentPosition
-            Row(
+            val hasTransportControls = onTogglePlay != null
+            val playInteractionSource = remember { MutableInteractionSource() }
+
+            Box(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    if (onPreviousEpisode != null && hasPreviousEpisode) {
-                        BottomBarTransportIconButton(
-                            icon = Icons.Default.SkipPrevious,
-                            contentDescription = stringResource(Res.string.player_controls_prev_episode),
-                            onClick = onPreviousEpisode,
+                ZenithRollingTimeText(
+                    currentPositionMs = displayCur,
+                    durationMs = duration,
+                    style = LocalEmphasizedTypography.current.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.align(Alignment.CenterStart),
+                )
+
+                if (hasTransportControls) {
+                    Row(
+                        modifier = Modifier.align(Alignment.Center),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        if (onPreviousEpisode != null) {
+                            BottomBarTransportIconButton(
+                                icon = Icons.Default.SkipPrevious,
+                                contentDescription = stringResource(Res.string.player_controls_prev_episode),
+                                enabled = hasPreviousEpisode,
+                                onClick = onPreviousEpisode,
+                            )
+                        }
+
+                        if (onRewind10 != null) {
+                            BottomBarTransportIconButton(
+                                icon = Icons.Default.FastRewind,
+                                contentDescription = stringResource(Res.string.player_controls_seek_back_10),
+                                onClick = onRewind10,
+                            )
+                        }
+
+                        val playDesc = stringResource(
+                            if (isPlaying) Res.string.player_controls_pause else Res.string.player_controls_play,
                         )
+                        PlayerHudTooltip(tooltipText = playDesc) {
+                            FilledIconButton(
+                                onClick = onTogglePlay,
+                                interactionSource = playInteractionSource,
+                                shape = CircleShape,
+                                colors = IconButtonDefaults.filledIconButtonColors(
+                                    containerColor = MaterialTheme.colorScheme.primary,
+                                    contentColor = MaterialTheme.colorScheme.onPrimary,
+                                ),
+                                modifier = Modifier
+                                    .size(44.dp)
+                                    .zenithPointerHand()
+                                    .let { base ->
+                                        if (hudRequesters != null) {
+                                            base.focusRequester(hudRequesters.playPause)
+                                        } else {
+                                            base
+                                        }
+                                    }.zenithFocusRing(
+                                        shape = CircleShape,
+                                        interactionSource = playInteractionSource,
+                                        focusedScale = 1.12f,
+                                        focusable = false,
+                                    ),
+                            ) {
+                                Icon(
+                                    imageVector = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
+                                    contentDescription = playDesc,
+                                    modifier = Modifier.size(26.dp),
+                                )
+                            }
+                        }
+
+                        if (onForward10 != null) {
+                            BottomBarTransportIconButton(
+                                icon = Icons.Default.FastForward,
+                                contentDescription = stringResource(Res.string.player_controls_seek_fwd_10),
+                                onClick = onForward10,
+                            )
+                        }
+
+                        if (onNextEpisode != null) {
+                            BottomBarTransportIconButton(
+                                icon = Icons.Default.SkipNext,
+                                contentDescription = stringResource(Res.string.player_controls_next_episode),
+                                enabled = hasNextEpisode,
+                                onClick = onNextEpisode,
+                            )
+                        }
                     }
-
-                    if (onRewind10 != null) {
-                        BottomBarTransportIconButton(
-                            icon = Icons.Default.FastRewind,
-                            contentDescription = stringResource(Res.string.player_controls_seek_back_10),
-                            onClick = onRewind10,
-                        )
-                    }
-
-                    if (onTogglePlay != null) {
-                        BottomBarTransportIconButton(
-                            icon = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
-                            contentDescription = stringResource(
-                                if (isPlaying) Res.string.player_controls_pause else Res.string.player_controls_play,
-                            ),
-                            iconSize = 26.dp,
-                            tint = MaterialTheme.colorScheme.primary,
-                            onClick = onTogglePlay,
-                        )
-                    }
-
-                    if (onForward10 != null) {
-                        BottomBarTransportIconButton(
-                            icon = Icons.Default.FastForward,
-                            contentDescription = stringResource(Res.string.player_controls_seek_fwd_10),
-                            onClick = onForward10,
-                        )
-                    }
-
-                    if (onNextEpisode != null && hasNextEpisode) {
-                        BottomBarTransportIconButton(
-                            icon = Icons.Default.SkipNext,
-                            contentDescription = stringResource(Res.string.player_controls_next_episode),
-                            onClick = onNextEpisode,
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.width(4.dp))
-
-                    ZenithRollingTimeText(
-                        currentPositionMs = displayCur,
-                        durationMs = duration,
-                        style = LocalEmphasizedTypography.current.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
                 }
 
-                AnimatedVisibility(
-                    visible = isManualSkipVisible,
-                    enter = fadeIn(motion.fastEffects()) + expandHorizontally(motion.defaultSpatial()),
-                    exit = fadeOut(motion.fastEffects()) + shrinkHorizontally(motion.defaultSpatial()),
+                val fullscreenController = LocalWindowFullscreenController.current
+                Row(
+                    modifier = Modifier.align(Alignment.CenterEnd),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    FilledTonalButton(
-                        onClick = onManualSkip,
-                        interactionSource = skipButtonInteractionSource,
-                        modifier = Modifier
-                            .minimumInteractiveComponentSize()
-                            .zenithPointerHand()
-                            .let { base ->
-                                if (hudRequesters != null) {
-                                    base
-                                        .focusRequester(hudRequesters.manualSkip)
-                                        .focusProperties {
-                                            up = hudRequesters.seekBar
-                                            down = FocusRequester.Cancel
-                                            left = FocusRequester.Cancel
-                                            right = FocusRequester.Cancel
-                                        }
-                                } else {
-                                    base
-                                }
-                            }.zenithFocusRing(
-                                shape = CornerLarge,
-                                interactionSource = skipButtonInteractionSource,
-                                focusedScale = 1.05f,
-                                focusable = false,
-                            ),
-                        shape = CornerLarge,
-                        colors = ButtonDefaults.filledTonalButtonColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.80f),
-                            contentColor = MaterialTheme.colorScheme.onSurface,
-                        ),
+                    AnimatedVisibility(
+                        visible = isManualSkipVisible,
+                        enter = fadeIn(motion.fastEffects()) + expandHorizontally(motion.defaultSpatial()),
+                        exit = fadeOut(motion.fastEffects()) + shrinkHorizontally(motion.defaultSpatial()),
                     ) {
-                        Icon(
-                            imageVector = Icons.Default.FastForward,
-                            contentDescription = stringResource(Res.string.player_skip_opening),
-                            modifier = Modifier.size(16.dp),
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        ZenithRollingDigits(
-                            text = stringResource(Res.string.player_skip_seconds_format, skipStepSeconds),
-                            style = LocalEmphasizedTypography.current.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurface,
+                        FilledTonalButton(
+                            onClick = onManualSkip,
+                            interactionSource = skipButtonInteractionSource,
+                            modifier = Modifier
+                                .minimumInteractiveComponentSize()
+                                .zenithPointerHand()
+                                .let { base ->
+                                    if (hudRequesters != null) {
+                                        base
+                                            .focusRequester(hudRequesters.manualSkip)
+                                            .focusProperties {
+                                                up = hudRequesters.seekBar
+                                                down = FocusRequester.Cancel
+                                                left = FocusRequester.Cancel
+                                                right = FocusRequester.Cancel
+                                            }
+                                    } else {
+                                        base
+                                    }
+                                }.zenithFocusRing(
+                                    shape = CornerLarge,
+                                    interactionSource = skipButtonInteractionSource,
+                                    focusedScale = 1.05f,
+                                    focusable = false,
+                                ),
+                            shape = CornerLarge,
+                            colors = ButtonDefaults.filledTonalButtonColors(
+                                containerColor = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.80f),
+                                contentColor = MaterialTheme.colorScheme.onSurface,
+                            ),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.FastForward,
+                                contentDescription = stringResource(Res.string.player_skip_opening),
+                                modifier = Modifier.size(16.dp),
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            ZenithRollingDigits(
+                                text = stringResource(Res.string.player_skip_seconds_format, skipStepSeconds),
+                                style = LocalEmphasizedTypography.current.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
+                    }
+
+                    if (fullscreenController != null) {
+                        BottomBarTransportIconButton(
+                            icon = if (fullscreenController.isFullscreen) {
+                                Icons.Rounded.FullscreenExit
+                            } else {
+                                Icons.Rounded.Fullscreen
+                            },
+                            contentDescription = stringResource(Res.string.desktop_action_fullscreen_toggle),
+                            iconSize = 24.dp,
+                            onClick = fullscreenController.toggleFullscreen,
                         )
                     }
                 }
@@ -289,6 +344,7 @@ private fun BottomBarTransportIconButton(
     icon: ImageVector,
     contentDescription: String,
     onClick: () -> Unit,
+    enabled: Boolean = true,
     iconSize: Dp = 20.dp,
     tint: Color = MaterialTheme.colorScheme.onSurface,
 ) {
@@ -296,12 +352,14 @@ private fun BottomBarTransportIconButton(
     PlayerHudTooltip(tooltipText = contentDescription) {
         IconButton(
             onClick = onClick,
+            enabled = enabled,
             interactionSource = interactionSource,
             modifier = Modifier
                 .minimumInteractiveComponentSize()
-                .zenithPointerHand()
+                .zenithPointerHand(enabled = enabled)
                 .zenithFocusRing(
                     shape = CircleShape,
+                    enabled = enabled,
                     interactionSource = interactionSource,
                     focusedScale = 1.15f,
                     focusable = false,
@@ -311,7 +369,7 @@ private fun BottomBarTransportIconButton(
                 imageVector = icon,
                 contentDescription = contentDescription,
                 modifier = Modifier.size(iconSize),
-                tint = tint,
+                tint = if (enabled) tint else tint.copy(alpha = 0.38f),
             )
         }
     }

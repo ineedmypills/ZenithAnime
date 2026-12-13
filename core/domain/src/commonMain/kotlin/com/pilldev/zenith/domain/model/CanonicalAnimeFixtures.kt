@@ -1,10 +1,9 @@
 package com.pilldev.zenith.domain.model
 
 /**
- * Утвержденные канонические тестовые тайтлы для модульных, интеграционных и UI-тестов.
+ * Canonical anime fixtures for unit, integration, and UI tests.
  */
 public object CanonicalAnimeFixtures {
-    /** 1. Хоримия: Кусочек (ID: 54856, RomCom/Slice of Life) */
     public val HORIMIYA: Anime =
         Anime(
             id = 54856,
@@ -22,7 +21,6 @@ public object CanonicalAnimeFixtures {
                 ),
         )
 
-    /** 2. Обещанный Неверленд (ID: 37779, Mystery/Thriller) */
     public val NEVERLAND: Anime =
         Anime(
             id = 37779,
@@ -40,7 +38,6 @@ public object CanonicalAnimeFixtures {
                 ),
         )
 
-    /** 3. Одинокий рокер! (ID: 47917, Comedy/Music) */
     public val BOCCHI: Anime =
         Anime(
             id = 47917,
@@ -58,6 +55,5 @@ public object CanonicalAnimeFixtures {
                 ),
         )
 
-    /** Список всех канонических тестовых аниме. */
     public val ALL: List<Anime> = listOf(HORIMIYA, NEVERLAND, BOCCHI)
 }

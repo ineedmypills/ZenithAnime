@@ -23,9 +23,7 @@ import dev.chrisbanes.haze.blur.hazeBlur
 import dev.chrisbanes.haze.blur.material3.Material3
 
 /**
- * Унифицированная системная плашка (строка уведомлений/статуса) для всех экранов приложения Zenith.
- * А) При выключенном блюре: прямое продолжение контента с Masked-затемнением (сверху вниз 1 -> 0 прозрачности).
- * Б) При включенном блюре: прямое продолжение контента с Masked-размытием (сверху вниз 1 -> 0 интенсивности).
+ * Status bar overlay using a top-down progressive blur when panel blur is enabled, or a fading scrim otherwise.
  */
 @Composable
 public fun ZenithSystemTopBarOverlay(

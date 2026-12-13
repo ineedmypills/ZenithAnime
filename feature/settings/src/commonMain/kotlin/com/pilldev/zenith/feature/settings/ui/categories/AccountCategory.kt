@@ -106,8 +106,7 @@ public fun AccountCategory(
     val isNavRail = rememberNavigationSuiteType() == NavigationSuiteType.NavigationRail
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
     val bottomSpacerHeight by animateDpAsState(
-        targetValue = com.pilldev.zenith.ui.layout
-            .zenithBottomContentPadding(),
+        targetValue = com.pilldev.zenith.ui.layout.zenithBottomContentPadding(),
         animationSpec = MaterialTheme.zenithMotion.defaultSpatial(),
         label = "account_bottom_spacer",
     )
@@ -189,7 +188,7 @@ public fun AccountCategory(
                                     }
                                 },
                                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                                headlineContent = {
+                                content = {
                                     Text(stringResource(Res.string.account_google_backup_title))
                                 },
                             )
@@ -200,8 +199,7 @@ public fun AccountCategory(
                                     optionId = com.pilldev.zenith.domain.model.AppOptionId.GOOGLE_DRIVE_SYNC,
                                     capabilities = deviceCapabilities,
                                     providers = com.pilldev.zenith.domain.model.ProviderAvailability.NONE,
-                                    input = com.pilldev.zenith.domain.model
-                                        .OptionCompatibilityInput(),
+                                    input = com.pilldev.zenith.domain.model.OptionCompatibilityInput(),
                                 )
                             }
                             val driveEnabled = driveAvailability is com.pilldev.zenith.domain.model.OptionAvailability.Available
@@ -309,7 +307,7 @@ public fun AccountCategory(
                                 )
                             },
                             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                            headlineContent = {
+                            content = {
                                 Text(stringResource(Res.string.account_offline_mode_title))
                             },
                         )
@@ -342,7 +340,7 @@ public fun AccountCategory(
                                 )
                             },
                             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                            headlineContent = {
+                            content = {
                                 Text(stringResource(Res.string.account_memory_management_title))
                             },
                         )
@@ -375,7 +373,7 @@ public fun AccountCategory(
                                 )
                             },
                             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                            headlineContent = {
+                            content = {
                                 Text(stringResource(Res.string.bookmark_import_title))
                             },
                         )

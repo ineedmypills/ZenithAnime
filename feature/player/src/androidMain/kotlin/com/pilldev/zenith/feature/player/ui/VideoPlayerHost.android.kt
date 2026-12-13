@@ -121,7 +121,7 @@ public actual fun VideoPlayerHost(
             Logger.withTag("AndroidPip").w(error) { "Failed to register PiP action receiver" }
         }
         onDispose {
-            runCatching { context.unregisterReceiver(receiver) }
+            runCatching { context.unregisterReceiver(receiver) }.let { }
         }
     }
 

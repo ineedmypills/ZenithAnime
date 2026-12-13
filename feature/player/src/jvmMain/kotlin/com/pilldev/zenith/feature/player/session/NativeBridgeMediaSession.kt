@@ -188,7 +188,7 @@ internal class NativeBridgeMediaSession(
             metadata?.let {
                 if (it.subtitle.isNotBlank()) "Ep. ${it.episodeNumber} • ${it.subtitle}" else "Ep. ${it.episodeNumber}"
             }
-        runCatching { backend.updateMetadata(ctx, title, subtitle) }
+        runCatching { backend.updateMetadata(ctx, title, subtitle) }.let { }
     }
 
     override fun updatePlaybackState(state: MediaSessionPlaybackState) {
@@ -204,7 +204,7 @@ internal class NativeBridgeMediaSession(
                 speed = state.speed.toDouble(),
                 commandMask = mask,
             )
-        }
+        }.let { }
     }
 
     @Synchronized
@@ -217,7 +217,7 @@ internal class NativeBridgeMediaSession(
         nativeContext = null
         commandHandler = null
         callbackRef = null
-        runCatching { backend.destroy(ctx) }
+        runCatching { backend.destroy(ctx) }.let { }
     }
 
     internal companion object {

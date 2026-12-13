@@ -16,7 +16,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -249,8 +250,7 @@ public fun DownloadManagerPanel(
                     optionId = com.pilldev.zenith.domain.model.AppOptionId.DOWNLOAD_START,
                     capabilities = deviceCapabilities,
                     providers = com.pilldev.zenith.domain.model.ProviderAvailability.NONE,
-                    input = com.pilldev.zenith.domain.model
-                        .OptionCompatibilityInput(),
+                    input = com.pilldev.zenith.domain.model.OptionCompatibilityInput(),
                 )
             }
             val downloadAllowed = downloadCompat is com.pilldev.zenith.domain.model.OptionAvailability.Available
@@ -402,7 +402,11 @@ public fun DownloadManagerPanel(
             }
         }
         else -> {
-            val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+            val sheetState =
+                rememberBottomSheetState(
+                    initialValue = SheetValue.Hidden,
+                    enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+                )
             ModalBottomSheet(
                 onDismissRequest = onDismissRequest,
                 sheetState = sheetState,

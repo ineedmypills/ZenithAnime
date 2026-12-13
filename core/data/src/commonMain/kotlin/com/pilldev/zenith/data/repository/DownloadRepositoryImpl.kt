@@ -70,7 +70,7 @@ class DownloadRepositoryImpl
                         .getDownloads()
                         .filter { it.status == DownloadStatus.DOWNLOADING.name || it.status == DownloadStatus.PENDING.name }
                         .forEach { startDownloadJob(MediaId(it.mediaId), it.episodeNumber) }
-                }
+                }.let { }
             }
         }
 

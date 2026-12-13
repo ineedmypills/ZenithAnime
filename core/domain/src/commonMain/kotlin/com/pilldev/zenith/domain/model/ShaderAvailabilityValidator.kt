@@ -287,7 +287,8 @@ public object ShaderAvailabilityValidator {
         return ShaderAvailability.AVAILABLE
     }
 
-    public fun isComputeShader(shaderName: String): Boolean = shaderName.contains("CMP", ignoreCase = true) || shaderName.contains("ArtCNN", ignoreCase = true)
+    public fun isComputeShader(shaderName: String): Boolean =
+        shaderName.contains("CMP", ignoreCase = true) || shaderName.contains("ArtCNN", ignoreCase = true)
 
     private fun checkCommonShaderPreconditions(
         decoderType: String,

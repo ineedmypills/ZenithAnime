@@ -65,10 +65,7 @@ public fun HomeScreenSkeleton(
             modifier =
                 Modifier
                     .fillMaxSize()
-                    .padding(
-                        bottom = com.pilldev.zenith.ui.layout
-                            .zenithBottomContentPadding()
-                    ),
+                    .padding(bottom = com.pilldev.zenith.ui.layout.zenithBottomContentPadding()),
         ) {
             // Hero banner placeholder matching real HeroBanner height
             Card(

@@ -41,7 +41,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.intl.Locale
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.pilldev.zenith.feature.settings.ui.categories.ProviderIconSquircle
@@ -92,7 +92,7 @@ public fun InstalledProviderCard(
 ) {
     val manifest = provider.manifest
     val isCardSelected = isSelected && showToggle
-    val currentLanguage = Locale.current.language
+    val currentLanguage = LocalLocale.current.language
     val displayName = manifest.localizedName(currentLanguage).ifBlank { manifest.name }
 
     val motion = MaterialTheme.zenithMotion
@@ -178,6 +178,8 @@ public fun InstalledProviderCard(
                                 text = "v${manifest.version}",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                softWrap = false,
                             )
 
                             val supportedModes = manifest.supportedModes
@@ -242,6 +244,8 @@ public fun InstalledProviderCard(
                                         style = MaterialTheme.typography.labelSmall,
                                         fontWeight = FontWeight.SemiBold,
                                         color = badgeContent,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
                                         modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
                                     )
                                 }

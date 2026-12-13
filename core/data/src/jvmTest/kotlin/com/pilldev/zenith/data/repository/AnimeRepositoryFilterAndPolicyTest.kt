@@ -55,9 +55,7 @@ class AnimeRepositoryFilterAndPolicyTest {
                     )
 
                     override suspend fun initialize(context: ProviderContext) = Unit
-
                     override suspend fun dispose() = Unit
-
                     override suspend fun test(context: ProviderContext) = ProviderTestResult.Success("ok")
 
                     override suspend fun search(
@@ -79,9 +77,11 @@ class AnimeRepositoryFilterAndPolicyTest {
                         )
                     }
 
-                    override suspend fun getDetails(mediaRef: MediaRef): ProviderResult<CatalogMediaDetails> = ProviderResult.Failure("unused")
+                    override suspend fun getDetails(mediaRef: MediaRef): ProviderResult<CatalogMediaDetails> =
+                        ProviderResult.Failure("unused")
 
-                    override suspend fun getHomeSections(): ProviderResult<List<CatalogSection>> = ProviderResult.Success(emptyList())
+                    override suspend fun getHomeSections(): ProviderResult<List<CatalogSection>> =
+                        ProviderResult.Success(emptyList())
 
                     override suspend fun getFilters(): ProviderResult<List<FilterGroup>> =
                         ProviderResult.Success(
@@ -146,15 +146,10 @@ class AnimeRepositoryFilterAndPolicyTest {
 
     private class FakeFtsDao : ZenithAnimeFtsDao {
         override suspend fun insert(entity: AnimeFtsEntity) = Unit
-
         override suspend fun insertAll(entities: List<AnimeFtsEntity>) = Unit
-
         override suspend fun search(query: String): List<AnimeFtsEntity> = emptyList()
-
         override suspend fun searchMediaIds(query: String): List<String> = emptyList()
-
         override suspend fun deleteByMediaId(mediaId: String) = Unit
-
         override suspend fun clear() = Unit
     }
 }

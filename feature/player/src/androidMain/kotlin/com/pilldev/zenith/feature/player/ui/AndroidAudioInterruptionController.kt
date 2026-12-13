@@ -129,7 +129,7 @@ internal class AndroidAudioInterruptionController(
 
     private fun unregisterNoisyReceiver() {
         if (!noisyReceiverRegistered) return
-        runCatching { context.unregisterReceiver(noisyReceiver) }
+        runCatching { context.unregisterReceiver(noisyReceiver) }.let { }
         noisyReceiverRegistered = false
     }
 }

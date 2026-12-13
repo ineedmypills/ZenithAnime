@@ -21,6 +21,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
@@ -106,6 +107,7 @@ public fun DetailsScreen(
 
     var showShareDialog by rememberSaveable { mutableStateOf(false) }
     var showFullScreenPoster by rememberSaveable { mutableStateOf(false) }
+    var posterBounds by remember { mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
 
     val detailPrimary = MaterialTheme.colorScheme.primary
     val onDetailPrimary = MaterialTheme.colorScheme.onPrimary
@@ -169,6 +171,7 @@ public fun DetailsScreen(
                                     onDismissShareDialog = { showShareDialog = false },
                                     isDownloadManagerOpen = downloadManagerSlot.child != null,
                                     onPosterClick = { showFullScreenPoster = true },
+                                    onPosterBoundsChanged = { posterBounds = it },
                                     onWatchClick = watchClick,
                                     onOpenDownloadManager = { component.onOpenDownloadManager() },
                                     onBookmarkStatusChange = { status ->
@@ -229,6 +232,7 @@ public fun DetailsScreen(
                                             Modifier
                                         },
                                     onPosterClick = { showFullScreenPoster = true },
+                                    onPosterBoundsChanged = { posterBounds = it },
                                     onUpdateImmersiveColor =
                                         if (immersiveColor == null) {
                                             { url, color ->
@@ -441,6 +445,7 @@ public fun DetailsScreen(
             visible = showFullScreenPoster,
             anime = detail,
             posterUrl = displayPoster,
+            sourceBounds = posterBounds,
             onDismiss = { showFullScreenPoster = false },
         )
     }

@@ -157,7 +157,7 @@ public fun UnifiedMirrorSettingsCard(
                         onCheckedChange = { component.setAutoMirror(it) },
                     )
                 },
-                headlineContent = {
+                content = {
                     Text(
                         text = stringResource(Res.string.provider_mirrors_auto_select_title),
                         style = MaterialTheme.typography.bodyLarge,

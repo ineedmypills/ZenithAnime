@@ -104,7 +104,7 @@ internal class MacosObjcRuntimeMediaSession : PlatformMediaSession {
             val center = getDefaultCenter(lib) ?: return
             val setInfoSel = lib.selRegisterName("setNowPlayingInfo:")
             lib.objcMsgSend(center, setInfoSel, null as Pointer?)
-        }
+        }.let { }
         currentTitle = null
         currentArtist = null
         initialized = false
@@ -142,7 +142,7 @@ internal class MacosObjcRuntimeMediaSession : PlatformMediaSession {
 
             lib.objcMsgSend(center, lib.selRegisterName("setNowPlayingInfo:"), dict)
             lib.objcMsgSend(center, lib.selRegisterName("setPlaybackState:"), playbackState)
-        }
+        }.let { }
     }
 
     private fun getDefaultCenter(lib: LibObjC): Pointer? {

@@ -123,10 +123,7 @@ class DynamicStreamProxyTest {
             val proxy = DynamicStreamProxy(httpClient, testDispatchers)
 
             try {
-                val upstreamPort = upstreamServer.engine
-                    .resolvedConnectors()
-                    .first()
-                    .port
+                val upstreamPort = upstreamServer.engine.resolvedConnectors().first().port
                 val proxiedEntryUrl =
                     proxy.start(
                         streamUrl = "http://127.0.0.1:$upstreamPort/hls/master.m3u8",

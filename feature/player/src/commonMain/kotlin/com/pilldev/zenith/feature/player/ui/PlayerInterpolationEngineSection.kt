@@ -5,29 +5,17 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Text
-import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.pilldev.zenith.domain.model.AppPlatform
 import com.pilldev.zenith.domain.model.EffectInteractionReason
@@ -41,9 +29,9 @@ import com.pilldev.zenith.feature.player.component.PlayerComponent
 import com.pilldev.zenith.ui.LocalPlatformInfoProvider
 import com.pilldev.zenith.ui.components.EffectConflictBanner
 import com.pilldev.zenith.ui.components.EffectInteractionBanner
+import com.pilldev.zenith.ui.components.ExpressiveSectionHeader
 import com.pilldev.zenith.ui.components.rememberIsMobile
 import com.pilldev.zenith.ui.components.rememberVulkanSupported
-import com.pilldev.zenith.ui.components.zenithFocusRing
 import com.pilldev.zenith.ui.format.localizedActionLabel
 import com.pilldev.zenith.ui.format.localizedMessage
 import com.pilldev.zenith.ui.format.localizedSolution
@@ -142,97 +130,48 @@ internal fun PlayerInterpolationEngineSection(
     }
 
     Column(modifier = modifier.fillMaxWidth()) {
-        Text(
+        ExpressiveSectionHeader(
             text = stringResource(Res.string.player_interpolation_engine_title),
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary,
         )
 
-        Spacer(modifier = Modifier.height(8.dp))
-
-        Card(
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainer,
-            ),
-            shape = MaterialTheme.shapes.medium,
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .selectableGroup(),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            Column(modifier = Modifier.padding(8.dp).selectableGroup()) {
-                engines.forEach { item ->
-                    val availability = InterpolationAvailabilityValidator.checkEngine(
-                        engine = item.engine,
-                        decoderType = effectiveDecoderType,
-                        isMobile = isMobile,
-                        vsStatus = vsStatus,
-                        isVulkanHardwareSupported = isVulkanSupported,
-                        isSoftwareRenderTier = isSoftwareRenderTier,
-                        activeVo = activeVo,
-                        rifeModel = rifeConfig.model,
-                        rifeCustomVpyPath = rifeConfig.customVpyPath,
-                    )
-                    val isSelected = activeEngine == item.engine
-                    val isEnabled = availability.isAvailable
-
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(MaterialTheme.shapes.small)
-                            .zenithFocusRing(shape = MaterialTheme.shapes.small, enabled = isEnabled, focusable = false)
-                            .selectable(
-                                selected = isSelected,
-                                enabled = isEnabled,
-                                role = Role.RadioButton,
-                                onClick = {
-                                    settings.setInterpolationEngine(item.engine)
-                                },
-                            ).minimumInteractiveComponentSize()
-                            .padding(vertical = 6.dp, horizontal = 8.dp),
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            RadioButton(
-                                selected = isSelected,
-                                onClick = null,
-                                enabled = isEnabled,
-                            )
-                            Spacer(modifier = Modifier.width(12.dp))
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = item.title,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
-                                    color = when {
-                                        !isEnabled -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-                                        isSelected -> MaterialTheme.colorScheme.primary
-                                        else -> MaterialTheme.colorScheme.onSurface
-                                    },
-                                )
-                                Text(
-                                    text = item.description,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = if (isEnabled) 1.0f else 0.38f),
-                                )
-                            }
-                        }
-                        val disabledReason = availability.reason?.localizedMessage()
-                        val disabledSolution = availability.resolution?.localizedSolution()
-                        if (!isEnabled && disabledReason != null) {
-                            Text(
-                                text =
-                                    if (disabledSolution != null) {
-                                        "$disabledReason $disabledSolution"
-                                    } else {
-                                        disabledReason
-                                    },
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.error,
-                                modifier = Modifier.padding(start = 36.dp, top = 2.dp, bottom = 2.dp),
-                            )
-                        }
-                    }
+            engines.forEachIndexed { index, item ->
+                val availability = InterpolationAvailabilityValidator.checkEngine(
+                    engine = item.engine,
+                    decoderType = effectiveDecoderType,
+                    isMobile = isMobile,
+                    vsStatus = vsStatus,
+                    isVulkanHardwareSupported = isVulkanSupported,
+                    isSoftwareRenderTier = isSoftwareRenderTier,
+                    activeVo = activeVo,
+                    rifeModel = rifeConfig.model,
+                    rifeCustomVpyPath = rifeConfig.customVpyPath,
+                )
+                val isSelected = activeEngine == item.engine
+                val isEnabled = availability.isAvailable
+                val disabledReason = availability.reason?.localizedMessage()
+                val disabledSolution = availability.resolution?.localizedSolution()
+                val errorText = if (!isEnabled && disabledReason != null) {
+                    if (disabledSolution != null) "$disabledReason $disabledSolution" else disabledReason
+                } else {
+                    null
                 }
+
+                PlayerExpressiveOptionRow(
+                    selected = isSelected,
+                    enabled = isEnabled,
+                    title = item.title,
+                    subtitle = item.description,
+                    errorText = errorText,
+                    index = index,
+                    count = engines.size,
+                    onClick = { settings.setInterpolationEngine(item.engine) },
+                )
             }
         }
 

@@ -53,7 +53,7 @@ internal actual fun PlatformWebAuthBody(
                     if (isSafeWebUrl(component.url)) {
                         runCatching {
                             uriHandler.openUri(component.url)
-                        }
+                        }.let { }
                     }
                 },
                 modifier = Modifier.minimumInteractiveComponentSize(),

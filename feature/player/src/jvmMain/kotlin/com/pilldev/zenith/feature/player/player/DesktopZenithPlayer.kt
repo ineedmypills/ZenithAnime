@@ -72,10 +72,27 @@ public class DesktopZenithPlayer private constructor(
         File(System.getProperty("java.io.tmpdir"), "zenith_desktop_ambient.jpg")
     }
 
+    private var lastRedrawCallback: (() -> Unit)? = null
+    private var attachedCanvas: Canvas? = null
+
     public fun checkMpvAvailability(): MpvInstallGuide = MpvDetector.getGuide(forceRefresh = true).also { _mpvGuide.value = it }
+
+    override fun recreateEngineForBackendChange() {
+        if (isReleased) return
+        val canvas = attachedCanvas
+        if (mpvRenderer.isAttached.value) {
+            detachRenderer()
+            detachEngine()
+            attachRenderer(lastRedrawCallback)
+        } else if (canvas != null && canvas.isDisplayable) {
+            detachEngine()
+            attachCanvas(canvas)
+        }
+    }
 
     public fun attachRenderer(onRedraw: (() -> Unit)? = null): Boolean {
         if (isReleased) return false
+        lastRedrawCallback = onRedraw
         if (engine == null) {
             val options =
                 initialOptions()
@@ -104,6 +121,7 @@ public class DesktopZenithPlayer private constructor(
 
     public fun attachCanvas(canvas: Canvas) {
         if (isReleased) return
+        attachedCanvas = canvas
 
         fun bindDisplayableCanvas() {
             if (!canvas.isDisplayable) return
@@ -233,6 +251,6 @@ public class DesktopZenithPlayer private constructor(
         detachRenderer()
         detachCanvas()
         super.release()
-        runCatching { tempAmbientFile.delete() }
+        runCatching { tempAmbientFile.delete() }.let { }
     }
 }

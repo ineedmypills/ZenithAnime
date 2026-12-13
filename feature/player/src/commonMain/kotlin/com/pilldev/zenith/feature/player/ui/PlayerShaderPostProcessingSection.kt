@@ -9,8 +9,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
@@ -31,6 +29,7 @@ import com.pilldev.zenith.domain.model.ShaderConflictResolution
 import com.pilldev.zenith.feature.player.component.PlayerComponent
 import com.pilldev.zenith.ui.LocalPlatformInfoProvider
 import com.pilldev.zenith.ui.components.EffectConflictBanner
+import com.pilldev.zenith.ui.components.ExpressiveSectionHeader
 import com.pilldev.zenith.ui.components.rememberVulkanSupported
 import com.pilldev.zenith.ui.components.zenithFocusRing
 import com.pilldev.zenith.ui.format.localizedMessage
@@ -41,8 +40,14 @@ import zenith.core.ui.generated.resources.player_shader_action_switch_to_hw_copy
 import zenith.core.ui.generated.resources.player_shader_post_cas
 import zenith.core.ui.generated.resources.player_shader_post_cas_desc
 import zenith.core.ui.generated.resources.player_shader_post_cas_intensity
+import zenith.core.ui.generated.resources.player_shader_post_darken
+import zenith.core.ui.generated.resources.player_shader_post_darken_desc
+import zenith.core.ui.generated.resources.player_shader_post_deblur
+import zenith.core.ui.generated.resources.player_shader_post_deblur_desc
 import zenith.core.ui.generated.resources.player_shader_post_krig
 import zenith.core.ui.generated.resources.player_shader_post_krig_desc
+import zenith.core.ui.generated.resources.player_shader_post_thin
+import zenith.core.ui.generated.resources.player_shader_post_thin_desc
 import zenith.core.ui.generated.resources.player_shader_post_title
 import zenith.core.ui.generated.resources.shader_action_enable_gpu_next
 import kotlin.math.roundToInt
@@ -87,19 +92,11 @@ internal fun PlayerShaderPostProcessingSection(
     val descColor = if (contentEnabled) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
 
     Column(modifier = modifier.fillMaxWidth()) {
-        Text(
+        ExpressiveSectionHeader(
             text = stringResource(Res.string.player_shader_post_title),
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary,
         )
 
-        Spacer(modifier = Modifier.height(8.dp))
-
-        Card(
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-            shape = MaterialTheme.shapes.medium,
-        ) {
+        PlayerSheetCard {
             Column(modifier = Modifier.padding(16.dp)) {
                 PostProcessingSwitchRow(
                     title = stringResource(Res.string.player_shader_post_krig),
@@ -146,8 +143,15 @@ internal fun PlayerShaderPostProcessingSection(
                             color = if (contentEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primary.copy(alpha = 0.38f),
                         )
                     }
+                    val strengthSliderState = androidx.compose.runtime.remember {
+                        androidx.compose.material3.SliderState(
+                            value = anime4kStrength,
+                            trackRange = 0.0f..3.0f,
+                        )
+                    }
+                    strengthSliderState.value = anime4kStrength
                     Slider(
-                        value = anime4kStrength,
+                        state = strengthSliderState,
                         enabled = contentEnabled,
                         onValueChange = {
                             playerSettingsManager.setAnime4kStrength(it)
@@ -157,7 +161,6 @@ internal fun PlayerShaderPostProcessingSection(
                                 hdrContrast = 1.0f,
                             )
                         },
-                        valueRange = 0.0f..3.0f,
                     )
                 }
             }

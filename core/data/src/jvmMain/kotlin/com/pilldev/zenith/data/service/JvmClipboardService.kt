@@ -14,6 +14,6 @@ public class JvmClipboardService : ClipboardService {
         runCatching {
             val selection = StringSelection(text)
             Toolkit.getDefaultToolkit().systemClipboard.setContents(selection, selection)
-        }
+        }.let { }
     }
 }

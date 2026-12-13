@@ -57,7 +57,7 @@ internal class MpvAmbientSampler(
             } finally {
                 frame.release()
             }
-        }
+        }.let { }
     }
 
     companion object {

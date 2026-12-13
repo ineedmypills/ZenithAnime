@@ -150,7 +150,6 @@ class PaletteCacheTest {
         // Most recent must exist
         assertNotNull(paletteCache.getColor("https://image.test/700.jpg"))
 
-        // Clear all works
         paletteCache.clear()
         assertNull(paletteCache.getColor("https://image.test/700.jpg"))
     }

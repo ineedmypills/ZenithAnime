@@ -36,7 +36,7 @@ public class ZenithMediaPlaybackService : Service() {
                 activeNotification?.let { notification ->
                     runCatching {
                         NotificationManagerCompat.from(this).notify(NOTIFICATION_ID, notification)
-                    }
+                    }.let { }
                 }
             }
             else -> {
@@ -114,7 +114,7 @@ public class ZenithMediaPlaybackService : Service() {
                 NotificationManagerCompat.from(context).cancel(NOTIFICATION_ID)
                 val intent = Intent(context, ZenithMediaPlaybackService::class.java).setAction(ACTION_STOP)
                 context.stopService(intent)
-            }
+            }.let { }
         }
     }
 }

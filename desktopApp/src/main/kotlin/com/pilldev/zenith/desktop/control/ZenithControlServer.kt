@@ -143,7 +143,7 @@ public class ZenithControlServer(
         logger.i { "Stopping Zenith Control Server on port $actualPort" }
         serverJob?.cancel()
         serverJob = null
-        runCatching { serverSocket?.close() }
+        runCatching { serverSocket?.close() }.let { }
         serverSocket = null
         scope.cancel()
     }

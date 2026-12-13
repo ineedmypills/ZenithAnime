@@ -56,7 +56,7 @@ class AnimePosterResolver
                                         timestamp = now,
                                     ),
                                 )
-                            }
+                            }.let { }
                             return@withContext ResolvedPoster(
                                 url = catalogPoster,
                                 provider = normalized,
@@ -168,7 +168,7 @@ class AnimePosterResolver
                                         .toEpochMilliseconds(),
                             ),
                         )
-                    }
+                    }.let { }
                 }
                 url
             }

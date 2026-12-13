@@ -125,7 +125,7 @@ class JLibtorrentClient
             runCatching {
                 System.loadLibrary("jlibtorrent-2.0.12.7")
             }.onFailure {
-                runCatching { System.loadLibrary("jlibtorrent") }
+                runCatching { System.loadLibrary("jlibtorrent") }.let { }
             }
             runCatching {
                 FileSystem.SYSTEM.listOrNull(context.cacheDir)?.forEach { file ->
@@ -133,7 +133,7 @@ class JLibtorrentClient
                         FileSystem.SYSTEM.delete(file, mustExist = false)
                     }
                 }
-            }
+            }.let { }
             val newSession = SessionManager()
             newSession.addListener(alertListener)
             newSession.start()
@@ -213,7 +213,7 @@ class JLibtorrentClient
             updateJob =
                 clientScope.launch {
                     while (isRunning) {
-                        runCatching { pollStatus() }
+                        runCatching { pollStatus() }.let { }
                         delay(1.seconds)
                     }
                 }
@@ -261,7 +261,7 @@ class JLibtorrentClient
                         handle.pause()
                         activeSession.remove(handle)
                     }
-                }
+                }.let { }
             }
             torrentHandle = null
             _proxyUrl.value = null
@@ -278,7 +278,7 @@ class JLibtorrentClient
             runCatching {
                 activeSession.removeListener(alertListener)
                 activeSession.stop()
-            }
+            }.let { }
             session = null
             isSessionStarted = false
         }

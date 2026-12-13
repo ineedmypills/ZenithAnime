@@ -358,11 +358,7 @@ private fun DesktopWindowScope(
         val isLowPerf by component.systemStatusManager.isPowerSaveMode.collectAsState()
         val isOfflineModeUserEnabled by component.playerSettingsManager.isOfflineMode.collectAsState()
         val vsStatus by component.playerSettingsManager.vapourSynthStatus.collectAsState()
-        val hasMpv = remember {
-            com.pilldev.zenith.feature.player.player.mpv.MpvDetector
-                .getGuide()
-                .isInstalled
-        }
+        val hasMpv = remember { com.pilldev.zenith.feature.player.player.mpv.MpvDetector.getGuide().isInstalled }
         val desktopCapabilities = com.pilldev.zenith.ui.compatibility.rememberPlatformDeviceCapabilities(
             isPowerSaveMode = isLowPerf,
             isOffline = isOfflineModeUserEnabled,
@@ -376,30 +372,37 @@ private fun DesktopWindowScope(
             com.pilldev.zenith.ui.compatibility.LocalDeviceCapabilities provides desktopCapabilities,
         ) {
             ZenithTheme(
-                darkModeConfig = darkModeConfig,
-                themeMode = currentThemeMode,
-                amoledMode = isAmoled,
-                isImmersiveEnabled = isImmersiveEnabled && !isLowPerf,
-                isBlurEnabled = isBlurEnabled && !isLowPerf,
-                isBlurPanelsEnabled = isBlurPanelsEnabled,
-                isBlurCardsEnabled = isBlurCardsEnabled,
-                isBlurDetailsEnabled = isBlurDetailsEnabled,
-                isDynamicIconColorEnabled = isDynamicIconColorEnabled,
-                isLowPerf = isLowPerf,
-            ) {
-                CompositionLocalProvider(
-                    LocalHazeState provides mainHazeState,
-                    com.pilldev.zenith.ui.haptic.LocalHapticManager provides component.hapticFeedbackManager,
-                    com.pilldev.zenith.ui.permission.LocalNotificationPermissionManager provides component.notificationPermissionManager,
-                    com.pilldev.zenith.ui.updater.LocalAppUpdater provides component.appUpdater,
-                ) {
-                    RootContent(
-                        component = rootComponent,
-                        onToggleFullscreen = toggleFullscreen,
-                        onToggleTheme = toggleTheme,
-                    )
-                }
+            darkModeConfig = darkModeConfig,
+            themeMode = currentThemeMode,
+            amoledMode = isAmoled,
+            isImmersiveEnabled = isImmersiveEnabled && !isLowPerf,
+            isBlurEnabled = isBlurEnabled && !isLowPerf,
+            isBlurPanelsEnabled = isBlurPanelsEnabled,
+            isBlurCardsEnabled = isBlurCardsEnabled,
+            isBlurDetailsEnabled = isBlurDetailsEnabled,
+            isDynamicIconColorEnabled = isDynamicIconColorEnabled,
+            isLowPerf = isLowPerf,
+        ) {
+            val fullscreenController = remember(windowState.placement) {
+                com.pilldev.zenith.ui.WindowFullscreenController(
+                    isFullscreen = windowState.placement == WindowPlacement.Fullscreen,
+                    toggleFullscreen = toggleFullscreen,
+                )
             }
+            CompositionLocalProvider(
+                LocalHazeState provides mainHazeState,
+                com.pilldev.zenith.ui.LocalWindowFullscreenController provides fullscreenController,
+                com.pilldev.zenith.ui.haptic.LocalHapticManager provides component.hapticFeedbackManager,
+                com.pilldev.zenith.ui.permission.LocalNotificationPermissionManager provides component.notificationPermissionManager,
+                com.pilldev.zenith.ui.updater.LocalAppUpdater provides component.appUpdater,
+            ) {
+                RootContent(
+                    component = rootComponent,
+                    onToggleFullscreen = toggleFullscreen,
+                    onToggleTheme = toggleTheme,
+                )
+            }
+        }
         }
     }
 }

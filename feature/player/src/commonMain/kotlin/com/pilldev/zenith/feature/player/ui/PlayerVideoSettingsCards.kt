@@ -12,8 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButton
@@ -32,6 +30,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.pilldev.zenith.ui.components.ExpressiveSectionHeader
 import com.pilldev.zenith.ui.components.zenithFocusRing
 import org.jetbrains.compose.resources.stringResource
 import zenith.core.ui.generated.resources.Res
@@ -177,20 +176,12 @@ internal fun PlayerToneMappingCard(
     modifier: Modifier = Modifier,
     onSwitchToHwPlus: (() -> Unit)? = null,
 ) {
-    Text(
-        text = stringResource(Res.string.player_video_tone_mapping_title),
-        style = MaterialTheme.typography.titleSmall,
-        fontWeight = FontWeight.Bold,
-        color = MaterialTheme.colorScheme.primary,
-    )
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        ExpressiveSectionHeader(
+            text = stringResource(Res.string.player_video_tone_mapping_title),
+        )
 
-    Card(
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-        ),
-        shape = MaterialTheme.shapes.medium,
-        modifier = modifier,
-    ) {
+        PlayerSheetCard(modifier = modifier) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
                 text = stringResource(Res.string.player_video_tone_mapping_desc),
@@ -253,6 +244,7 @@ internal fun PlayerToneMappingCard(
                 }
             }
         }
+        }
     }
 }
 
@@ -272,20 +264,12 @@ internal fun PlayerAmbientModeCard(
     onAnamorphicExponentChange: (Float) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Text(
-        text = stringResource(Res.string.player_ambient_mode_title),
-        style = MaterialTheme.typography.titleSmall,
-        fontWeight = FontWeight.Bold,
-        color = MaterialTheme.colorScheme.primary,
-    )
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        ExpressiveSectionHeader(
+            text = stringResource(Res.string.player_ambient_mode_title),
+        )
 
-    Card(
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-        ),
-        shape = MaterialTheme.shapes.medium,
-        modifier = modifier,
-    ) {
+        PlayerSheetCard(modifier = modifier) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(
                 modifier = Modifier
@@ -343,6 +327,7 @@ internal fun PlayerAmbientModeCard(
                             selected = isSelected,
                             onClick = { onSelectAmbientType(modeKey) },
                             shape = shape,
+                            colors = playerSheetSegmentedColors(),
                             modifier = Modifier.zenithFocusRing(shape = shape, focusable = false),
                         ) {
                             Text(
@@ -372,10 +357,16 @@ internal fun PlayerAmbientModeCard(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    val cropSliderState = androidx.compose.runtime.remember {
+                        androidx.compose.material3.SliderState(
+                            value = anamorphicCrop,
+                            trackRange = 0.0f..0.08f,
+                        )
+                    }
+                    cropSliderState.value = anamorphicCrop
                     Slider(
-                        value = anamorphicCrop,
+                        state = cropSliderState,
                         onValueChange = onAnamorphicCropChange,
-                        valueRange = 0.0f..0.08f,
                         modifier = Modifier.fillMaxWidth(),
                     )
 
@@ -386,10 +377,16 @@ internal fun PlayerAmbientModeCard(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    val safeZoneSliderState = androidx.compose.runtime.remember {
+                        androidx.compose.material3.SliderState(
+                            value = anamorphicSafeZone,
+                            trackRange = 0.50f..0.90f,
+                        )
+                    }
+                    safeZoneSliderState.value = anamorphicSafeZone
                     Slider(
-                        value = anamorphicSafeZone,
+                        state = safeZoneSliderState,
                         onValueChange = onAnamorphicSafeZoneChange,
-                        valueRange = 0.50f..0.90f,
                         modifier = Modifier.fillMaxWidth(),
                     )
 
@@ -400,10 +397,16 @@ internal fun PlayerAmbientModeCard(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    val exponentSliderState = androidx.compose.runtime.remember {
+                        androidx.compose.material3.SliderState(
+                            value = anamorphicExponent,
+                            trackRange = 1.2f..3.5f,
+                        )
+                    }
+                    exponentSliderState.value = anamorphicExponent
                     Slider(
-                        value = anamorphicExponent,
+                        state = exponentSliderState,
                         onValueChange = onAnamorphicExponentChange,
-                        valueRange = 1.2f..3.5f,
                         modifier = Modifier.fillMaxWidth(),
                     )
                 } else {
@@ -412,14 +415,21 @@ internal fun PlayerAmbientModeCard(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    val intensitySliderState = androidx.compose.runtime.remember {
+                        androidx.compose.material3.SliderState(
+                            value = ambientIntensity,
+                            trackRange = 0.2f..1.0f,
+                        )
+                    }
+                    intensitySliderState.value = ambientIntensity
                     Slider(
-                        value = ambientIntensity,
+                        state = intensitySliderState,
                         onValueChange = onAmbientIntensityChange,
-                        valueRange = 0.2f..1.0f,
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
             }
+        }
         }
     }
 }

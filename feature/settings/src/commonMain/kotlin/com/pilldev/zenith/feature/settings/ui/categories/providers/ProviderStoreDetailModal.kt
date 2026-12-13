@@ -23,7 +23,10 @@ import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Surface
+import com.pilldev.zenith.ui.theme.zenithShapes
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -32,7 +35,8 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,7 +44,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.intl.Locale
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -50,7 +54,6 @@ import com.pilldev.zenith.provider.model.ContentType
 import com.pilldev.zenith.provider.model.ProviderCapability
 import com.pilldev.zenith.ui.layout.LocalWindowSizeClass
 import com.pilldev.zenith.ui.layout.isCompactWidth
-import com.pilldev.zenith.ui.theme.zenithShapes
 import org.jetbrains.compose.resources.stringResource
 import zenith.core.ui.generated.resources.Res
 import zenith.core.ui.generated.resources.content_type_anime
@@ -123,7 +126,11 @@ public fun ProviderStoreDetailModal(
     }
 
     if (isCompact) {
-        val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        val sheetState =
+            rememberBottomSheetState(
+                initialValue = SheetValue.Hidden,
+                enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+            )
         ModalBottomSheet(
             onDismissRequest = onDismissRequest,
             sheetState = sheetState,
@@ -166,7 +173,7 @@ private fun ProviderStoreDetailContent(
     onUninstall: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val currentLanguage = Locale.current.language
+    val currentLanguage = LocalLocale.current.language
 
     Column(
         modifier = modifier
@@ -280,7 +287,7 @@ private fun ProviderStoreDetailContent(
             val uriHandler = LocalUriHandler.current
             val homepage = entry.homepage
             if (!homepage.isNullOrBlank()) {
-                OutlinedButton(onClick = { runCatching { uriHandler.openUri(homepage) } }) {
+                OutlinedButton(onClick = { runCatching { uriHandler.openUri(homepage) }.let { } }) {
                     Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(stringResource(Res.string.store_details_homepage))

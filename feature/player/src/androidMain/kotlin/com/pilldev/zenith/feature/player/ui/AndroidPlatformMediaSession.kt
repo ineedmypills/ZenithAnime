@@ -139,7 +139,7 @@ public class AndroidPlatformMediaSession(
         runCatching {
             session?.isActive = false
             session?.release()
-        }
+        }.let { }
         session = null
         onCommand = null
         currentMetadata = null
@@ -281,7 +281,7 @@ public class AndroidPlatformMediaSession(
 
     private fun unregisterActionReceiver() {
         if (!actionReceiverRegistered) return
-        runCatching { context.unregisterReceiver(actionReceiver) }
+        runCatching { context.unregisterReceiver(actionReceiver) }.let { }
         actionReceiverRegistered = false
     }
 

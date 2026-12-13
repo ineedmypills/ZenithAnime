@@ -140,7 +140,7 @@ internal class MprisExportedObject(
         if (kotlin.math.abs(next.positionMs - prev.positionMs) >= 1500L) {
             runCatching {
                 connection?.sendMessage(MprisPlayer.Seeked(MPRIS_OBJECT_PATH, next.positionMs * 1000L))
-            }
+            }.let { }
         }
     }
 
@@ -251,6 +251,6 @@ internal class MprisExportedObject(
                     emptyList(),
                 ),
             )
-        }
+        }.let { }
     }
 }

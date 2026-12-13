@@ -13,9 +13,6 @@ import org.jetbrains.compose.resources.painterResource
 import zenith.core.ui.generated.resources.Res
 import zenith.core.ui.generated.resources.no_cover
 
-/**
- * Заглушка для карточек и экранов при отсутствии обложки.
- */
 @Composable
 public fun ZenithPosterPlaceholder(
     modifier: Modifier = Modifier,

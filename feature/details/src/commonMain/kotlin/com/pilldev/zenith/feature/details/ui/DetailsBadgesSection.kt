@@ -22,17 +22,16 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.BookmarkBorder
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -51,6 +50,7 @@ import androidx.compose.ui.unit.dp
 import com.pilldev.zenith.domain.model.Anime
 import com.pilldev.zenith.ui.components.ZenithBadge
 import com.pilldev.zenith.ui.components.ZenithSelectableItem
+import com.pilldev.zenith.ui.components.formatAnimeScore
 import com.pilldev.zenith.ui.components.ZenithTooltip
 import com.pilldev.zenith.ui.components.zenithFocusRing
 import com.pilldev.zenith.ui.components.zenithPointerHand
@@ -113,7 +113,7 @@ public fun DetailsBadgesSection(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             if (!isAnons) {
-                val displayScore = anime.score?.takeIf { it.isNotBlank() && it != "0.0" }
+                val displayScore = formatAnimeScore(anime.score)
                 if (displayScore != null) {
                     ZenithBadge(
                         text = displayScore,
@@ -168,31 +168,42 @@ public fun DetailsBadgesSection(
             animationSpec = motion.fastEffects(),
             label = "BookmarkButtonContainerColor",
         )
-        val bookmarkIconColor by animateColorAsState(
+        val bookmarkContentColor by animateColorAsState(
             targetValue = if (isBookmarked) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
             animationSpec = motion.fastEffects(),
-            label = "BookmarkButtonIconColor",
+            label = "BookmarkButtonContentColor",
         )
         val bookmarkInteraction = remember { MutableInteractionSource() }
 
-        val bookmarkLabel = stringResource(Res.string.content_desc_bookmarks)
-        ZenithTooltip(text = bookmarkLabel) {
-            IconButton(
-                onClick = { showStatusDialog = true },
-                interactionSource = bookmarkInteraction,
-                colors =
-                    IconButtonDefaults.iconButtonColors(
-                        containerColor = bookmarkContainerColor,
+        val bookmarkStatusLabel = when (bookmarkStatus?.lowercase()) {
+            "planned" -> stringResource(Res.string.status_planned)
+            "watching" -> stringResource(Res.string.status_watching)
+            "completed" -> stringResource(Res.string.status_completed)
+            "on_hold" -> stringResource(Res.string.status_on_hold)
+            "dropped" -> stringResource(Res.string.status_dropped)
+            else -> stringResource(Res.string.content_desc_bookmarks)
+        }
+
+        Surface(
+            onClick = { showStatusDialog = true },
+            interactionSource = bookmarkInteraction,
+            shape = CircleShape,
+            color = bookmarkContainerColor,
+            contentColor = bookmarkContentColor,
+            modifier =
+                Modifier
+                    .height(32.dp)
+                    .zenithPointerHand()
+                    .zenithFocusRing(
+                        shape = CircleShape,
+                        interactionSource = bookmarkInteraction,
+                        focusable = false,
                     ),
-                modifier =
-                    Modifier
-                        .size(48.dp)
-                        .zenithPointerHand()
-                        .zenithFocusRing(
-                            shape = CircleShape,
-                            interactionSource = bookmarkInteraction,
-                            focusable = false,
-                        ),
+        ) {
+            Row(
+                modifier = Modifier.padding(horizontal = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(5.dp),
             ) {
                 AnimatedContent(
                     targetState = isBookmarked,
@@ -206,11 +217,17 @@ public fun DetailsBadgesSection(
                     label = "BookmarkIconTransition",
                 ) { bookmarked ->
                     Icon(
-                        imageVector = if (bookmarked) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                        contentDescription = bookmarkLabel,
-                        tint = bookmarkIconColor,
+                        imageVector = if (bookmarked) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
+                        contentDescription = null,
+                        modifier = Modifier.size(15.dp),
                     )
                 }
+                Text(
+                    text = bookmarkStatusLabel,
+                    style = MaterialTheme.typography.labelMedium,
+                    maxLines = 1,
+                    softWrap = false,
+                )
             }
         }
 

@@ -81,7 +81,6 @@ class SearchStoreIntegrationTest {
                 val initial = awaitItem()
                 assertEquals("", initial.query)
 
-                // Dispatch Search
                 store.accept(SearchStore.Intent.Search("Horimiya"))
 
                 // Fast-forward debounce and coroutines
@@ -100,7 +99,7 @@ class SearchStoreIntegrationTest {
     @Test
     fun searchIntent_layoutSwap_findsAnimeWhenTypedInWrongLayout() =
         runTest(testDispatcher) {
-            // Typing "Horimiya" in Cyrillic layout produces "Рщкшьшнф"
+            // "Horimiya" typed on a Russian keyboard layout.
             animeRepository.searchResults = listOf(CanonicalAnimeFixtures.HORIMIYA)
 
             store.states.test {
@@ -122,14 +121,12 @@ class SearchStoreIntegrationTest {
             store.states.test {
                 awaitItem()
 
-                // Toggle genre
                 store.accept(SearchStore.Intent.ToggleGenre(10))
                 testDispatcher.scheduler.advanceUntilIdle()
 
                 var current = expectMostRecentItem()
                 assertTrue(current.filters.selectedGenres.contains(10))
 
-                // Set kind and status
                 store.accept(SearchStore.Intent.SetKind("tv"))
                 store.accept(SearchStore.Intent.SetStatus("released"))
                 testDispatcher.scheduler.advanceUntilIdle()
@@ -138,7 +135,6 @@ class SearchStoreIntegrationTest {
                 assertEquals("tv", current.filters.kind)
                 assertEquals("released", current.filters.status)
 
-                // Reset filters
                 store.accept(SearchStore.Intent.ResetFilters)
                 testDispatcher.scheduler.advanceUntilIdle()
 

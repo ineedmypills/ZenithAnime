@@ -116,8 +116,7 @@ public fun BookmarkImportScreen(
                     start = widthSizeClass.horizontalMargin,
                     top = 16.dp,
                     end = widthSizeClass.horizontalMargin,
-                    bottom = com.pilldev.zenith.ui.layout
-                        .zenithBottomContentPadding(),
+                    bottom = com.pilldev.zenith.ui.layout.zenithBottomContentPadding(),
                 ),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
@@ -175,7 +174,7 @@ public fun BookmarkImportScreen(
                                         )
                                     },
                                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                                    headlineContent = {
+                                    content = {
                                         Text(
                                             fileName,
                                             fontWeight = FontWeight.Bold,

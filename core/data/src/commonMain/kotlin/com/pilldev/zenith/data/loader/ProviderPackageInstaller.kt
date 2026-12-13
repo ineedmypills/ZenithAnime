@@ -129,9 +129,11 @@ internal class ProviderPackageInstaller(
                     files.filter { it.name.startsWith(binaryPrefix) }.forEach { binaryFile ->
                         runCatching { fileSystem.delete(binaryFile) }
                             .onFailure { error -> logger.w(error) { "Unable to remove old provider binary $binaryFile" } }
+                            .let { }
                     }
                     runCatching { fileSystem.delete(file) }
                         .onFailure { error -> logger.w(error) { "Unable to remove replaced provider package $file" } }
+                        .let { }
                 }
             }
         }
@@ -158,7 +160,7 @@ internal class ProviderPackageInstaller(
 
         val zpk = when (val pkgResult = packageParser.parse(tempZpk, preferAndroidDex = platformContext.isAndroid)) {
             is Either.Left -> {
-                runCatching { fileSystem.delete(tempZpk) }
+                runCatching { fileSystem.delete(tempZpk) }.let { }
                 logger.e(pkgResult.value.cause) { "Failed to parse provider package $tempZpk: ${pkgResult.value.message}" }
                 return pkgResult.value.left()
             }
@@ -166,7 +168,7 @@ internal class ProviderPackageInstaller(
         }
 
         if (zpk.manifest.sdkVersion != ProviderSdkInfo.VERSION) {
-            runCatching { fileSystem.delete(tempZpk) }
+            runCatching { fileSystem.delete(tempZpk) }.let { }
             val error = DomainError.ProviderSdkIncompatible(
                 providerId = zpk.manifest.id.value,
                 providerSdkVersion = zpk.manifest.sdkVersion,
@@ -177,7 +179,7 @@ internal class ProviderPackageInstaller(
         }
 
         if (!zpk.binaryName.endsWith(".js", ignoreCase = true)) {
-            runCatching { fileSystem.delete(tempZpk) }
+            runCatching { fileSystem.delete(tempZpk) }.let { }
             val error = DomainError.Security(
                 "Unsupported non-JS provider entrypoint '${zpk.binaryName}' for ${zpk.manifest.id.value}",
             )
@@ -186,7 +188,7 @@ internal class ProviderPackageInstaller(
         }
 
         if (expectedProviderId != null && zpk.manifest.id != expectedProviderId) {
-            runCatching { fileSystem.delete(tempZpk) }
+            runCatching { fileSystem.delete(tempZpk) }.let { }
             val error = DomainError.Security(
                 "Provider package ID ${zpk.manifest.id.value} does not match expected ID ${expectedProviderId.value}",
             )
@@ -197,7 +199,7 @@ internal class ProviderPackageInstaller(
         val finalZpk = extensionsDir / "${zpk.manifest.id.value}_${sha256.take(8)}.zpk"
         val binaryPath = extensionsDir / "${zpk.manifest.id.value}_${sha256.take(8)}_extracted_${zpk.binaryName}"
         if (!packageFiles.writeBinaryIfDifferent(binaryPath, zpk.binaryBytes)) {
-            runCatching { fileSystem.delete(tempZpk) }
+            runCatching { fileSystem.delete(tempZpk) }.let { }
             logger.e { "Failed to write extracted binary for provider ${zpk.manifest.id.value}" }
             return DomainError.Storage("Failed to write extracted binary").left()
         }
@@ -208,12 +210,12 @@ internal class ProviderPackageInstaller(
         val provider = try {
             createProvider(manifest, zpk.binaryBytes)
         } catch (e: CancellationException) {
-            runCatching { fileSystem.delete(binaryPath) }
-            runCatching { fileSystem.delete(tempZpk) }
+            runCatching { fileSystem.delete(binaryPath) }.let { }
+            runCatching { fileSystem.delete(tempZpk) }.let { }
             throw e
         } catch (e: Throwable) {
-            runCatching { fileSystem.delete(binaryPath) }
-            runCatching { fileSystem.delete(tempZpk) }
+            runCatching { fileSystem.delete(binaryPath) }.let { }
+            runCatching { fileSystem.delete(tempZpk) }.let { }
             logger.e(e) { "Failed to load provider package ${manifest.id.value}: ${e.message}" }
             return DomainError.Storage("Failed to load provider package", e).left()
         }
@@ -221,8 +223,8 @@ internal class ProviderPackageInstaller(
         try {
             fileSystem.atomicMove(tempZpk, finalZpk)
         } catch (e: Throwable) {
-            runCatching { fileSystem.delete(binaryPath) }
-            runCatching { fileSystem.delete(tempZpk) }
+            runCatching { fileSystem.delete(binaryPath) }.let { }
+            runCatching { fileSystem.delete(tempZpk) }.let { }
             logger.e(e) { "Failed to save provider package ${manifest.id.value}: ${e.message}" }
             return DomainError.Storage("Failed to save provider package", e).left()
         }

@@ -72,10 +72,10 @@ internal class LinuxMprisMediaSession : PlatformMediaSession {
         activeBusName = null
         commandHandler = null
         exportedObject.detach()
-        runCatching { currentConnection.unExportObject(MPRIS_OBJECT_PATH) }
+        runCatching { currentConnection.unExportObject(MPRIS_OBJECT_PATH) }.let { }
         if (busName != null) {
-            runCatching { currentConnection.releaseBusName(busName) }
+            runCatching { currentConnection.releaseBusName(busName) }.let { }
         }
-        runCatching { currentConnection.close() }
+        runCatching { currentConnection.close() }.let { }
     }
 }

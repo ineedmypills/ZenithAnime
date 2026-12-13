@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.media.AudioManager
 import android.os.Build
 import android.util.Rational
+import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -17,6 +18,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.app.PictureInPictureModeChangedInfo
 import androidx.core.util.Consumer
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import co.touchlab.kermit.Logger
 
 @Composable
@@ -92,7 +96,7 @@ public actual fun rememberPlatformPlayerBridge(player: ZenithPlayer): PlatformPl
                             .setAutoEnterEnabled(enabled)
                             .build()
                     activity.setPictureInPictureParams(params)
-                }
+                }.let { }
             }
 
             override fun getBrightness(): Float {
@@ -131,6 +135,27 @@ public actual fun rememberPlatformPlayerBridge(player: ZenithPlayer): PlatformPl
                     } else {
                         ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
                     }
+            }
+
+            override fun setKeepScreenOn(enabled: Boolean) {
+                val window = activity?.window ?: return
+                if (enabled) {
+                    window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                } else {
+                    window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                }
+            }
+
+            override fun setSystemBarsVisible(visible: Boolean) {
+                val window = activity?.window ?: return
+                val controller = WindowCompat.getInsetsController(window, window.decorView)
+                controller.systemBarsBehavior =
+                    WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                if (visible) {
+                    controller.show(WindowInsetsCompat.Type.systemBars())
+                } else {
+                    controller.hide(WindowInsetsCompat.Type.systemBars())
+                }
             }
         }
     }

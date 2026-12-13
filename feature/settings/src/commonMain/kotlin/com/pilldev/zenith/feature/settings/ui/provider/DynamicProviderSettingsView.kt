@@ -16,6 +16,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextObfuscationMode
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.Info
@@ -26,6 +29,7 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SegmentedButton
@@ -34,7 +38,9 @@ import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -48,8 +54,6 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.pilldev.zenith.feature.settings.component.ProviderSettingsComponent
 import com.pilldev.zenith.provider.model.ProviderResult
@@ -238,7 +242,7 @@ private fun DynamicInfoItem(
             val actionUrl = spec.url?.takeIf { it.isNotBlank() }
             if (actionUrl != null) {
                 FilledTonalButton(
-                    onClick = { runCatching { uriHandler.openUri(actionUrl) } },
+                    onClick = { runCatching { uriHandler.openUri(actionUrl) }.let { } },
                     modifier = Modifier.zenithPointerHand(),
                 ) {
                     Icon(
@@ -313,26 +317,37 @@ private fun DynamicTextItem(
 
     ZenithGlassCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp)) {
-            OutlinedTextField(
-                value = rawValue.orEmpty(),
-                onValueChange = { component.setSetting(spec.key, it) },
-                label = { Text(spec.title) },
-                placeholder = if (spec.placeholder.isNotBlank()) {
-                    { Text(spec.placeholder) }
-                } else {
-                    null
-                },
-                supportingText = spec.description?.let { { Text(it) } },
-                visualTransformation = if (spec.isSecret && !passwordVisible) {
-                    PasswordVisualTransformation()
-                } else {
-                    VisualTransformation.None
-                },
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = if (spec.isSecret) KeyboardType.Password else KeyboardType.Text,
-                ),
-                trailingIcon = if (spec.isSecret) {
-                    {
+            if (spec.isSecret) {
+                val textFieldState = rememberTextFieldState(initialText = rawValue.orEmpty())
+                LaunchedEffect(rawValue) {
+                    val incoming = rawValue.orEmpty()
+                    if (textFieldState.text.toString() != incoming) {
+                        textFieldState.setTextAndPlaceCursorAtEnd(incoming)
+                    }
+                }
+                LaunchedEffect(textFieldState) {
+                    snapshotFlow { textFieldState.text.toString() }.collect { current ->
+                        if (current != rawValue.orEmpty()) {
+                            component.setSetting(spec.key, current)
+                        }
+                    }
+                }
+                OutlinedSecureTextField(
+                    state = textFieldState,
+                    label = { Text(spec.title) },
+                    placeholder = if (spec.placeholder.isNotBlank()) {
+                        { Text(spec.placeholder) }
+                    } else {
+                        null
+                    },
+                    supportingText = spec.description?.let { { Text(it) } },
+                    textObfuscationMode = if (passwordVisible) {
+                        TextObfuscationMode.Visible
+                    } else {
+                        TextObfuscationMode.RevealLastTyped
+                    },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                    trailingIcon = {
                         val toggleDesc = stringResource(Res.string.provider_settings_password_toggle)
                         ZenithTooltip(text = toggleDesc) {
                             IconButton(
@@ -345,13 +360,25 @@ private fun DynamicTextItem(
                                 )
                             }
                         }
-                    }
-                } else {
-                    null
-                },
-                modifier = Modifier.fillMaxWidth(),
-                singleLine = true,
-            )
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            } else {
+                OutlinedTextField(
+                    value = rawValue.orEmpty(),
+                    onValueChange = { component.setSetting(spec.key, it) },
+                    label = { Text(spec.title) },
+                    placeholder = if (spec.placeholder.isNotBlank()) {
+                        { Text(spec.placeholder) }
+                    } else {
+                        null
+                    },
+                    supportingText = spec.description?.let { { Text(it) } },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                )
+            }
         }
     }
 }
@@ -520,11 +547,28 @@ private fun DynamicAuthFormItem(
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
             )
-            OutlinedTextField(
-                value = passwordValue.orEmpty(),
-                onValueChange = { component.setSetting(passwordKey, it) },
+            val passwordFieldState = rememberTextFieldState(initialText = passwordValue.orEmpty())
+            LaunchedEffect(passwordValue) {
+                val incoming = passwordValue.orEmpty()
+                if (passwordFieldState.text.toString() != incoming) {
+                    passwordFieldState.setTextAndPlaceCursorAtEnd(incoming)
+                }
+            }
+            LaunchedEffect(passwordFieldState) {
+                snapshotFlow { passwordFieldState.text.toString() }.collect { current ->
+                    if (current != passwordValue.orEmpty()) {
+                        component.setSetting(passwordKey, current)
+                    }
+                }
+            }
+            OutlinedSecureTextField(
+                state = passwordFieldState,
                 label = { Text(stringResource(Res.string.provider_settings_password_label)) },
-                visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                textObfuscationMode = if (passwordVisible) {
+                    TextObfuscationMode.Visible
+                } else {
+                    TextObfuscationMode.RevealLastTyped
+                },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                 trailingIcon = {
                     val toggleDesc = stringResource(Res.string.provider_settings_password_toggle)
@@ -541,7 +585,6 @@ private fun DynamicAuthFormItem(
                     }
                 },
                 modifier = Modifier.fillMaxWidth(),
-                singleLine = true,
             )
         }
     }

@@ -271,7 +271,7 @@ public fun PlayerStep(
                                 indication = LocalIndication.current,
                                 onValueChange = onUseGpuNextChange,
                             ),
-                    headlineContent = {
+                    content = {
                         Text(
                             text = stringResource(Res.string.settings_mpv_gpu_next_title),
                             style = LocalEmphasizedTypography.current.titleSmall,
@@ -317,7 +317,7 @@ public fun PlayerStep(
                                 indication = LocalIndication.current,
                                 onValueChange = onUseVulkanChange,
                             ),
-                    headlineContent = {
+                    content = {
                         Text(
                             text = stringResource(Res.string.settings_mpv_vulkan_title),
                             style = LocalEmphasizedTypography.current.titleSmall,
@@ -411,7 +411,7 @@ public fun PlayerStep(
                                 indication = LocalIndication.current,
                                 onValueChange = onDebandingEnabledChange,
                             ),
-                    headlineContent = {
+                    content = {
                         Text(
                             text = stringResource(Res.string.onboarding_debanding_title),
                             style = LocalEmphasizedTypography.current.titleSmall,
@@ -469,7 +469,7 @@ public fun PlayerStep(
                                 indication = LocalIndication.current,
                                 onValueChange = onCasSharpenEnabledChange,
                             ),
-                    headlineContent = {
+                    content = {
                         Text(
                             text = stringResource(Res.string.post_cas_sharpen),
                             style = LocalEmphasizedTypography.current.titleSmall,
@@ -539,7 +539,7 @@ public fun PlayerStep(
                                 indication = LocalIndication.current,
                                 onValueChange = onVolumeNormalizationChange,
                             ),
-                    headlineContent = {
+                    content = {
                         Text(
                             text = stringResource(Res.string.onboarding_volume_norm_title),
                             style = LocalEmphasizedTypography.current.titleSmall,
@@ -582,7 +582,7 @@ public fun PlayerStep(
                                 indication = LocalIndication.current,
                                 onValueChange = onAutoSkipOpeningChange,
                             ),
-                    headlineContent = {
+                    content = {
                         Text(
                             text = stringResource(Res.string.onboarding_auto_skip_opening),
                             style = LocalEmphasizedTypography.current.titleSmall,
@@ -706,11 +706,17 @@ public fun PlayerStep(
                             }
                         }
                     }
+                    val seekSliderState = remember {
+                        androidx.compose.material3.SliderState(
+                            value = seekStep.toFloat(),
+                            steps = 4,
+                            trackRange = 5f..30f,
+                        )
+                    }
+                    seekSliderState.value = seekStep.toFloat()
                     Slider(
-                        value = seekStep.toFloat(),
+                        state = seekSliderState,
                         onValueChange = { onSeekStepChange(it.toInt()) },
-                        valueRange = 5f..30f,
-                        steps = 4,
                         interactionSource = seekSliderInteraction,
                         modifier =
                             Modifier

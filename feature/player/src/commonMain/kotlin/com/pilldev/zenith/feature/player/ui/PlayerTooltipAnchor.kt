@@ -14,21 +14,14 @@ import androidx.compose.ui.focus.FocusRequester
 
 internal val LocalPlayerPlayFocusRequester = staticCompositionLocalOf<FocusRequester?> { null }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun PlayerTooltipAnchor(
     tooltipText: String,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
-    TooltipBox(
-        positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-        tooltip = {
-            PlainTooltip {
-                Text(text = tooltipText)
-            }
-        },
-        state = rememberTooltipState(),
+    PlayerHudTooltip(
+        tooltipText = tooltipText,
         modifier = modifier,
         content = content,
     )

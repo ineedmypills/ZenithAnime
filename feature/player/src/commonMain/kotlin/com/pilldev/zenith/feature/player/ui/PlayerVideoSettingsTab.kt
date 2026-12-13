@@ -2,6 +2,8 @@ package com.pilldev.zenith.feature.player.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -9,15 +11,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
@@ -39,7 +40,9 @@ import com.pilldev.zenith.feature.player.model.setDebandPreset
 import com.pilldev.zenith.feature.player.model.setToneMappingAlgorithm
 import com.pilldev.zenith.feature.player.store.PlayerStore
 import com.pilldev.zenith.ui.LocalPlatformInfoProvider
+import com.pilldev.zenith.ui.components.ExpressiveSectionHeader
 import com.pilldev.zenith.ui.components.zenithFocusRing
+import com.pilldev.zenith.ui.theme.LocalEmphasizedTypography
 import org.jetbrains.compose.resources.stringResource
 import zenith.core.ui.generated.resources.Res
 import zenith.core.ui.generated.resources.player_decoder_chip_auto
@@ -60,6 +63,7 @@ import zenith.core.ui.generated.resources.skip_timings_provider_missing_desc
 import zenith.core.ui.generated.resources.skip_timings_provider_missing_title
 import zenith.core.ui.generated.resources.skip_type_auto
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun PlayerVideoSettingsTab(
     component: PlayerComponent,
@@ -93,34 +97,34 @@ internal fun PlayerVideoSettingsTab(
         modifier = modifier
             .fillMaxWidth()
             .verticalScroll(scrollState)
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (state.playbackMode == PlaybackMode.STREAMING && state.resolvedQualities.isNotEmpty()) {
-            Text(
-                text = stringResource(Res.string.player_video_quality_title),
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary,
-            )
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                ExpressiveSectionHeader(
+                    text = stringResource(Res.string.player_video_quality_title),
+                )
 
-            Card(
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                ),
-                shape = MaterialTheme.shapes.medium,
-            ) {
-                Column(modifier = Modifier.padding(8.dp).selectableGroup()) {
-                    val sortedQualities = remember(state.resolvedQualities) {
-                        state.resolvedQualities.entries.sortedByDescending { (resolution, _) ->
-                            com.pilldev.zenith.domain.model
-                                .parseQualityRank(resolution)
-                        }
+                val sortedQualities = remember(state.resolvedQualities) {
+                    state.resolvedQualities.entries.sortedBy { (resolution, _) ->
+                        com.pilldev.zenith.domain.model
+                            .parseQualityRank(resolution)
                     }
-                    val cleanResolvedRes = state.resolvedResolution?.removeSuffix("p")?.trim()
+                }
+                val cleanResolvedRes = state.resolvedResolution?.removeSuffix("p")?.trim()
+
+                FlowRow(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .selectableGroup(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     sortedQualities.forEachIndexed { index, (resolution, url) ->
                         val cleanRes = resolution.removeSuffix("p").trim()
-                        val isSelected = cleanRes.equals(cleanResolvedRes, ignoreCase = true) || (cleanResolvedRes == null && index == 0)
+                        val isSelected = cleanRes.equals(cleanResolvedRes, ignoreCase = true) ||
+                            (cleanResolvedRes == null && index == 0)
                         val formattedResolution = if (cleanRes.equals("auto", ignoreCase = true)) {
                             stringResource(Res.string.skip_type_auto)
                         } else if (cleanRes.isNotEmpty() && cleanRes.all { it.isDigit() }) {
@@ -128,141 +132,92 @@ internal fun PlayerVideoSettingsTab(
                         } else {
                             resolution
                         }
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(MaterialTheme.shapes.small)
-                                .zenithFocusRing(shape = MaterialTheme.shapes.small, focusable = false)
-                                .selectable(
-                                    selected = isSelected,
-                                    role = Role.RadioButton,
-                                    onClick = {
-                                        component.onIntent(
-                                            PlayerStore.Intent.ChangeQuality(
-                                                resolution = cleanRes,
-                                                url = url,
-                                                currentPositionMs = component.player.currentPosition.value,
-                                            ),
-                                        )
-                                    },
-                                ).minimumInteractiveComponentSize()
-                                .padding(vertical = 6.dp, horizontal = 8.dp),
-                        ) {
-                            RadioButton(
-                                selected = isSelected,
-                                onClick = null,
-                            )
-                            Spacer(modifier = Modifier.width(12.dp))
-                            Text(
-                                text = formattedResolution,
-                                style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
-                                color = if (isSelected) {
-                                    MaterialTheme.colorScheme.primary
-                                } else {
-                                    MaterialTheme.colorScheme.onSurface
-                                },
-                            )
-                        }
+                        PlayerExpressivePillOption(
+                            selected = isSelected,
+                            label = formattedResolution,
+                            onClick = {
+                                component.onIntent(
+                                    PlayerStore.Intent.ChangeQuality(
+                                        resolution = cleanRes,
+                                        url = url,
+                                        currentPositionMs = component.player.currentPosition.value,
+                                    ),
+                                )
+                            },
+                        )
                     }
                 }
             }
         }
 
-        Text(
-            text = stringResource(Res.string.player_video_decoding_title),
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary,
-        )
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            ExpressiveSectionHeader(
+                text = stringResource(Res.string.player_video_decoding_title),
+            )
 
-        Card(
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainer,
-            ),
-            shape = MaterialTheme.shapes.medium,
-        ) {
-            Column(modifier = Modifier.padding(16.dp)) {
-                Text(
-                    text = stringResource(Res.string.player_video_decoder_type),
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurface,
+            Text(
+                text = stringResource(Res.string.player_video_decoder_type),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(start = 4.dp),
+            )
+
+            val decoderOptions = if (isDesktop) {
+                listOf(
+                    "auto" to (stringResource(Res.string.player_decoder_chip_auto) to stringResource(Res.string.player_video_decoder_auto)),
+                    "auto-copy" to (stringResource(Res.string.player_decoder_chip_hw_plus) to stringResource(Res.string.player_video_decoder_hw_copy)),
+                    "no" to (stringResource(Res.string.player_decoder_chip_sw) to stringResource(Res.string.player_video_decoder_sw)),
                 )
-                Spacer(modifier = Modifier.height(4.dp))
+            } else {
+                listOf(
+                    "auto" to (stringResource(Res.string.player_decoder_chip_auto) to stringResource(Res.string.player_video_decoder_auto)),
+                    "mediacodec-copy" to (stringResource(Res.string.player_decoder_chip_hw_plus) to stringResource(Res.string.player_video_decoder_hw_copy)),
+                    "mediacodec" to (stringResource(Res.string.player_decoder_chip_hw) to stringResource(Res.string.player_video_decoder_mediacodec)),
+                    "no" to (stringResource(Res.string.player_decoder_chip_sw) to stringResource(Res.string.player_video_decoder_sw)),
+                )
+            }
 
-                val decoderOptions = if (isDesktop) {
-                    listOf(
-                        "auto" to (stringResource(Res.string.player_decoder_chip_auto) to stringResource(Res.string.player_video_decoder_auto)),
-                        "auto-copy" to (stringResource(Res.string.player_decoder_chip_hw_plus) to stringResource(Res.string.player_video_decoder_hw_copy)),
-                        "no" to (stringResource(Res.string.player_decoder_chip_sw) to stringResource(Res.string.player_video_decoder_sw)),
-                    )
-                } else {
-                    listOf(
-                        "auto" to (stringResource(Res.string.player_decoder_chip_auto) to stringResource(Res.string.player_video_decoder_auto)),
-                        "mediacodec-copy" to (stringResource(Res.string.player_decoder_chip_hw_plus) to stringResource(Res.string.player_video_decoder_hw_copy)),
-                        "mediacodec" to (stringResource(Res.string.player_decoder_chip_hw) to stringResource(Res.string.player_video_decoder_mediacodec)),
-                        "no" to (stringResource(Res.string.player_decoder_chip_sw) to stringResource(Res.string.player_video_decoder_sw)),
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .selectableGroup(),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                decoderOptions.forEachIndexed { index, (id, texts) ->
+                    val isSelected = decoderType == id ||
+                        (isDesktop && id == "auto-copy" && decoderType == "mediacodec-copy") ||
+                        (isDesktop && id == "auto" && decoderType == "mediacodec")
+                    PlayerExpressiveOptionRow(
+                        selected = isSelected,
+                        title = texts.first,
+                        subtitle = texts.second,
+                        index = index,
+                        count = decoderOptions.size,
+                        onClick = {
+                            component.playerSettingsManager.setDecoderType(id)
+                            component.player.updateDecoder(id)
+                        },
                     )
                 }
+            }
 
-                Column(modifier = Modifier.fillMaxWidth().selectableGroup()) {
-                    decoderOptions.forEach { (id, texts) ->
-                        val isSelected = decoderType == id ||
-                            (isDesktop && id == "auto-copy" && decoderType == "mediacodec-copy") ||
-                            (isDesktop && id == "auto" && decoderType == "mediacodec")
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(MaterialTheme.shapes.small)
-                                .zenithFocusRing(shape = MaterialTheme.shapes.small, focusable = false)
-                                .selectable(
-                                    selected = isSelected,
-                                    role = Role.RadioButton,
-                                    onClick = {
-                                        component.playerSettingsManager.setDecoderType(id)
-                                        component.player.updateDecoder(id)
-                                    },
-                                ).minimumInteractiveComponentSize()
-                                .padding(vertical = 4.dp, horizontal = 4.dp),
-                        ) {
-                            RadioButton(selected = isSelected, onClick = null)
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Column {
-                                Text(
-                                    text = texts.first,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
-                                    color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                                )
-                                Text(
-                                    text = texts.second,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                        }
-                    }
+            PlayerSheetCard {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    PlayerDebandingSection(
+                        debandingEnabled = debandingEnabled,
+                        debandPreset = debandPreset,
+                        isHwDecoder = isHwDecoder,
+                        onToggleDebanding = {
+                            component.playerSettingsManager.setDebandingEnabled(it)
+                            component.player.updateDebanding(it, debandPreset)
+                        },
+                        onPresetChange = { presetKey ->
+                            component.playerSettingsManager.setDebandPreset(presetKey)
+                            component.player.updateDebanding(true, presetKey)
+                        },
+                        onSwitchToHwPlus = switchToHwPlus,
+                    )
                 }
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                PlayerDebandingSection(
-                    debandingEnabled = debandingEnabled,
-                    debandPreset = debandPreset,
-                    isHwDecoder = isHwDecoder,
-                    onToggleDebanding = {
-                        component.playerSettingsManager.setDebandingEnabled(it)
-                        component.player.updateDebanding(it, debandPreset)
-                    },
-                    onPresetChange = { presetKey ->
-                        component.playerSettingsManager.setDebandPreset(presetKey)
-                        component.player.updateDebanding(true, presetKey)
-                    },
-                    onSwitchToHwPlus = switchToHwPlus,
-                )
             }
         }
 
@@ -293,99 +248,92 @@ internal fun PlayerVideoSettingsTab(
             onAnamorphicExponentChange = { component.playerSettingsManager.setAnamorphicExponent(it) },
         )
 
-        Text(
-            text = stringResource(Res.string.setting_skip_mode_smart),
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary,
-        )
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            ExpressiveSectionHeader(
+                text = stringResource(Res.string.setting_skip_mode_smart),
+            )
 
-        Card(
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainer,
-            ),
-            shape = MaterialTheme.shapes.medium,
-        ) {
-            Column(modifier = Modifier.padding(16.dp)) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(MaterialTheme.shapes.small)
-                        .zenithFocusRing(
-                            shape = MaterialTheme.shapes.small,
+            PlayerSheetCard {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .zenithFocusRing(
+                                shape = RoundedCornerShape(12.dp),
+                                enabled = state.hasSkipTimingsProvider,
+                                focusable = false,
+                            ).toggleable(
+                                value = skipOpeningEnabled && state.hasSkipTimingsProvider,
+                                enabled = state.hasSkipTimingsProvider,
+                                role = Role.Switch,
+                                onValueChange = {
+                                    component.playerSettingsManager.setSkipOpeningEnabled(it)
+                                },
+                            ).minimumInteractiveComponentSize()
+                            .padding(vertical = 4.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(Res.string.setting_skip_mode_smart),
+                                style = LocalEmphasizedTypography.current.titleSmall,
+                                color = if (state.hasSkipTimingsProvider) {
+                                    MaterialTheme.colorScheme.onSurface
+                                } else {
+                                    MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                                },
+                            )
+                            Spacer(modifier = Modifier.height(2.dp))
+                            Text(
+                                text = stringResource(Res.string.setting_skip_sources_hint),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = if (state.hasSkipTimingsProvider) {
+                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                } else {
+                                    MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
+                                },
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(16.dp))
+                        Switch(
+                            checked = skipOpeningEnabled && state.hasSkipTimingsProvider,
                             enabled = state.hasSkipTimingsProvider,
-                            focusable = false,
-                        ).toggleable(
-                            value = skipOpeningEnabled && state.hasSkipTimingsProvider,
-                            enabled = state.hasSkipTimingsProvider,
-                            role = Role.Switch,
-                            onValueChange = {
-                                component.playerSettingsManager.setSkipOpeningEnabled(it)
-                            },
-                        ).minimumInteractiveComponentSize()
-                        .padding(vertical = 4.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(Res.string.setting_skip_mode_smart),
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            color = if (state.hasSkipTimingsProvider) {
-                                MaterialTheme.colorScheme.onSurface
-                            } else {
-                                MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-                            },
-                        )
-                        Spacer(modifier = Modifier.height(2.dp))
-                        Text(
-                            text = stringResource(Res.string.setting_skip_sources_hint),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = if (state.hasSkipTimingsProvider) {
-                                MaterialTheme.colorScheme.onSurfaceVariant
-                            } else {
-                                MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
-                            },
+                            onCheckedChange = null,
                         )
                     }
-                    Spacer(modifier = Modifier.width(16.dp))
-                    Switch(
-                        checked = skipOpeningEnabled && state.hasSkipTimingsProvider,
-                        enabled = state.hasSkipTimingsProvider,
-                        onCheckedChange = null,
-                    )
-                }
 
-                if (!state.hasSkipTimingsProvider) {
-                    Spacer(modifier = Modifier.height(12.dp))
-                    Card(
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.errorContainer,
-                        ),
-                        shape = MaterialTheme.shapes.medium,
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Column(modifier = Modifier.padding(12.dp)) {
-                            Text(
-                                text = stringResource(Res.string.skip_timings_provider_missing_title),
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onErrorContainer,
-                            )
-                            Spacer(modifier = Modifier.height(4.dp))
-                            Text(
-                                text = stringResource(Res.string.skip_timings_provider_missing_desc),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onErrorContainer,
-                            )
-                            if (onOpenStore != null) {
-                                Spacer(modifier = Modifier.height(8.dp))
-                                Button(
-                                    onClick = onOpenStore,
-                                    modifier = Modifier.fillMaxWidth(),
-                                ) {
-                                    Text(stringResource(Res.string.skip_timings_provider_missing_action))
+                    if (!state.hasSkipTimingsProvider) {
+                        Spacer(modifier = Modifier.height(12.dp))
+                        Card(
+                            colors = CardDefaults.cardColors(
+                                containerColor = MaterialTheme.colorScheme.errorContainer,
+                            ),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Column(modifier = Modifier.padding(12.dp)) {
+                                Text(
+                                    text = stringResource(Res.string.skip_timings_provider_missing_title),
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onErrorContainer,
+                                )
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Text(
+                                    text = stringResource(Res.string.skip_timings_provider_missing_desc),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onErrorContainer,
+                                )
+                                if (onOpenStore != null) {
+                                    Spacer(modifier = Modifier.height(8.dp))
+                                    Button(
+                                        onClick = onOpenStore,
+                                        modifier = Modifier.fillMaxWidth(),
+                                    ) {
+                                        Text(stringResource(Res.string.skip_timings_provider_missing_action))
+                                    }
                                 }
                             }
                         }

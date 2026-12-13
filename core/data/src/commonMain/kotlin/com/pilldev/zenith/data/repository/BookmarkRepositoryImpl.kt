@@ -49,7 +49,7 @@ class BookmarkRepositoryImpl
                         if (authManager.isGoogleLoggedIn()) {
                             runCatching {
                                 googleDriveManagerLazy().syncBookmarks()
-                            }
+                            }.let { }
                         }
                     }
             }

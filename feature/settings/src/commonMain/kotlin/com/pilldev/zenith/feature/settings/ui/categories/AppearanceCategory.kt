@@ -65,6 +65,7 @@ import zenith.core.ui.generated.resources.Res
 import zenith.core.ui.generated.resources.color_dark
 import zenith.core.ui.generated.resources.color_light
 import zenith.core.ui.generated.resources.color_system
+import zenith.core.ui.generated.resources.disabled_because_format
 import zenith.core.ui.generated.resources.section_appearance
 import zenith.core.ui.generated.resources.setting_blur
 import zenith.core.ui.generated.resources.setting_blur_cards
@@ -72,6 +73,7 @@ import zenith.core.ui.generated.resources.setting_blur_cards_desc
 import zenith.core.ui.generated.resources.setting_blur_desc
 import zenith.core.ui.generated.resources.setting_blur_panels
 import zenith.core.ui.generated.resources.setting_blur_panels_desc
+import zenith.core.ui.generated.resources.setting_blur_power_save
 import zenith.core.ui.generated.resources.setting_color_scheme
 import zenith.core.ui.generated.resources.settings_amoled_desc
 import zenith.core.ui.generated.resources.settings_amoled_title
@@ -171,8 +173,7 @@ public fun AppearanceCategory(
     val isNavRail = rememberNavigationSuiteType() == NavigationSuiteType.NavigationRail
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
     val bottomSpacerHeight by animateDpAsState(
-        targetValue = com.pilldev.zenith.ui.layout
-            .zenithBottomContentPadding(),
+        targetValue = com.pilldev.zenith.ui.layout.zenithBottomContentPadding(),
         animationSpec = MaterialTheme.zenithMotion.defaultSpatial(),
         label = "appearance_bottom_spacer",
     )
@@ -357,7 +358,7 @@ public fun AppearanceCategory(
                                     )
                                 },
                                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                                headlineContent = {
+                                content = {
                                     Text(stringResource(Res.string.settings_amoled_title))
                                 },
                             )
@@ -405,7 +406,7 @@ public fun AppearanceCategory(
                                     )
                                 },
                                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                                headlineContent = {
+                                content = {
                                     Text(stringResource(Res.string.settings_immersive_title))
                                 },
                             )

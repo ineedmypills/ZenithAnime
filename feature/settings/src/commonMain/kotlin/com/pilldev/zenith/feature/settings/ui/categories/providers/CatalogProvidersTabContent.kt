@@ -26,13 +26,14 @@ import androidx.compose.material.icons.outlined.AddLink
 import androidx.compose.material.icons.outlined.ExtensionOff
 import androidx.compose.material.icons.outlined.Storefront
 import androidx.compose.material3.Button
+import androidx.compose.material3.Surface
+import com.pilldev.zenith.ui.theme.zenithShapes
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -63,7 +64,6 @@ import com.pilldev.zenith.ui.layout.NavigationSuiteType
 import com.pilldev.zenith.ui.layout.horizontalMargin
 import com.pilldev.zenith.ui.layout.rememberNavigationSuiteType
 import com.pilldev.zenith.ui.theme.zenithMotion
-import com.pilldev.zenith.ui.theme.zenithShapes
 import org.jetbrains.compose.resources.stringResource
 import zenith.core.ui.generated.resources.Res
 import zenith.core.ui.generated.resources.provider_catalog_metadata_count_format
@@ -282,7 +282,7 @@ public fun CatalogProvidersTabContent(
                                 .clip(MaterialTheme.shapes.medium)
                                 .clickable(enabled = ageRatingEnabled) { onRatingClick() }
                                 .testTag("catalog_max_rating_row"),
-                            headlineContent = {
+                            content = {
                                 Text(
                                     text = stringResource(Res.string.setting_max_rating),
                                     fontWeight = FontWeight.Bold,
@@ -323,8 +323,9 @@ public fun CatalogProvidersTabContent(
                                             enabled = adultToggleEnabled,
                                             role = Role.Switch,
                                             onValueChange = onToggleShowHentai,
-                                        ).testTag("catalog_show_hentai_row"),
-                                    headlineContent = {
+                                        )
+                                        .testTag("catalog_show_hentai_row"),
+                                    content = {
                                         Text(stringResource(Res.string.provider_show_hentai_title), fontWeight = FontWeight.Bold)
                                     },
                                     supportingContent = {
@@ -356,12 +357,7 @@ public fun CatalogProvidersTabContent(
                 }
             }
 
-            Spacer(
-                modifier = Modifier.height(
-                    com.pilldev.zenith.ui.layout
-                        .zenithBottomContentPadding()
-                )
-            )
+            Spacer(modifier = Modifier.height(com.pilldev.zenith.ui.layout.zenithBottomContentPadding()))
         }
     }
 }

@@ -22,6 +22,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
@@ -193,11 +194,14 @@ internal fun PlayerProgressBar(
             .heightIn(min = 48.dp),
         contentAlignment = Alignment.Center,
     ) {
+        val sliderState = remember(effectiveDuration) {
+            SliderState(value = sliderValue, trackRange = 0f..effectiveDuration)
+        }
+        sliderState.value = sliderValue
         Slider(
-            value = sliderValue,
+            state = sliderState,
             onValueChange = onValueChange,
             onValueChangeFinished = onValueChangeFinished,
-            valueRange = 0f..effectiveDuration,
             interactionSource = interactionSource,
             colors = sliderColors,
             thumb = {

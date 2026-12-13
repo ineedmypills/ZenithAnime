@@ -136,7 +136,7 @@ internal fun Anime4kAdvancedConfig(
                     overlineContent = null,
                     supportingContent = { Text(stringResource(Res.string.anime4k_preset_current_format, currentType)) },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    headlineContent = {
+                    content = {
                         Text(
                             text = stringResource(Res.string.anime4k_preset_title),
                             style = MaterialTheme.typography.labelSmall,
@@ -201,7 +201,7 @@ internal fun Anime4kAdvancedConfig(
                     overlineContent = null,
                     supportingContent = { Text(stringResource(Res.string.anime4k_ultra_preset_current_format, selectedModeLabel)) },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    headlineContent = {
+                    content = {
                         Text(
                             text = stringResource(Res.string.anime4k_ultra_preset_title),
                             style = MaterialTheme.typography.labelSmall,
@@ -299,7 +299,7 @@ internal fun Anime4kAdvancedConfig(
                         }
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    headlineContent = {
+                    content = {
                         Text(
                             text = stringResource(Res.string.artcnn_model_title),
                             style = MaterialTheme.typography.labelSmall,
@@ -407,15 +407,21 @@ internal fun Anime4kAdvancedConfig(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
+                val strengthSliderState = remember {
+                    androidx.compose.material3.SliderState(
+                        value = strength,
+                        steps = 29,
+                        trackRange = 0.0f..3.0f,
+                    )
+                }
+                strengthSliderState.value = strength
                 Slider(
-                    value = strength,
+                    state = strengthSliderState,
                     onValueChange = {
                         strength = it
                         playerSettingsManager.setAnime4kStrength(it)
                     },
                     enabled = !isDirectHw,
-                    valueRange = 0.0f..3.0f,
-                    steps = 29,
                 )
             }
         }

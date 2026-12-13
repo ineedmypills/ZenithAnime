@@ -126,7 +126,7 @@ internal class MpvShaderPipeline(
             }
         val result = block()
         saved.forEach { (name, value) ->
-            runCatching { engine.setProperty(name, value) }
+            runCatching { engine.setProperty(name, value) }.let { }
         }
         return result
     }

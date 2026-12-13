@@ -31,7 +31,7 @@ public object DubbingStudioParser {
             return listOf(createFallbackStudio("Озвучка"))
         }
 
-        // Clean out brackets and noise like (озвучка), (дубляж), [1-12 эп]
+        // Strip parenthetical tags, dubbing labels, and episode range brackets.
         val cleanName = trimmed
             .replace(PAREN_AND_BRACKETS_REGEX, " ")
             .replace(NOISE_SUFFIX_REGEX, " ")

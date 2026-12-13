@@ -302,14 +302,8 @@ class DefaultResolveEpisodeUrlUseCaseTest {
             var extractedReferer: String? = null
             val embedExtractor = object : StreamExtractor {
                 override val name = "kodik"
-
                 override suspend fun canExtract(url: String) = ProviderResult.Success(url.contains("kodikplayer.com"))
-
-                override suspend fun extract(
-                    url: String,
-                    referer: String?,
-                    context: ProviderContext?
-                ): ProviderResult<List<ProviderMediaStream>> {
+                override suspend fun extract(url: String, referer: String?, context: ProviderContext?): ProviderResult<List<ProviderMediaStream>> {
                     extractedUrl = url
                     extractedReferer = referer
                     return ProviderResult.Success(
@@ -330,11 +324,9 @@ class DefaultResolveEpisodeUrlUseCaseTest {
                     version = "1.0.0",
                     capabilities = setOf(com.pilldev.zenith.provider.model.ProviderCapability.MEDIA_SOURCE),
                 )
-
                 override suspend fun dispose() = Unit
-
-                override suspend fun getSources(mediaRef: com.pilldev.zenith.provider.model.MediaRef) = ProviderResult.Success(emptyList<com.pilldev.zenith.provider.model.ProviderVideoSource>())
-
+                override suspend fun getSources(mediaRef: com.pilldev.zenith.provider.model.MediaRef) =
+                    ProviderResult.Success(emptyList<com.pilldev.zenith.provider.model.ProviderVideoSource>())
                 override suspend fun resolveStream(episode: com.pilldev.zenith.provider.model.ProviderEpisode) =
                     ProviderResult.Success(
                         listOf(

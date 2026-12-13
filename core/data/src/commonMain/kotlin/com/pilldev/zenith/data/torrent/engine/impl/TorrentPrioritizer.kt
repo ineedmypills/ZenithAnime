@@ -42,7 +42,7 @@ internal object TorrentPrioritizer {
             }
 
             applyHeaderFooterPriority(handle, fileRange, piecesCount)
-        }
+        }.let { }
     }
 
     fun prioritizeRange(
@@ -94,7 +94,7 @@ internal object TorrentPrioritizer {
             for (i in targetRange) {
                 handle.setPieceDeadline(i, SEEK_DEADLINE_MS + (i - targetFirstPiece) * FULL_FILE_DEADLINE_STEP_MS)
             }
-        }
+        }.let { }
     }
 
     fun isRangeDownloaded(

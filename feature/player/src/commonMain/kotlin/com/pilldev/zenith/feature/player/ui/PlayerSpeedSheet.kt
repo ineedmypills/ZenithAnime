@@ -288,13 +288,19 @@ public fun PlayerSpeedSheet(
                             }
                         }
 
+                        val speedSliderState = androidx.compose.runtime.remember {
+                            androidx.compose.material3.SliderState(
+                                value = playbackSpeed,
+                                trackRange = 0.25f..3.0f,
+                            )
+                        }
+                        speedSliderState.value = playbackSpeed
                         Slider(
-                            value = playbackSpeed,
+                            state = speedSliderState,
                             onValueChange = {
                                 val rounded = (it * 100).roundToInt() / 100f
                                 onSpeedChange(rounded)
                             },
-                            valueRange = 0.25f..3.0f,
                             modifier = Modifier
                                 .weight(1f)
                                 .zenithPointerHand(),

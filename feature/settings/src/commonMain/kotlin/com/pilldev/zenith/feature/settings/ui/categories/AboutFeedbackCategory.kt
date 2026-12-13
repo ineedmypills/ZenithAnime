@@ -351,8 +351,7 @@ public fun AboutFeedbackCategory(
 
                 Spacer(
                     modifier = Modifier.height(
-                        paddingValues.calculateBottomPadding() + com.pilldev.zenith.ui.layout
-                            .zenithBottomContentPadding(),
+                        paddingValues.calculateBottomPadding() + com.pilldev.zenith.ui.layout.zenithBottomContentPadding(),
                     ),
                 )
             }

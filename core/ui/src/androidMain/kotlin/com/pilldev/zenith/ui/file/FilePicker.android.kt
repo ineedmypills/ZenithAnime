@@ -59,7 +59,7 @@ public actual fun rememberMediaFilePicker(
                         it,
                         Intent.FLAG_GRANT_READ_URI_PERMISSION,
                     )
-                }
+                }.let { }
                 val fileName =
                     context.contentResolver
                         .query(it, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)

@@ -35,19 +35,28 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.withFrameNanos
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
+import com.pilldev.zenith.domain.model.AppPlatform
 import com.pilldev.zenith.feature.player.model.AspectRatioMode
 import com.pilldev.zenith.feature.player.model.SelectionMode
 import com.pilldev.zenith.feature.player.store.PlayerStore
+import com.pilldev.zenith.ui.LocalPlatformInfoProvider
+import com.pilldev.zenith.ui.LocalWindowFullscreenController
 import com.pilldev.zenith.ui.components.zenithFocusRing
 import com.pilldev.zenith.ui.components.zenithPointerHand
 import com.pilldev.zenith.ui.preview.FormFactorPreviews
@@ -84,16 +93,49 @@ internal fun PlayerHudTooltip(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
+    val tooltipState = rememberTooltipState()
+    val coroutineScope = rememberCoroutineScope()
+    var hoverJob by remember { mutableStateOf<Job?>(null) }
+
     TooltipBox(
         positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
         tooltip = {
-            PlainTooltip {
-                Text(text = tooltipText)
+            PlainTooltip(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+            ) {
+                Text(
+                    text = tooltipText,
+                    style = MaterialTheme.typography.labelMedium,
+                )
             }
         },
-        state = rememberTooltipState(),
-        modifier = modifier,
+        state = tooltipState,
+        modifier = modifier.pointerInput(tooltipState) {
+            awaitPointerEventScope {
+                while (true) {
+                    val event = awaitPointerEvent(PointerEventPass.Initial)
+                    when (event.type) {
+                        PointerEventType.Enter -> {
+                            hoverJob?.cancel()
+                            hoverJob = coroutineScope.launch {
+                                delay(550)
+                                tooltipState.show()
+                            }
+                        }
+                        PointerEventType.Exit, PointerEventType.Press -> {
+                            hoverJob?.cancel()
+                            hoverJob = null
+                            if (tooltipState.isVisible) {
+                                tooltipState.dismiss()
+                            }
+                        }
+                    }
+                }
+            }
+        },
         focusable = false,
+        enableUserInput = false,
         content = content,
     )
 }
@@ -131,20 +173,34 @@ public fun PlayerControlsOverlay(
     isPipSupported: Boolean = false,
     onEnterPip: () -> Unit = {},
     showTimelineSkipSegments: Boolean = true,
+    onControlsHoverChange: (Boolean) -> Unit = {},
+    onSeekingChange: (Boolean) -> Unit = {},
 ) {
     val motion = MaterialTheme.zenithMotion
+    val isDesktop = LocalPlatformInfoProvider.current.platform == AppPlatform.Desktop
+    val fullscreenController = LocalWindowFullscreenController.current
     var isDraggingSlider by remember { mutableStateOf(false) }
     var dragPosition by remember { mutableFloatStateOf(0f) }
+    var isHoveringTop by remember { mutableStateOf(false) }
+    var isHoveringBottom by remember { mutableStateOf(false) }
     val unlockInteractionSource = remember { MutableInteractionSource() }
     val playFocusRequester = LocalPlayerPlayFocusRequester.current
     val hudFocusRequesters = remember(playFocusRequester) {
         PlayerHudFocusRequesters(playPause = playFocusRequester ?: FocusRequester())
     }
 
+    LaunchedEffect(isHoveringTop, isHoveringBottom) {
+        onControlsHoverChange(isHoveringTop || isHoveringBottom)
+    }
+
+    LaunchedEffect(isDraggingSlider) {
+        onSeekingChange(isDraggingSlider)
+    }
+
     LaunchedEffect(isLocked, showLockHint) {
         if (isLocked && showLockHint) {
             withFrameNanos { }
-            runCatching { hudFocusRequesters.unlock.requestFocus() }
+            runCatching { hudFocusRequesters.unlock.requestFocus() }.let { }
         }
     }
 
@@ -161,9 +217,22 @@ public fun PlayerControlsOverlay(
                     if (isPanelOpen) {
                         onEnter = { cancelFocusChange() }
                     }
-                }.pointerInput(isLocked) {
+                }.pointerInput(isLocked, isDesktop, fullscreenController) {
                     if (!isLocked) {
-                        detectTapGestures(onTap = { onToggleControls() })
+                        detectTapGestures(
+                            onTap = {
+                                if (isDesktop) {
+                                    onTogglePlay()
+                                } else {
+                                    onToggleControls()
+                                }
+                            },
+                            onDoubleTap = if (isDesktop && fullscreenController != null) {
+                                { fullscreenController.toggleFullscreen() }
+                            } else {
+                                null
+                            },
+                        )
                     }
                 },
         ) {
@@ -183,23 +252,41 @@ public fun PlayerControlsOverlay(
                     onOpenSettings = { onSelectMode(SelectionMode.SETTINGS) },
                     isPipSupported = isPipSupported,
                     onEnterPip = onEnterPip,
-                    modifier = Modifier.align(Alignment.TopCenter),
+                    modifier = Modifier
+                        .align(Alignment.TopCenter)
+                        .pointerInput(Unit) {
+                            awaitPointerEventScope {
+                                while (true) {
+                                    val event = awaitPointerEvent(PointerEventPass.Initial)
+                                    when (event.type) {
+                                        PointerEventType.Enter -> isHoveringTop = true
+                                        PointerEventType.Exit -> isHoveringTop = false
+                                    }
+                                }
+                            }
+                        },
                 )
 
-                // Center Hero Controls Cluster (hidden while settings or episode panel is open to avoid background clutter)
+                // Center Hero Controls Cluster: touch/mobile uses center cluster; Desktop moves transport to bottom bar
                 if (!isPanelOpen) {
-                    PlayerControlsCenter(
-                        isPlaying = isPlaying,
-                        hasPrevious = hasPrevious,
-                        hasNext = hasNext,
-                        onPreviousEpisode = onPreviousEpisode,
-                        onNextEpisode = onNextEpisode,
-                        onRewind10 = onRewind10,
-                        onForward10 = onForward10,
-                        onTogglePlay = onTogglePlay,
-                        isLoading = isLoading,
-                        modifier = Modifier.align(Alignment.Center),
-                    )
+                    if (!isDesktop) {
+                        PlayerControlsCenter(
+                            isPlaying = isPlaying,
+                            hasPrevious = hasPrevious,
+                            hasNext = hasNext,
+                            onPreviousEpisode = onPreviousEpisode,
+                            onNextEpisode = onNextEpisode,
+                            onRewind10 = onRewind10,
+                            onForward10 = onForward10,
+                            onTogglePlay = onTogglePlay,
+                            isLoading = isLoading,
+                            modifier = Modifier.align(Alignment.Center),
+                        )
+                    } else if (isLoading) {
+                        PlayerLoadingIndicator(
+                            modifier = Modifier.align(Alignment.Center),
+                        )
+                    }
                 }
 
                 // Floating Expressive Bottom Bar Island with Smart Track
@@ -222,8 +309,28 @@ public fun PlayerControlsOverlay(
                     isManualSkipVisible = isManualSkipVisible,
                     skipStepSeconds = skipStepSeconds,
                     onManualSkip = onManualSkip,
+                    isPlaying = isPlaying,
+                    onTogglePlay = if (isDesktop) onTogglePlay else null,
+                    onRewind10 = if (isDesktop) onRewind10 else null,
+                    onForward10 = if (isDesktop) onForward10 else null,
+                    onPreviousEpisode = if (isDesktop) onPreviousEpisode else null,
+                    onNextEpisode = if (isDesktop) onNextEpisode else null,
+                    hasPreviousEpisode = hasPrevious,
+                    hasNextEpisode = hasNext,
                     skipTimes = if (showTimelineSkipSegments) state.skipTimes else kotlinx.collections.immutable.persistentListOf(),
-                    modifier = Modifier.align(Alignment.BottomCenter),
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .pointerInput(Unit) {
+                            awaitPointerEventScope {
+                                while (true) {
+                                    val event = awaitPointerEvent(PointerEventPass.Initial)
+                                    when (event.type) {
+                                        PointerEventType.Enter -> isHoveringBottom = true
+                                        PointerEventType.Exit -> isHoveringBottom = false
+                                    }
+                                }
+                            }
+                        },
                 )
             } else {
                 // Locked floating unlock pill with spring physics
