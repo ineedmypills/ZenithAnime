@@ -128,6 +128,7 @@ public fun SearchScreen(
         }
     }
     val filtersSlot by component.filtersSlot.subscribeAsState()
+
     @Suppress("DEPRECATION")
     val sheetState = rememberModalBottomSheetState()
     val widthSizeClass = LocalZenithWidthSizeClass.current
