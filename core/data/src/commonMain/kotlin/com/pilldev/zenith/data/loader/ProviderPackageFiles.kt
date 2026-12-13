@@ -27,7 +27,7 @@ internal class ProviderPackageFiles(
             fileSystem.atomicMove(temporaryPath, path)
         }.isSuccess
         if (!wasWritten) {
-            runCatching { fileSystem.delete(temporaryPath) }
+            runCatching { fileSystem.delete(temporaryPath) }.let { }
         }
         return wasWritten
     }
@@ -38,11 +38,22 @@ internal class ProviderPackageFiles(
         iconBytes: ByteArray?,
     ): String? {
         if (iconBytes == null) return null
-        val iconFile = extensionsDir / "${id.value}_icon.png"
+        val isSvg = isSvgBytes(iconBytes)
+        val ext = if (isSvg) "svg" else "png"
+        val staleExt = if (isSvg) "png" else "svg"
+        val iconFile = extensionsDir / "${id.value}_icon.$ext"
+        val staleFile = extensionsDir / "${id.value}_icon.$staleExt"
+        runCatching { fileSystem.delete(staleFile) }.let { }
         return runCatching {
             fileSystem.write(iconFile) { write(iconBytes) }
             iconFile.toString()
         }.getOrNull()
+    }
+
+    private fun isSvgBytes(bytes: ByteArray): Boolean {
+        val prefix = bytes.decodeToString(0, minOf(bytes.size, 256)).trimStart('\uFEFF', ' ', '\n', '\r', '\t')
+        return prefix.startsWith("<svg", ignoreCase = true) ||
+            (prefix.startsWith("<?xml", ignoreCase = true) && prefix.contains("<svg", ignoreCase = true))
     }
 
     fun saveAssets(
@@ -53,7 +64,7 @@ internal class ProviderPackageFiles(
         val assetEntries = packageEntries.filterKeys { it.startsWith("assets/") }
         if (assetEntries.isEmpty()) return null
         val assetsDir = extensionsDir / "${id.value}_assets"
-        runCatching { fileSystem.createDirectories(assetsDir) }
+        runCatching { fileSystem.createDirectories(assetsDir) }.let { }
         for ((relPath, bytes) in assetEntries) {
             val fileName = relPath.removePrefix("assets/")
             if (fileName.isBlank() || '/' in fileName || '\\' in fileName || ".." in fileName) continue

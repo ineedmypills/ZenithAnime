@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
@@ -36,10 +37,7 @@ import zenith.core.ui.generated.resources.Res
 import zenith.core.ui.generated.resources.no_cover
 
 /**
- * Унифицированный компонент обложки аниме с поддержкой:
- * 1. Нативного синхронизированного скелетона Skeletal во время сетевой загрузки или ожидания URL.
- * 2. Плавного кроссфейда Skeletal (180 мс) при переходе от шиммера к готовому изображению.
- * 3. Плавного перехода на fallback-заглушку [ZenithPosterPlaceholder] при сетевой ошибке или отсутствии обложки.
+ * Anime poster with a synchronized Skeletal shimmer while loading and a [ZenithPosterPlaceholder] fallback on failure or missing URL.
  */
 @Composable
 public fun ZenithAnimePoster(
@@ -68,7 +66,9 @@ public fun ZenithAnimePoster(
     val isPosterLoading = (isLoading || (!isPosterError && !isCoilSuccess)) && !hasLoadedAtLeastOnce
 
     val motion = MaterialTheme.zenithMotion
-    val reduceMotion = LocalIsLowPerf.current || motion.isReducedMotion
+    val isLowPerf = LocalIsLowPerf.current
+    val reduceMotion = isLowPerf || motion.isReducedMotion
+    val imageFilterQuality = if (isLowPerf) FilterQuality.Medium else FilterQuality.High
 
     Crossfade(
         targetState = isPosterError,
@@ -103,6 +103,7 @@ public fun ZenithAnimePoster(
                             model = effectivePosterUrl,
                             contentDescription = contentDescription,
                             contentScale = contentScale,
+                            filterQuality = imageFilterQuality,
                             modifier = Modifier.fillMaxSize(),
                             onLoading = { imageState = it },
                             onSuccess = { state ->

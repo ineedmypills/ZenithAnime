@@ -29,6 +29,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
@@ -42,6 +43,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
@@ -103,6 +106,7 @@ public fun SkeletalScope.DetailsDesktopLayout(
     onDismissShareDialog: () -> Unit,
     isDownloadManagerOpen: Boolean,
     onPosterClick: () -> Unit,
+    onPosterBoundsChanged: (Rect) -> Unit = {},
     onWatchClick: () -> Unit,
     onOpenDownloadManager: () -> Unit,
     onBookmarkStatusChange: (String?) -> Unit,
@@ -176,7 +180,7 @@ public fun SkeletalScope.DetailsDesktopLayout(
                         .statusBarsPadding()
                         .padding(
                             horizontal = horizontalMargin,
-                            vertical = if (isShortHeight) 8.dp else 20.dp,
+                            vertical = if (isShortHeight) 8.dp else 12.dp,
                         ),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
@@ -193,7 +197,6 @@ public fun SkeletalScope.DetailsDesktopLayout(
                             ),
                         modifier =
                             Modifier
-                                .size(48.dp)
                                 .zenithPointerHand()
                                 .zenithFocusRing(
                                     shape = CircleShape,
@@ -219,7 +222,6 @@ public fun SkeletalScope.DetailsDesktopLayout(
                             ),
                         modifier =
                             Modifier
-                                .size(48.dp)
                                 .zenithPointerHand()
                                 .zenithFocusRing(
                                     shape = CircleShape,
@@ -267,6 +269,7 @@ public fun SkeletalScope.DetailsDesktopLayout(
                                         shape = posterShape
                                         clip = true
                                     }.clip(posterShape)
+                                    .onGloballyPositioned { onPosterBoundsChanged(it.boundsInRoot()) }
                                     .zenithPointerHand()
                                     .clickable(
                                         interactionSource = posterInteraction,

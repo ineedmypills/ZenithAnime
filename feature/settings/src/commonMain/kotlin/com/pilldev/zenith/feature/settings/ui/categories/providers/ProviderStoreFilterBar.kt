@@ -135,8 +135,17 @@ public fun ProviderStoreFilterBar(
                     label = { Text(stringResource(filter.labelRes)) },
                     shape = MaterialTheme.shapes.medium,
                     colors = FilterChipDefaults.filterChipColors(
+                        containerColor = MaterialTheme.colorScheme.surface,
                         selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
                         selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                    ),
+                    elevation = FilterChipDefaults.filterChipElevation(
+                        elevation = 0.dp,
+                        pressedElevation = 0.dp,
+                        focusedElevation = 0.dp,
+                        hoveredElevation = 0.dp,
+                        draggedElevation = 0.dp,
+                        disabledElevation = 0.dp,
                     ),
                 )
             }

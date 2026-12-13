@@ -37,7 +37,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -130,7 +131,7 @@ public fun SearchScreen(
         }
     }
     val filtersSlot by component.filtersSlot.subscribeAsState()
-    val sheetState = rememberModalBottomSheetState()
+    val sheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden)
     val widthSizeClass = LocalZenithWidthSizeClass.current
     val motion = MaterialTheme.zenithMotion
 
@@ -282,8 +283,9 @@ public fun SearchScreen(
                                         )
                                     }
                                 }
+                                val uniqueResults = state.searchResults.distinctBy { it.id }
                                 items(
-                                    items = state.searchResults,
+                                    items = uniqueResults,
                                     key = { it.id },
                                 ) { anime ->
                                     val isResolving = !state.resolvedPosters.containsKey(anime.id)

@@ -42,7 +42,7 @@ public class DefaultProviderCatalogRepository(
                 val catalog = json.decodeFromString(ProviderCatalogIndex.serializer(), body)
                 val resolvedProviders = catalog.providers.map { entry ->
                     entry.copy(
-                        icon = resolveUrl(indexUrl, entry.icon),
+                        icon = appendVersionQuery(resolveUrl(indexUrl, entry.icon), entry.version),
                         artifact = entry.artifact?.let { art ->
                             art.copy(url = resolveUrl(indexUrl, art.url) ?: art.url)
                         },
@@ -78,5 +78,16 @@ public class DefaultProviderCatalogRepository(
         }
         val base = baseUrl.substringBeforeLast('/')
         return "$base/${relativeOrAbsolute.removePrefix("/")}"
+    }
+
+    private fun appendVersionQuery(
+        url: String?,
+        version: String,
+    ): String? {
+        if (url.isNullOrBlank() || version.isBlank()) return url
+        if (!url.startsWith("http://") && !url.startsWith("https://")) return url
+        if (url.contains("?v=") || url.contains("&v=")) return url
+        val separator = if (url.contains('?')) '&' else '?'
+        return "$url${separator}v=$version"
     }
 }

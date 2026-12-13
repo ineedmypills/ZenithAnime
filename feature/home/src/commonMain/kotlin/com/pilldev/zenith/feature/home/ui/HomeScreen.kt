@@ -255,12 +255,13 @@ public fun HomeScreen(
                                         span = { GridItemSpan(maxLineSpan) },
                                         contentType = "trending_row",
                                     ) {
+                                        val uniqueTrending = remember(state.trendingAnime) { state.trendingAnime.distinctBy { it.id } }
                                         LazyRow(
                                             contentPadding = PaddingValues(horizontal = horizontalMargin),
                                             horizontalArrangement = Arrangement.spacedBy(if (widthSizeClass.isAtLeastMediumWidth) 16.dp else 12.dp),
                                         ) {
                                             itemsIndexed(
-                                                items = state.trendingAnime,
+                                                items = uniqueTrending,
                                                 key = { _, it -> it.id },
                                             ) { _, anime ->
                                                 val isResolving = !state.resolvedPosters.containsKey(anime.id)
@@ -309,8 +310,9 @@ public fun HomeScreen(
                                         )
                                     }
 
+                                    val uniqueSeasonal = state.seasonalAnime.distinctBy { it.id }
                                     itemsIndexed(
-                                        items = state.seasonalAnime,
+                                        items = uniqueSeasonal,
                                         key = { _, it -> it.id },
                                     ) { index, anime ->
                                         val col = index % columnCount

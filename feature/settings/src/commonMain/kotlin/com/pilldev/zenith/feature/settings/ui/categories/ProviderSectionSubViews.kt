@@ -31,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
@@ -210,58 +211,65 @@ internal fun ProviderIconSquircle(
             ?.toString()
     }
 
-    Surface(
+    val showFallback = !isLoaded || hasError || currentIconModel.isNullOrBlank()
+
+    Box(
         modifier = modifier.size(size),
-        shape = shape,
-        color = MaterialTheme.colorScheme.primaryContainer,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        contentAlignment = Alignment.Center,
     ) {
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center,
-        ) {
-            if (!isLoaded || hasError || currentIconModel.isNullOrBlank()) {
-                if (monogram != null) {
-                    Text(
-                        text = monogram,
-                        style = if (size >= 56.dp) {
-                            MaterialTheme.typography.headlineSmall
-                        } else {
-                            MaterialTheme.typography.titleMedium
-                        },
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
-                    )
-                } else {
-                    Icon(
-                        imageVector = Icons.Outlined.Extension,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                        modifier = Modifier.size(if (size >= 56.dp) 32.dp else 24.dp),
-                    )
+        if (showFallback) {
+            Surface(
+                modifier = Modifier.fillMaxSize(),
+                shape = shape,
+                color = MaterialTheme.colorScheme.primaryContainer,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            ) {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    if (monogram != null) {
+                        Text(
+                            text = monogram,
+                            style = if (size >= 56.dp) {
+                                MaterialTheme.typography.headlineSmall
+                            } else {
+                                MaterialTheme.typography.titleMedium
+                            },
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        )
+                    } else {
+                        Icon(
+                            imageVector = Icons.Outlined.Extension,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                            modifier = Modifier.size(if (size >= 56.dp) 32.dp else 24.dp),
+                        )
+                    }
                 }
             }
+        }
 
-            if (!currentIconModel.isNullOrBlank() && !hasError) {
-                AsyncImage(
-                    model = currentIconModel,
-                    contentDescription = null,
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .clip(shape)
-                        .alpha(if (isLoaded) 1f else 0f),
-                    contentScale = ContentScale.Crop,
-                    onSuccess = { isLoaded = true },
-                    onError = {
-                        if (currentIconModel != fallbackIconUrl && !fallbackIconUrl.isNullOrBlank()) {
-                            currentIconModel = fallbackIconUrl
-                            isLoaded = false
-                        } else {
-                            hasError = true
-                        }
-                    },
-                )
-            }
+        if (!currentIconModel.isNullOrBlank() && !hasError) {
+            AsyncImage(
+                model = currentIconModel,
+                contentDescription = null,
+                filterQuality = FilterQuality.High,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .alpha(if (isLoaded) 1f else 0f),
+                contentScale = ContentScale.Fit,
+                onSuccess = { isLoaded = true },
+                onError = {
+                    if (currentIconModel != fallbackIconUrl && !fallbackIconUrl.isNullOrBlank()) {
+                        currentIconModel = fallbackIconUrl
+                        isLoaded = false
+                    } else {
+                        hasError = true
+                    }
+                },
+            )
         }
     }
 }

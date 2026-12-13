@@ -35,6 +35,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
@@ -72,6 +74,7 @@ public fun DetailsHeroHeader(
     modifier: Modifier = Modifier,
     posterModifier: Modifier = Modifier,
     onPosterClick: () -> Unit = {},
+    onPosterBoundsChanged: (Rect) -> Unit = {},
     onUpdateImmersiveColor: ((String, Color) -> Unit)? = null,
 ) {
     val sharedTransitionScope = LocalSharedTransitionScope.current
@@ -154,6 +157,7 @@ public fun DetailsHeroHeader(
                 modifier =
                     Modifier
                         .fillMaxSize()
+                        .onGloballyPositioned { onPosterBoundsChanged(it.boundsInRoot()) }
                         .then(
                             if (sharedTransitionScope != null && animatedContentScope != null && !isLowPerf) {
                                 with(sharedTransitionScope) {
@@ -217,7 +221,6 @@ public fun DetailsHeroHeader(
                         ),
                     modifier =
                         Modifier
-                            .size(48.dp)
                             .zenithPointerHand()
                             .zenithFocusRing(
                                 shape = CircleShape,
@@ -243,7 +246,6 @@ public fun DetailsHeroHeader(
                         ),
                     modifier =
                         Modifier
-                            .size(48.dp)
                             .zenithPointerHand()
                             .zenithFocusRing(
                                 shape = CircleShape,

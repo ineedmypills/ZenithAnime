@@ -7,6 +7,7 @@ import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -16,6 +17,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.zIndex
 import com.arkivanov.decompose.ExperimentalDecomposeApi
 import com.arkivanov.decompose.extensions.compose.experimental.stack.ChildStack
 import com.arkivanov.decompose.extensions.compose.experimental.stack.animation.PredictiveBackParams
@@ -71,6 +73,9 @@ public fun RootContent(
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.background),
     ) {
+        val childStackState by component.childStack.subscribeAsState()
+        val activeInstance = childStackState.active.instance
+
         ChildStack(
             stack = component.childStack,
             modifier = Modifier.fillMaxSize(),
@@ -103,8 +108,8 @@ public fun RootContent(
                     },
                 ),
         ) { targetChild ->
-            val activeInstance = component.childStack.value.active.instance
             val targetInstance = targetChild.instance
+            val isActiveChild = targetInstance === activeInstance
             val transitioningDetails =
                 (activeInstance as? RootComponent.Child.Details)
                     ?: (targetInstance as? RootComponent.Child.Details)
@@ -117,7 +122,14 @@ public fun RootContent(
                 LocalTransitioningAnimeId provides transitioningAnimeId,
                 LocalHazeState provides (LocalHazeState.current ?: rootHazeState),
             ) {
-                RootChild(targetChild.instance, component, isTv)
+                Box(
+                    modifier =
+                        Modifier
+                            .fillMaxSize()
+                            .zIndex(if (isActiveChild) 1f else 0f),
+                ) {
+                    RootChild(targetChild.instance, component, isTv)
+                }
             }
         }
     }

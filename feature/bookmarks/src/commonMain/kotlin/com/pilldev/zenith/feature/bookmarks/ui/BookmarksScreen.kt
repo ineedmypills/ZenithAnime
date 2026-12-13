@@ -291,8 +291,9 @@ public fun BookmarksScreen(
                             }
                         }
 
+                        val uniqueBookmarks = pageBookmarks.distinctBy { it.anime.id }
                         items(
-                            items = pageBookmarks,
+                            items = uniqueBookmarks,
                             key = { it.anime.id },
                             contentType = { "bookmark_grid_item" },
                         ) { item ->

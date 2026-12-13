@@ -287,9 +287,18 @@ public fun InstalledProvidersView(
                         )
                     },
                     colors = FilterChipDefaults.filterChipColors(
+                        containerColor = MaterialTheme.colorScheme.surface,
                         selectedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
                         selectedLabelColor = MaterialTheme.colorScheme.onSecondaryContainer,
                         selectedLeadingIconColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                    ),
+                    elevation = FilterChipDefaults.filterChipElevation(
+                        elevation = 0.dp,
+                        pressedElevation = 0.dp,
+                        focusedElevation = 0.dp,
+                        hoveredElevation = 0.dp,
+                        draggedElevation = 0.dp,
+                        disabledElevation = 0.dp,
                     ),
                 )
             }

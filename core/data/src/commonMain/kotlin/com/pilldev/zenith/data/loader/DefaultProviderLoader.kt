@@ -303,10 +303,10 @@ public class DefaultProviderLoader(
                     throw e
                 } catch (e: Throwable) {
                     logger.e(e) { "Failed to register installed provider ${provider.manifest.id.value}" }
-                    runCatching { fileSystem.delete(installedFile) }
+                    runCatching { fileSystem.delete(installedFile) }.let { }
                     val binaryFile = dir / "${provider.manifest.id.value}_${finalSha256.take(8)}_extracted_"
                     fileSystem.list(dir).filter { it.name.startsWith(binaryFile.name) }.forEach {
-                        runCatching { fileSystem.delete(it) }
+                        runCatching { fileSystem.delete(it) }.let { }
                     }
                     return@withLock DomainError.Storage("Failed to register installed provider", e).left()
                 }
@@ -330,9 +330,11 @@ public class DefaultProviderLoader(
                 providerRegistry.unregister(id)
                 installedFiles.remove(id)
                 packageInstaller.removePreviousPackages(extensionsDir, id, keepPackage = null)
-                val iconFile = extensionsDir / "${id.value}_icon.png"
-                runCatching { fileSystem.delete(iconFile) }
-                    .onFailure { error -> logger.w(error) { "Unable to remove provider icon $iconFile" } }
+                listOf("${id.value}_icon.png", "${id.value}_icon.svg").forEach { iconName ->
+                    val iconFile = extensionsDir / iconName
+                    runCatching { fileSystem.delete(iconFile) }
+                        .onFailure { error -> logger.w(error) { "Unable to remove provider icon $iconFile" } }
+                }
                 Unit.right()
             }
         }
