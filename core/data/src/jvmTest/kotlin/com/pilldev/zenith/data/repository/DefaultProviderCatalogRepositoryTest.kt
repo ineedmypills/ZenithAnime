@@ -118,4 +118,110 @@ class DefaultProviderCatalogRepositoryTest {
             assertTrue(!error.message.contains("null"))
             assertTrue(error.message.contains("UnknownHostException"))
         }
+
+    @Test
+    fun fetchCatalogFallsBackToIndexJsonWhenRootReturnsHtml() =
+        runTest {
+            val payload =
+                """
+                {
+                    "version": 2,
+                    "name": "Zenith Community Repository",
+                    "icon": "icon.png",
+                    "providers": [
+                        {
+                            "id": "anilibria",
+                            "name": "AniLibria",
+                            "version": "1.1.0",
+                            "icon": "icons/anilibria.svg",
+                            "capabilities": ["MEDIA_SOURCE"],
+                            "artifact": {
+                                "url": "anilibria.zpk",
+                                "sha256": "abc123"
+                            }
+                        }
+                    ]
+                }
+                """.trimIndent()
+
+            val requestedUrls = mutableListOf<String>()
+            val mockEngine = MockEngine { request ->
+                val url = request.url.toString()
+                requestedUrls += url
+                if (url.endsWith("/index.json")) {
+                    respond(
+                        content = payload,
+                        status = HttpStatusCode.OK,
+                        headers = headersOf(HttpHeaders.ContentType, "application/json"),
+                    )
+                } else {
+                    respond(
+                        content = "<!DOCTYPE html><html><body>Zenith Storefront</body></html>",
+                        status = HttpStatusCode.OK,
+                        headers = headersOf(HttpHeaders.ContentType, "text/html"),
+                    )
+                }
+            }
+            val repository = DefaultProviderCatalogRepository(
+                httpClient = HttpClient(mockEngine),
+                appDispatchers = dispatchers,
+            )
+
+            val result = repository.fetchCatalog("https://zenithanimeorg.github.io/zenith-providers/")
+            assertTrue(result is Either.Right)
+            assertEquals(
+                listOf(
+                    "https://zenithanimeorg.github.io/zenith-providers/",
+                    "https://zenithanimeorg.github.io/zenith-providers/index.json",
+                ),
+                requestedUrls,
+            )
+            val catalog = result.value
+            assertEquals("https://zenithanimeorg.github.io/zenith-providers/icon.png", catalog.icon)
+            val provider = catalog.providers.single()
+            assertEquals("https://zenithanimeorg.github.io/zenith-providers/icons/anilibria.svg?v=1.1.0", provider.icon)
+            assertEquals("https://zenithanimeorg.github.io/zenith-providers/anilibria.zpk", provider.artifact?.url)
+        }
+
+    @Test
+    fun fetchCatalogFallsBackToIndexJsonWhenRootHasNoTrailingSlash() =
+        runTest {
+            val payload =
+                """
+                {
+                    "version": 2,
+                    "name": "Zenith Community Repository",
+                    "providers": []
+                }
+                """.trimIndent()
+
+            val requestedUrls = mutableListOf<String>()
+            val mockEngine = MockEngine { request ->
+                val url = request.url.toString()
+                requestedUrls += url
+                if (url == "https://zenithanimeorg.github.io/zenith-providers/index.json") {
+                    respond(
+                        content = payload,
+                        status = HttpStatusCode.OK,
+                        headers = headersOf(HttpHeaders.ContentType, "application/json"),
+                    )
+                } else {
+                    respondError(HttpStatusCode.NotFound)
+                }
+            }
+            val repository = DefaultProviderCatalogRepository(
+                httpClient = HttpClient(mockEngine),
+                appDispatchers = dispatchers,
+            )
+
+            val result = repository.fetchCatalog("https://zenithanimeorg.github.io/zenith-providers")
+            assertTrue(result is Either.Right)
+            assertEquals(
+                listOf(
+                    "https://zenithanimeorg.github.io/zenith-providers",
+                    "https://zenithanimeorg.github.io/zenith-providers/index.json",
+                ),
+                requestedUrls,
+            )
+        }
 }

@@ -30,43 +30,75 @@ public class DefaultProviderCatalogRepository(
 
     override suspend fun fetchCatalog(indexUrl: String): Either<DomainError, ProviderCatalogIndex> =
         withContext(appDispatchers.io) {
-            try {
-                val response = httpClient.get(indexUrl)
-                if (!response.status.isSuccess()) {
-                    val msg = "Failed to fetch provider catalog from $indexUrl: HTTP ${response.status.value}"
-                    logger.w { msg }
-                    return@withContext DomainError.Network(msg).left()
-                }
+            val cleanUrl = indexUrl.trim()
+            val primaryResult = fetchCatalogOnce(cleanUrl)
+            if (primaryResult is Either.Right) {
+                return@withContext primaryResult
+            }
 
+            val fallbackUrl = deriveFallbackIndexUrl(cleanUrl) ?: return@withContext primaryResult
+            logger.d { "Falling back to catalog index URL: $fallbackUrl (from $cleanUrl)" }
+            fetchCatalogOnce(fallbackUrl)
+        }
+
+    private suspend fun fetchCatalogOnce(targetUrl: String): Either<DomainError, ProviderCatalogIndex> =
+        try {
+            val response = httpClient.get(targetUrl)
+            if (!response.status.isSuccess()) {
+                val msg = "Failed to fetch provider catalog from $targetUrl: HTTP ${response.status.value}"
+                logger.w { msg }
+                DomainError.Network(msg).left()
+            } else {
                 val body = response.bodyAsText()
                 val catalog = json.decodeFromString(ProviderCatalogIndex.serializer(), body)
                 val resolvedProviders = catalog.providers.map { entry ->
                     entry.copy(
-                        icon = appendVersionQuery(resolveUrl(indexUrl, entry.icon), entry.version),
+                        icon = appendVersionQuery(resolveUrl(targetUrl, entry.icon), entry.version),
                         artifact = entry.artifact?.let { art ->
-                            art.copy(url = resolveUrl(indexUrl, art.url) ?: art.url)
+                            art.copy(url = resolveUrl(targetUrl, art.url) ?: art.url)
                         },
                         androidArtifact = entry.androidArtifact?.let { art ->
-                            art.copy(url = resolveUrl(indexUrl, art.url) ?: art.url)
+                            art.copy(url = resolveUrl(targetUrl, art.url) ?: art.url)
                         },
                         desktopArtifact = entry.desktopArtifact?.let { art ->
-                            art.copy(url = resolveUrl(indexUrl, art.url) ?: art.url)
+                            art.copy(url = resolveUrl(targetUrl, art.url) ?: art.url)
                         },
                     )
                 }
                 val normalizedCatalog = catalog.copy(
-                    icon = resolveUrl(indexUrl, catalog.icon),
+                    icon = resolveUrl(targetUrl, catalog.icon),
                     providers = resolvedProviders,
                 )
                 normalizedCatalog.right()
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Throwable) {
-                logger.e(e) { "Error fetching catalog from $indexUrl" }
-                val detail = e.message?.takeIf { it.isNotBlank() } ?: e::class.simpleName ?: "Network error"
-                DomainError.Network("Error fetching catalog: $detail", e).left()
             }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Throwable) {
+            logger.e(e) { "Error fetching catalog from $targetUrl" }
+            val detail = e.message?.takeIf { it.isNotBlank() } ?: e::class.simpleName ?: "Network error"
+            DomainError.Network("Error fetching catalog: $detail", e).left()
         }
+
+    private fun deriveFallbackIndexUrl(url: String): String? {
+        val withoutFragment = url.substringBefore('#').trim()
+        if (withoutFragment.isBlank()) return null
+
+        val queryIdx = withoutFragment.indexOf('?')
+        val pathPart = if (queryIdx >= 0) withoutFragment.substring(0, queryIdx) else withoutFragment
+        val queryPart = if (queryIdx >= 0) withoutFragment.substring(queryIdx) else ""
+
+        if (pathPart.endsWith(".json", ignoreCase = true)) return null
+
+        val normalizedPath = when {
+            pathPart.endsWith("/index.html", ignoreCase = true) ->
+                pathPart.dropLast("/index.html".length) + "/index.json"
+            else ->
+                "${pathPart.trimEnd('/')}/index.json"
+        }
+
+        val candidate = normalizedPath + queryPart
+        return candidate.takeIf { it != url }
+    }
 
     private fun resolveUrl(
         baseUrl: String,
