@@ -193,7 +193,8 @@ internal fun PlayerSubtitleSettingsTab(
                         optionId = com.pilldev.zenith.domain.model.AppOptionId.SUBTITLE_SCALE,
                         capabilities = deviceCapabilities,
                         providers = com.pilldev.zenith.domain.model.ProviderAvailability.NONE,
-                        input = com.pilldev.zenith.domain.model.OptionCompatibilityInput(subtitleScale = scale),
+                        input = com.pilldev.zenith.domain.model
+                            .OptionCompatibilityInput(subtitleScale = scale),
                     )
                 }
                 val advisories = (subtitleCompat as? com.pilldev.zenith.domain.model.OptionAvailability.Available)?.advisories.orEmpty()

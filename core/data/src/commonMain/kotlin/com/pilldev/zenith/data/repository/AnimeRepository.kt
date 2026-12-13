@@ -441,11 +441,13 @@ open class AnimeRepository
 
         override suspend fun getCatalogContentPolicy(): com.pilldev.zenith.provider.model.CatalogContentPolicy {
             val catalog = getOrderedCatalogProviders().firstOrNull()
-                ?: return com.pilldev.zenith.provider.model.CatalogContentPolicy()
+                ?: return com.pilldev.zenith.provider.model
+                    .CatalogContentPolicy()
             return when (val result = catalog.getContentPolicy()) {
                 is com.pilldev.zenith.provider.model.ProviderResult.Success -> result.data
                 is com.pilldev.zenith.provider.model.ProviderResult.Failure ->
-                    com.pilldev.zenith.provider.model.CatalogContentPolicy()
+                    com.pilldev.zenith.provider.model
+                        .CatalogContentPolicy()
             }
         }
 

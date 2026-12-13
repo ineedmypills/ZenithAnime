@@ -147,7 +147,10 @@ internal class SearchStoreExecutor(
         val filters = runCatching { withContext(appDispatchers.io) { repository.getCatalogFilters() } }
             .getOrDefault(emptyList())
         val policy = runCatching { withContext(appDispatchers.io) { repository.getCatalogContentPolicy() } }
-            .getOrDefault(com.pilldev.zenith.provider.model.CatalogContentPolicy())
+            .getOrDefault(
+                com.pilldev.zenith.provider.model
+                    .CatalogContentPolicy()
+            )
         dispatch(SearchMessage.SetCatalogCapabilities(filters = filters, policy = policy))
     }
 

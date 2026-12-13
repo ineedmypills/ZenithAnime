@@ -22,8 +22,6 @@ import androidx.compose.material.icons.outlined.PlayCircle
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.material3.Button
-import androidx.compose.material3.Surface
-import com.pilldev.zenith.ui.theme.zenithShapes
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
@@ -37,6 +35,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.pilldev.zenith.domain.model.DiagnosticGroup
 import com.pilldev.zenith.ui.components.zenithPointerHand
+import com.pilldev.zenith.ui.theme.zenithShapes
 import org.jetbrains.compose.resources.stringResource
 import zenith.core.ui.generated.resources.Res
 import zenith.core.ui.generated.resources.diagnostic_action_player_test

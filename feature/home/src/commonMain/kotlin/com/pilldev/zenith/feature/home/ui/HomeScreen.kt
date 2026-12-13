@@ -45,12 +45,10 @@ import com.pilldev.zenith.ui.components.CatalogProviderMissingPlaceholder
 import com.pilldev.zenith.ui.components.ZenithScaffold
 import com.pilldev.zenith.ui.components.ZenithSystemTopBarOverlay
 import com.pilldev.zenith.ui.layout.LocalZenithWidthSizeClass
-import com.pilldev.zenith.ui.layout.NavigationSuiteType
 import com.pilldev.zenith.ui.layout.ZenithWidthSizeClass
 import com.pilldev.zenith.ui.layout.horizontalMargin
 import com.pilldev.zenith.ui.layout.isAtLeastExpandedWidth
 import com.pilldev.zenith.ui.layout.isAtLeastMediumWidth
-import com.pilldev.zenith.ui.layout.rememberNavigationSuiteType
 import com.pilldev.zenith.ui.preview.FormFactorPreviews
 import com.pilldev.zenith.ui.theme.LocalIsDarkTheme
 import com.pilldev.zenith.ui.theme.LocalIsImmersiveEnabled
@@ -160,7 +158,8 @@ public fun HomeScreen(
                         }
 
                         val bottomPadding by animateDpAsState(
-                            targetValue = com.pilldev.zenith.ui.layout.zenithBottomContentPadding(),
+                            targetValue = com.pilldev.zenith.ui.layout
+                                .zenithBottomContentPadding(),
                             animationSpec = motion.defaultSpatial(),
                             label = "home_grid_bottom_padding",
                         )

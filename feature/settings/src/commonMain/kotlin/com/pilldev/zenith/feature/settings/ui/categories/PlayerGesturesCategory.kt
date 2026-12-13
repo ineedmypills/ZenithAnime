@@ -33,7 +33,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.remember
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -41,12 +40,12 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.dp
-import com.pilldev.zenith.domain.model.AppPlatform
 import com.pilldev.zenith.feature.settings.component.SettingsComponent
 import com.pilldev.zenith.feature.settings.ui.SettingsGroupCard
 import com.pilldev.zenith.feature.settings.ui.SettingsGroupDivider
@@ -54,7 +53,6 @@ import com.pilldev.zenith.feature.settings.ui.SettingsHeader
 import com.pilldev.zenith.feature.settings.ui.SettingsSection
 import com.pilldev.zenith.feature.settings.ui.SettingsSegmentedButtonGroup
 import com.pilldev.zenith.feature.settings.ui.SettingsToggleRow
-import com.pilldev.zenith.ui.LocalPlatformInfoProvider
 import com.pilldev.zenith.ui.components.ZenithScaffold
 import com.pilldev.zenith.ui.components.zenithPointerHand
 import com.pilldev.zenith.ui.layout.LocalZenithWidthSizeClass
@@ -219,7 +217,8 @@ public fun PlayerGesturesCategory(
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
     val motion = MaterialTheme.zenithMotion
     val bottomSpacerHeight by animateDpAsState(
-        targetValue = com.pilldev.zenith.ui.layout.zenithBottomContentPadding(),
+        targetValue = com.pilldev.zenith.ui.layout
+            .zenithBottomContentPadding(),
         animationSpec = motion.defaultSpatial(),
         label = "gestures_bottom_spacer",
     )

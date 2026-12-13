@@ -143,7 +143,10 @@ public fun FullScreenPosterDialog(
                         while (true) {
                             val event = awaitPointerEvent()
                             if (event.type == PointerEventType.Scroll) {
-                                val deltaY = event.changes.firstOrNull()?.scrollDelta?.y ?: 0f
+                                val deltaY = event.changes
+                                    .firstOrNull()
+                                    ?.scrollDelta
+                                    ?.y ?: 0f
                                 if (deltaY != 0f) {
                                     event.changes.forEach { it.consume() }
                                     val nextScale = (targetScale * if (deltaY < 0f) 1.18f else 0.85f).coerceIn(1f, 4f)

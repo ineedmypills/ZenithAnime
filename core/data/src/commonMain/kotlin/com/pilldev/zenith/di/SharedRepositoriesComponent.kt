@@ -61,8 +61,8 @@ import com.pilldev.zenith.domain.repository.StorageManager
 import com.pilldev.zenith.domain.repository.SubtitleRepository
 import com.pilldev.zenith.domain.repository.TorrentClient
 import com.pilldev.zenith.domain.service.LauncherIconManager
-import com.pilldev.zenith.domain.usecase.player.GroupSourcesUseCase
 import com.pilldev.zenith.domain.usecase.anime.CheckAnimeUpdatesUseCase
+import com.pilldev.zenith.domain.usecase.player.GroupSourcesUseCase
 import com.pilldev.zenith.domain.usecase.player.ResolveEpisodeUrlUseCase
 import com.pilldev.zenith.provider.DefaultStreamExtractorRegistry
 import com.pilldev.zenith.provider.StreamExtractorRegistry

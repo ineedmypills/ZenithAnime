@@ -23,10 +23,7 @@ import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Surface
-import com.pilldev.zenith.ui.theme.zenithShapes
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -53,6 +50,7 @@ import com.pilldev.zenith.provider.model.ContentType
 import com.pilldev.zenith.provider.model.ProviderCapability
 import com.pilldev.zenith.ui.layout.LocalWindowSizeClass
 import com.pilldev.zenith.ui.layout.isCompactWidth
+import com.pilldev.zenith.ui.theme.zenithShapes
 import org.jetbrains.compose.resources.stringResource
 import zenith.core.ui.generated.resources.Res
 import zenith.core.ui.generated.resources.content_type_anime

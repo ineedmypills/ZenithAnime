@@ -51,11 +51,9 @@ import zenith.core.ui.generated.resources.interpolation_solution_disable
 import zenith.core.ui.generated.resources.interpolation_solution_install_mvtools
 import zenith.core.ui.generated.resources.interpolation_solution_install_rife
 import zenith.core.ui.generated.resources.interpolation_solution_install_vapoursynth
-import zenith.core.ui.generated.resources.interpolation_solution_select_rife_model
 import zenith.core.ui.generated.resources.interpolation_solution_switch_to_hw_copy
 import zenith.core.ui.generated.resources.interpolation_solution_use_mpv_temporal
 import zenith.core.ui.generated.resources.interpolation_solution_use_vapoursynth_or_disable
-import zenith.core.ui.generated.resources.interpolation_unavailable_custom_vpy_missing
 import zenith.core.ui.generated.resources.interpolation_unavailable_desktop_only
 import zenith.core.ui.generated.resources.interpolation_unavailable_direct_hwdec
 import zenith.core.ui.generated.resources.interpolation_unavailable_libmpv_no_display_sync

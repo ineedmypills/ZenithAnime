@@ -23,8 +23,6 @@ import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Error
 import androidx.compose.material.icons.rounded.HourglassEmpty
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Surface
-import com.pilldev.zenith.ui.theme.zenithShapes
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
@@ -61,6 +59,7 @@ import com.pilldev.zenith.provider.model.ProviderResult
 import com.pilldev.zenith.ui.components.ZenithPosterPlaceholder
 import com.pilldev.zenith.ui.components.ZenithTooltip
 import com.pilldev.zenith.ui.components.zenithPointerHand
+import com.pilldev.zenith.ui.theme.zenithShapes
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch

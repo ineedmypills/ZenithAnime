@@ -41,14 +41,8 @@ import zenith.core.ui.generated.resources.player_shader_action_switch_to_hw_copy
 import zenith.core.ui.generated.resources.player_shader_post_cas
 import zenith.core.ui.generated.resources.player_shader_post_cas_desc
 import zenith.core.ui.generated.resources.player_shader_post_cas_intensity
-import zenith.core.ui.generated.resources.player_shader_post_darken
-import zenith.core.ui.generated.resources.player_shader_post_darken_desc
-import zenith.core.ui.generated.resources.player_shader_post_deblur
-import zenith.core.ui.generated.resources.player_shader_post_deblur_desc
 import zenith.core.ui.generated.resources.player_shader_post_krig
 import zenith.core.ui.generated.resources.player_shader_post_krig_desc
-import zenith.core.ui.generated.resources.player_shader_post_thin
-import zenith.core.ui.generated.resources.player_shader_post_thin_desc
 import zenith.core.ui.generated.resources.player_shader_post_title
 import zenith.core.ui.generated.resources.shader_action_enable_gpu_next
 import kotlin.math.roundToInt

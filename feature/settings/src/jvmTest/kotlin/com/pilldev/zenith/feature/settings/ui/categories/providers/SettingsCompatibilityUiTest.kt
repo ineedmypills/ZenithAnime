@@ -38,11 +38,9 @@ class SettingsCompatibilityUiTest {
         }
     }
 
-    private fun flatten(node: SemanticsNode): List<SemanticsNode> =
-        listOf(node) + node.children.flatMap { flatten(it) }
+    private fun flatten(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap { flatten(it) }
 
-    private fun List<SemanticsNode>.findByTag(tag: String): SemanticsNode? =
-        firstOrNull { it.config.getOrNull(SemanticsProperties.TestTag) == tag }
+    private fun List<SemanticsNode>.findByTag(tag: String): SemanticsNode? = firstOrNull { it.config.getOrNull(SemanticsProperties.TestTag) == tag }
 
     @Test
     fun shikimoriApiShowsAdultToggleOnlyWhenMaxRatingIsRPlus() {

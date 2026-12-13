@@ -154,7 +154,8 @@ public fun PlayerSubtitlesSettingsCard(
                     optionId = com.pilldev.zenith.domain.model.AppOptionId.SUBTITLE_SCALE,
                     capabilities = deviceCapabilities,
                     providers = com.pilldev.zenith.domain.model.ProviderAvailability.NONE,
-                    input = com.pilldev.zenith.domain.model.OptionCompatibilityInput(subtitleScale = subtitleScale),
+                    input = com.pilldev.zenith.domain.model
+                        .OptionCompatibilityInput(subtitleScale = subtitleScale),
                 )
             }
             val advisories = (subtitleAvailability as? com.pilldev.zenith.domain.model.OptionAvailability.Available)?.advisories.orEmpty()

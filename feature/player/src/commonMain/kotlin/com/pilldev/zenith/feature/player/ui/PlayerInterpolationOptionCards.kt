@@ -19,7 +19,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
@@ -53,7 +52,6 @@ import zenith.core.ui.generated.resources.interpolation_rife_scdetect_title
 import zenith.core.ui.generated.resources.interpolation_target_fps_2x
 import zenith.core.ui.generated.resources.interpolation_target_fps_60
 import zenith.core.ui.generated.resources.interpolation_target_fps_title
-import zenith.core.ui.generated.resources.interpolation_tscale_antiring_title
 import zenith.core.ui.generated.resources.interpolation_tscale_clamp_desc
 import zenith.core.ui.generated.resources.interpolation_tscale_clamp_title
 import zenith.core.ui.generated.resources.interpolation_tscale_title

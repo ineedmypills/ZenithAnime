@@ -52,8 +52,7 @@ public enum class Anime4kUltraPreset(
                 Anime4kUltraMode.SHARP -> SH
             }
 
-        public fun presetsFor(mode: Anime4kUltraMode): List<Anime4kUltraPreset> =
-            entries.filter { it.mode == mode }
+        public fun presetsFor(mode: Anime4kUltraMode): List<Anime4kUltraPreset> = entries.filter { it.mode == mode }
 
         public fun fromRawId(rawId: String): Anime4kUltraPreset =
             entries.find {

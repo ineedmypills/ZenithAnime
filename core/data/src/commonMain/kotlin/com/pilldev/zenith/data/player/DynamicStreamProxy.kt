@@ -57,7 +57,10 @@ private const val MIN_HEARTBEAT_MS = 1_000L
 private const val WS_RECONNECT_DELAY_MS = 2_000L
 private const val MAX_WS_RECONNECTS = 5
 private val URI_ATTR_REGEX = Regex("""URI="([^"]+)"""")
-private val JSON_PARSER = Json { ignoreUnknownKeys = true; isLenient = true }
+private val JSON_PARSER = Json {
+    ignoreUnknownKeys = true
+    isLenient = true
+}
 private val HOP_BY_HOP_REQUEST_HEADERS = setOf("host", "connection", "content-length", "transfer-encoding")
 
 /**
@@ -208,7 +211,12 @@ public class DynamicStreamProxy
 
             proxySession.server = server
             server.start(wait = false)
-            boundPort = runBlocking { server.engine.resolvedConnectors().first().port }
+            boundPort = runBlocking {
+                server.engine
+                    .resolvedConnectors()
+                    .first()
+                    .port
+            }
 
             val wsUrl = session.wsUrl?.takeIf { it.isNotBlank() }
             if (wsUrl != null && wsClient != null) {
@@ -304,11 +312,9 @@ public class DynamicStreamProxy
         }
 
         internal companion object {
-            fun encodeBase64Url(value: String): String =
-                Base64.getUrlEncoder().withoutPadding().encodeToString(value.toByteArray(Charsets.UTF_8))
+            fun encodeBase64Url(value: String): String = Base64.getUrlEncoder().withoutPadding().encodeToString(value.toByteArray(Charsets.UTF_8))
 
-            fun decodeBase64Url(encoded: String): String =
-                String(Base64.getUrlDecoder().decode(encoded), Charsets.UTF_8)
+            fun decodeBase64Url(encoded: String): String = String(Base64.getUrlDecoder().decode(encoded), Charsets.UTF_8)
 
             fun isHlsManifest(
                 url: String,

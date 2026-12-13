@@ -114,7 +114,8 @@ public fun SettingsMainScreen(
             optionId = com.pilldev.zenith.domain.model.AppOptionId.NOTIFICATIONS_SECTION,
             capabilities = deviceCapabilities,
             providers = com.pilldev.zenith.domain.model.ProviderAvailability.NONE,
-            input = com.pilldev.zenith.domain.model.OptionCompatibilityInput(),
+            input = com.pilldev.zenith.domain.model
+                .OptionCompatibilityInput(),
         ) !is com.pilldev.zenith.domain.model.OptionAvailability.Hidden
     }
     val childStackState by component.childStack.subscribeAsState()
@@ -193,7 +194,8 @@ private fun SettingsExpandedLayout(
 ) {
     val isNavRail = rememberNavigationSuiteType() == NavigationSuiteType.NavigationRail
     val bottomPadding by animateDpAsState(
-        targetValue = com.pilldev.zenith.ui.layout.zenithBottomContentPadding(),
+        targetValue = com.pilldev.zenith.ui.layout
+            .zenithBottomContentPadding(),
         animationSpec = MaterialTheme.zenithMotion.defaultSpatial(),
         label = "settings_master_bottom_padding",
     )
@@ -316,7 +318,8 @@ private fun SettingsCompactLayout(
                     is SettingsComponent.Child.Main -> {
                         val isNavRail = rememberNavigationSuiteType() == NavigationSuiteType.NavigationRail
                         val bottomPadding by animateDpAsState(
-                            targetValue = com.pilldev.zenith.ui.layout.zenithBottomContentPadding(),
+                            targetValue = com.pilldev.zenith.ui.layout
+                                .zenithBottomContentPadding(),
                             animationSpec = MaterialTheme.zenithMotion.defaultSpatial(),
                             label = "settings_bottom_padding",
                         )

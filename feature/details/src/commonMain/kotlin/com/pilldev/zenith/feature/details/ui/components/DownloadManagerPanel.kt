@@ -249,7 +249,8 @@ public fun DownloadManagerPanel(
                     optionId = com.pilldev.zenith.domain.model.AppOptionId.DOWNLOAD_START,
                     capabilities = deviceCapabilities,
                     providers = com.pilldev.zenith.domain.model.ProviderAvailability.NONE,
-                    input = com.pilldev.zenith.domain.model.OptionCompatibilityInput(),
+                    input = com.pilldev.zenith.domain.model
+                        .OptionCompatibilityInput(),
                 )
             }
             val downloadAllowed = downloadCompat is com.pilldev.zenith.domain.model.OptionAvailability.Available
