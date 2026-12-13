@@ -170,8 +170,8 @@ class AnimePlaybackUserFlowIntegrationTest {
 
             assertTrue(anime4kShaders.isNotEmpty())
             assertEquals("Anime4K_Clamp_Highlights", anime4kShaders[0])
-            assertTrue(anime4kShaders.contains("Anime4K_Restore_CNN_L"))
-            assertTrue(anime4kShaders.contains("Anime4K_Upscale_CNN_x2_L"))
+            assertTrue(anime4kShaders.contains("Anime4K_Restore_CNN_VL"))
+            assertTrue(anime4kShaders.contains("Anime4K_Upscale_CNN_x2_VL"))
 
             // STEP 6: Simulate MPV EventObserver lifecycle & time updates
             var fileLoaded = false
