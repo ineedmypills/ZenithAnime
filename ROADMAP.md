@@ -4,7 +4,7 @@ This document tracks the current implementation status and planned work for Zeni
 
 ---
 
-## Current Status (`v0.1.0-alpha.1`)
+## Current Status (`v0.3.0`)
 
 ### Media Engine & Player
 - [x] **MPV Core**: Hardware-accelerated playback via `libmpv` (`mpv-android` JNI on Android, `libmpv` JNA + Skiko OpenGL FBO / software buffer fallback on Desktop).
@@ -49,5 +49,6 @@ This document tracks the current implementation status and planned work for Zeni
 - Battery and thermal throttling safeguards for background video processing.
 
 ### 3. Build & Release Automation
-- Automated release signing and multi-platform packaging for Android (APK/AAB) and Desktop (`.deb`, `.msi`, `.dmg`).
-- Expanded end-to-end playback and provider integration test coverage in CI.
+- [x] Multi-platform GitHub Actions release pipeline for Android (split `.apk` + `.aab`) and Desktop (`.deb`, `.rpm`, `.msi`, `.dmg`), plus Arch Linux AUR packaging ([`packaging/aur/zenith-anime-bin/`](packaging/aur/zenith-anime-bin/)).
+- [ ] Automated release signing and AUR publishing on tag push.
+- [ ] Expanded end-to-end playback and provider integration test coverage in CI.

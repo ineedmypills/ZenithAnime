@@ -77,18 +77,17 @@ The provider ecosystem is modular and user-configured:
 `.zpk` packages intentionally remain unsigned so community authors can publish freely without publisher keys, certificate authorities, or manual fingerprint approval. A SHA-256 catalog checksum detects transfer corruption and content mismatches but does not authenticate the publisher.
 
 The execution model runs pure TypeScript-to-JavaScript bundles executed in-process by QuickJS (`quickjs-kt`) via an isolated runtime pool (`DefaultQuickJsRuntimePool` in `:core:data`):
-- **Universal Single-Binary Package (`zpk`)**: Packages contain `manifest.json`, `settings.json`, `icon.png`, and a single minified `index.js` entrypoint. Dual-binary compilation (JVM JAR + Android DEX) and external OS sandbox processes (`bubblewrap`, `isolatedProcess`) have been completely purged from the core.
+- **Universal Single-Binary Package (`zpk`)**: Packages contain `manifest.json`, `settings.json`, an icon (`icon.svg`, `icon.png`, or `icon.webp`), and a single minified `index.js` entrypoint.
 - **In-Process Isolated `QuickJSRuntime` Pool**:
   - **Thread Confinement**: Dedicated single-threaded coroutine dispatcher (`appDispatchers.io.limitedParallelism(1)`) per runtime instance.
   - **Memory Ceiling**: Capped at **64 MiB** per runtime via `JS_SetMemoryLimit`, preventing runaway memory exhaustion during Cheerio DOM tree parsing and transparently recovering through typed `DomainError.ProviderOutOfMemory`.
   - **Preemptive Execution Deadlines**: `JS_SetInterruptHandler` and coroutine timeouts abort runaway loops, ReDoS backtracking, and hung scripts into typed `DomainError.ProviderExecutionTimeout`.
   - **Automatic Disposal**: Runtimes are automatically disposed after 30 seconds of inactivity and recreated transparently on demand.
-- **In-Heap DOM Parsing**: In-bundle **Cheerio** (powered by `htmlparser2`) executes fully within the QuickJS heap, eliminating chatty cross-process IPC calls on DOM node traversal and providing standard jQuery-like `$('selector')` selectors via `@zenith/sdk/dom`.
+- **In-Heap DOM Parsing**: In-bundle **Cheerio** (powered by `htmlparser2`) executes fully within the QuickJS heap, eliminating chatty cross-process IPC calls on DOM node traversal and providing standard jQuery-like `$('selector')` selectors via `@zenith-anime/sdk/dom`.
 - **Deobfuscation & Cryptography**: Native QuickJS `eval()` handles packed scripts (`eval(function(p,a,c,k,e,d)...)`) in sub-millisecond time. Standard pure-JS cryptographic modules (`crypto-js`, `unpacker`) are bundled directly for URL and token decryption without host round-trips.
 - **Mediated Network Broker & Fetch API**: Scripts perform network operations strictly via `context.fetch()` (standard Fetch API compatible), mediated by Zenith's host Ktor HTTP broker. The broker enforces manifest redirect allowlists, cookie persistence, request/response body bounds (8 MiB), anti-bot challenge detection, and exponential backoff retry. Direct network and host application files are denied.
 - **Native Material 3 Settings UI**: `settings.json` defines declarative M3 UI controls (`Toggle`, `MirrorList`, `Text`, `Action`) rendered natively by Compose without executing JavaScript. QuickJS accesses preferences on-demand via `context.getSetting(key)`.
 - **Author Workflow & Tooling**: Community authors develop using the `zenith-provider-template` with TypeScript, `esbuild`, and Vitest for offline unit testing against mocked HTML fixtures. Single-command packaging `npm run package` produces a lightweight `.zpk` archive (~50–150 KiB).
-- **Phased Migration**: Phase 1 (In-Process Pool), Phase 2 (Contracts & `@zenith/sdk`), Phase 3 (Template & Vitest Harness), and Phase 6 Core Purge (OS sandboxes and subprocess machinery) are complete. Pilot and catalog plugin ports are managed in external plugin repositories.
 
 ### 4.2 Invariants & Bounded Execution Guarantees
 - Direct and catalog installation accept `.zpk` packages without requiring a signature; raw JAR/DEX installation is strictly rejected.
@@ -96,7 +95,7 @@ The execution model runs pure TypeScript-to-JavaScript bundles executed in-proce
 - ZIP package limits (32 MiB total uncompressed, 5 MiB entrypoint, 256 KiB manifest/icon/settings, max 100 entries) remain strictly enforced. Package entry paths must stay at the archive root.
 - During pre-release development, the SDK contract identifier is `0.1.0`; breaking contract changes are expected and execute as atomic end-to-end refactorings.
 - Every provider implements suspend `dispose()` for owned resources. `DefaultProviderRegistry` invokes it after unregistering or replacing the provider; `BaseZenithProvider` clears its stored `ProviderContext` and then invokes `onDispose()`. Cleanup failures are logged without restoring removed providers, while coroutine cancellation propagates.
-- Package building and verification live in `ZenithAnimeSDK` (`template/tools/` and `@zenith/sdk/package`) and produce the exact same envelope format expected by the Kotlin parser.
+- Package building and verification live in `ZenithAnimeSDK` (the `zenith-sdk` CLI in `sdk-ts/src/cli.ts` and `@zenith-anime/sdk/package`) and produce the exact same envelope format expected by the Kotlin parser.
 - Google Drive backups include installed `.zpk` archives, validate provider IDs and SHA-256 checksums before installation, and enforce a 128 MiB aggregate package limit. Exceeding the limit produces a visible sync error rather than silently omitting packages.
 - Android Auto Backup and device-transfer rules exclude the provider executable directory; restoring provider code is explicit through the warned in-app Google Drive flow.
 
@@ -172,7 +171,7 @@ Interactive elements must have semantics or test tags to support automated UI te
 ---
 
 ## 10. Automated Architectural Enforcement
-Architectural and static checks are validated mechanically in CI and local pre-commit hooks via `./gradlew check` (`detektAll`, `buildHealth`, unit tests, and `spotlessApply`). If a rule cannot be checked automatically, it is considered unenforced and fragile.
+Architectural and static checks are validated mechanically in CI and local pre-commit hooks via `./gradlew check` (`detektAll`, `buildHealth`, unit tests, and `spotlessCheck`). If a rule cannot be checked automatically, it is considered unenforced and fragile.
 
 ---
 

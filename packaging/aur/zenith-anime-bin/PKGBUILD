@@ -1,0 +1,67 @@
+# Maintainer: ZenithAnimeORG <maintainers@zenithanime.org>
+pkgname=zenith-anime-bin
+pkgver=0.3.0
+_debver=0.2.0
+pkgrel=1
+pkgdesc="Cross-platform open-source anime media player powered by libmpv and Compose Multiplatform"
+arch=('x86_64')
+url="https://zenith-anime.pages.dev"
+license=('MIT')
+depends=(
+  'mpv'
+  'hicolor-icon-theme'
+  'desktop-file-utils'
+  'libx11'
+  'libxrender'
+  'libxtst'
+  'alsa-lib'
+  'freetype2'
+  'fontconfig'
+)
+optdepends=(
+  'vapoursynth: MEMC and AI RIFE frame interpolation'
+  'yt-dlp: external stream extraction fallback'
+)
+provides=('zenith-anime')
+conflicts=('zenith-anime' 'zenith-anime-git')
+options=('!strip' '!debug')
+source=(
+  "${pkgname}-${pkgver}.deb::https://github.com/ineedmypills/ZenithAnime/releases/download/v${pkgver}/zenith-${_debver}-linux-amd64.deb"
+  "LICENSE-${pkgver}::https://raw.githubusercontent.com/ineedmypills/ZenithAnime/v${pkgver}/LICENSE"
+)
+sha256sums=(
+  '697f0466ffc38c721fe4b86832be9102d651f054dbf0aaa051e1d7bc6474d1d7'
+  '076be89771481675c2298af79a41951952056b7b91e38580a5e25b3751028edb'
+)
+
+package() {
+  bsdtar -xf "${srcdir}/data.tar."* -C "${pkgdir}"
+
+  install -dm755 "${pkgdir}/usr/bin"
+  local _bin
+  _bin="$(find "${pkgdir}/opt" "${pkgdir}/usr" -type f -name 'Zenith' -perm /111 2>/dev/null | head -n 1)"
+  if [[ -n "${_bin}" ]]; then
+    ln -sf "${_bin#${pkgdir}}" "${pkgdir}/usr/bin/zenith-anime"
+  fi
+
+  local _icon
+  _icon="$(find "${pkgdir}/opt" "${pkgdir}/usr" -type f \( -name 'Zenith.png' -o -name 'zenith.png' \) 2>/dev/null | head -n 1)"
+  if [[ -n "${_icon}" ]]; then
+    install -Dm644 "${_icon}" "${pkgdir}/usr/share/icons/hicolor/512x512/apps/zenith-anime.png"
+  fi
+
+  install -Dm644 /dev/stdin "${pkgdir}/usr/share/applications/zenith-anime.desktop" <<'EOF'
+[Desktop Entry]
+Name=Zenith
+Comment=Cross-platform open-source anime media player
+Exec=/usr/bin/zenith-anime %u
+Icon=zenith-anime
+Terminal=false
+Type=Application
+Categories=AudioVideo;Video;Player;
+MimeType=x-scheme-handler/zenith;
+StartupWMClass=com-pilldev-zenith-desktop-MainKt
+EOF
+
+  install -Dm644 "${srcdir}/LICENSE-${pkgver}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}

@@ -13,8 +13,22 @@
   <img src="https://img.shields.io/badge/Platform-Android%20%7C%20Desktop-3DDC84?style=flat-square&logo=android" alt="Platform" />
   <img src="https://img.shields.io/badge/Engine-libmpv%20%2B%20mpv--android-darkblue?style=flat-square" alt="Engine" />
   <img src="https://img.shields.io/badge/UI-Compose%20Multiplatform%20%2B%20M3-blueviolet?style=flat-square" alt="UI" />
-  <img src="https://img.shields.io/badge/Plugins-.zpk%2Fv2%20(QuickJS)-informational?style=flat-square" alt="Plugins" />
+  <img src="https://img.shields.io/badge/Plugins-.zpk%20(QuickJS)-informational?style=flat-square" alt="Plugins" />
 </p>
+
+---
+
+## Установка
+
+- **Портал загрузки**: [zenith-anime.pages.dev](https://zenith-anime.pages.dev) — автоматически определяет вашу ОС и архитектуру Android (ABI: `arm64-v8a`, `armeabi-v7a`, `x86_64`, `x86`) и предлагает подходящую сборку.
+- **GitHub Releases**: Готовые сборки для Android (`.apk` / `.aab`), Linux (`.deb` / `.rpm`), Windows (`.msi`) и macOS (`.dmg`) доступны на странице [релизов](https://github.com/ineedmypills/ZenithAnime/releases).
+- **Arch Linux (AUR)**: Установите готовый пакет [`zenith-anime-bin`](https://aur.archlinux.org/packages/zenith-anime-bin) через любой AUR-хелпер (исходники пакета находятся в [`packaging/aur/zenith-anime-bin/`](packaging/aur/zenith-anime-bin/)):
+
+```bash
+yay -S zenith-anime-bin
+# или
+paru -S zenith-anime-bin
+```
 
 ---
 

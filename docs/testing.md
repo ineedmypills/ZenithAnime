@@ -59,7 +59,7 @@ Desktop JVM provides high-velocity, headless testing of Compose screens via `Age
 Testing the portable JavaScript provider execution model (`quickjs-kt`) guarantees failure containment, resource bounds, and lifecycle determinism directly in-process:
 1. **Heap Memory Limit Verification (64 MiB)**:
    - Verify `JS_SetMemoryLimit` caps the QuickJS heap strictly at 64 MiB per provider runtime.
-   - Prove that DOM parsing of large HTML documents using bundled Cheerio (`htmlparser2` via `@zenith/sdk/dom`) succeeds with 15–30 MiB peak memory without premature OOM.
+   - Prove that DOM parsing of large HTML documents using bundled Cheerio (`htmlparser2` via `@zenith-anime/sdk/dom`) succeeds with 15–30 MiB peak memory without premature OOM.
    - Verify that runaway heap exhaustion cleanly raises typed `DomainError.ProviderOutOfMemory` without crashing or corrupting the host application.
 2. **Execution Deadline & Infinite Loop / ReDoS Preemption**:
    - Verify that `JS_SetInterruptHandler` forcibly halts non-terminating loops (`while(true)`) and catastrophic regular expression backtracking (ReDoS) when the operation deadline expires.
@@ -70,11 +70,3 @@ Testing the portable JavaScript provider execution model (`quickjs-kt`) guarante
 4. **Lifecycle & Idle Auto-Cleanup**:
    - Verify that inactive provider runtimes are cleanly disposed and native resources freed after 30 seconds of inactivity.
    - Assert that subsequent requests trigger transparent, deterministic runtime recreation.
-
----
-
-## 6. Mutation Testing
-Critical domain calculations, parsers, and timecode matchers are verified using mutation testing:
-- **Target**: Mutation score >= 80%.
-- **Command**: `./gradlew mutationTest -Pdiff=true` (or `-Pall=true` for full suite).
-- **Report Location**: `build/reports/mutations/mutation-report.json`.
