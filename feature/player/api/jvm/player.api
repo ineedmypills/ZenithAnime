@@ -364,6 +364,7 @@ public abstract class com/pilldev/zenith/feature/player/player/MpvZenithPlayer :
 	public fun isSoftwareRenderTier ()Lkotlinx/coroutines/flow/StateFlow;
 	public fun pause ()V
 	public fun play ()V
+	protected fun recreateEngineForBackendChange ()V
 	public fun release ()V
 	public fun seekTo (J)V
 	public fun selectAudioTrack (I)V
@@ -407,7 +408,9 @@ public abstract interface class com/pilldev/zenith/feature/player/player/Platfor
 	public fun isPipSupported ()Z
 	public fun setAutoPipEnabled (Z)V
 	public abstract fun setBrightness (F)V
+	public fun setKeepScreenOn (Z)V
 	public abstract fun setScreenOrientation (Z)V
+	public fun setSystemBarsVisible (Z)V
 	public abstract fun setVolume (F)V
 }
 
@@ -416,6 +419,8 @@ public final class com/pilldev/zenith/feature/player/player/PlatformPlayerBridge
 	public static fun isInPipMode (Lcom/pilldev/zenith/feature/player/player/PlatformPlayerBridge;)Z
 	public static fun isPipSupported (Lcom/pilldev/zenith/feature/player/player/PlatformPlayerBridge;)Z
 	public static fun setAutoPipEnabled (Lcom/pilldev/zenith/feature/player/player/PlatformPlayerBridge;Z)V
+	public static fun setKeepScreenOn (Lcom/pilldev/zenith/feature/player/player/PlatformPlayerBridge;Z)V
+	public static fun setSystemBarsVisible (Lcom/pilldev/zenith/feature/player/player/PlatformPlayerBridge;Z)V
 }
 
 public final class com/pilldev/zenith/feature/player/player/PlatformPlayerBridgeKt {
@@ -1502,6 +1507,12 @@ public final class com/pilldev/zenith/feature/player/store/PreloadedUrl {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class com/pilldev/zenith/feature/player/ui/ComposableSingletons$PlayerAudioSettingsTabKt {
+	public static final field INSTANCE Lcom/pilldev/zenith/feature/player/ui/ComposableSingletons$PlayerAudioSettingsTabKt;
+	public fun <init> ()V
+	public final fun getLambda$-1682230363$Zenith_feature_player ()Lkotlin/jvm/functions/Function3;
+}
+
 public final class com/pilldev/zenith/feature/player/ui/ComposableSingletons$PlayerCompletionDialogKt {
 	public static final field INSTANCE Lcom/pilldev/zenith/feature/player/ui/ComposableSingletons$PlayerCompletionDialogKt;
 	public fun <init> ()V
@@ -1549,12 +1560,6 @@ public final class com/pilldev/zenith/feature/player/ui/ComposableSingletons$Pla
 	public final fun getLambda$908973866$Zenith_feature_player ()Lkotlin/jvm/functions/Function3;
 }
 
-public final class com/pilldev/zenith/feature/player/ui/ComposableSingletons$PlayerSettingsSheetKt {
-	public static final field INSTANCE Lcom/pilldev/zenith/feature/player/ui/ComposableSingletons$PlayerSettingsSheetKt;
-	public fun <init> ()V
-	public final fun getLambda$-1085837193$Zenith_feature_player ()Lkotlin/jvm/functions/Function2;
-}
-
 public final class com/pilldev/zenith/feature/player/ui/ComposableSingletons$PlayerSpeedSheetKt {
 	public static final field INSTANCE Lcom/pilldev/zenith/feature/player/ui/ComposableSingletons$PlayerSpeedSheetKt;
 	public fun <init> ()V
@@ -1571,20 +1576,26 @@ public final class com/pilldev/zenith/feature/player/ui/ComposableSingletons$Pla
 public final class com/pilldev/zenith/feature/player/ui/ComposableSingletons$PlayerSubtitleSettingsTabKt {
 	public static final field INSTANCE Lcom/pilldev/zenith/feature/player/ui/ComposableSingletons$PlayerSubtitleSettingsTabKt;
 	public fun <init> ()V
-	public final fun getLambda$-1029500386$Zenith_feature_player ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$495365360$Zenith_feature_player ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/pilldev/zenith/feature/player/ui/ComposableSingletons$PlayerTorrentSettingsTabKt {
+	public static final field INSTANCE Lcom/pilldev/zenith/feature/player/ui/ComposableSingletons$PlayerTorrentSettingsTabKt;
+	public fun <init> ()V
+	public final fun getLambda$-1779429185$Zenith_feature_player ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class com/pilldev/zenith/feature/player/ui/ComposableSingletons$PlayerVideoSettingsCardsKt {
 	public static final field INSTANCE Lcom/pilldev/zenith/feature/player/ui/ComposableSingletons$PlayerVideoSettingsCardsKt;
 	public fun <init> ()V
-	public final fun getLambda$-1051502701$Zenith_feature_player ()Lkotlin/jvm/functions/Function3;
 	public final fun getLambda$-931807359$Zenith_feature_player ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1986483823$Zenith_feature_player ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class com/pilldev/zenith/feature/player/ui/ComposableSingletons$PlayerVideoSettingsTabKt {
 	public static final field INSTANCE Lcom/pilldev/zenith/feature/player/ui/ComposableSingletons$PlayerVideoSettingsTabKt;
 	public fun <init> ()V
-	public final fun getLambda$-742111213$Zenith_feature_player ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1079079109$Zenith_feature_player ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class com/pilldev/zenith/feature/player/ui/ComposableSingletons$PlayerVideoStageKt {
@@ -1636,7 +1647,7 @@ public final class com/pilldev/zenith/feature/player/ui/PlayerControlsCenterKt {
 }
 
 public final class com/pilldev/zenith/feature/player/ui/PlayerControlsOverlayKt {
-	public static final fun PlayerControlsOverlay (Lcom/pilldev/zenith/feature/player/store/PlayerStore$State;ZJJFLjava/lang/String;Ljava/lang/String;Lcom/pilldev/zenith/feature/player/model/AspectRatioMode;ZZLcom/pilldev/zenith/feature/player/ui/SeekSession;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;ZILkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;ZZZLkotlin/jvm/functions/Function0;ZLandroidx/compose/runtime/Composer;IIIII)V
+	public static final fun PlayerControlsOverlay (Lcom/pilldev/zenith/feature/player/store/PlayerStore$State;ZJJFLjava/lang/String;Ljava/lang/String;Lcom/pilldev/zenith/feature/player/model/AspectRatioMode;ZZLcom/pilldev/zenith/feature/player/ui/SeekSession;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;ZILkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;ZZZLkotlin/jvm/functions/Function0;ZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;IIIIII)V
 }
 
 public final class com/pilldev/zenith/feature/player/ui/PlayerControlsTopBarKt {
@@ -1679,6 +1690,7 @@ public final class com/pilldev/zenith/feature/player/ui/PlayerSettingsTab : java
 	public static final field TORRENTS Lcom/pilldev/zenith/feature/player/ui/PlayerSettingsTab;
 	public static final field VIDEO Lcom/pilldev/zenith/feature/player/ui/PlayerSettingsTab;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getIcon ()Landroidx/compose/ui/graphics/vector/ImageVector;
 	public final fun getTitleRes ()Lorg/jetbrains/compose/resources/StringResource;
 	public static fun valueOf (Ljava/lang/String;)Lcom/pilldev/zenith/feature/player/ui/PlayerSettingsTab;
 	public static fun values ()[Lcom/pilldev/zenith/feature/player/ui/PlayerSettingsTab;

@@ -77,7 +77,10 @@ public fun PlayerGestureLayer(
                     while (true) {
                         val event = awaitPointerEvent()
                         if (event.type == PointerEventType.Scroll) {
-                            val deltaY = event.changes.firstOrNull()?.scrollDelta?.y ?: 0f
+                            val deltaY = event.changes
+                                .firstOrNull()
+                                ?.scrollDelta
+                                ?.y ?: 0f
                             if (deltaY != 0f) {
                                 event.changes.forEach { it.consume() }
                                 val step = if (deltaY < 0f) 0.05f else -0.05f

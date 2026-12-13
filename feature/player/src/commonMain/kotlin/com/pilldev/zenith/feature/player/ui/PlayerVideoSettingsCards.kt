@@ -182,68 +182,68 @@ internal fun PlayerToneMappingCard(
         )
 
         PlayerSheetCard(modifier = modifier) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Text(
-                text = stringResource(Res.string.player_video_tone_mapping_desc),
-                style = MaterialTheme.typography.bodySmall,
-                color = if (!isHwDecoder) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f),
-            )
-            if (isHwDecoder) {
-                Spacer(modifier = Modifier.height(4.dp))
+            Column(modifier = Modifier.padding(16.dp)) {
                 Text(
-                    text = stringResource(Res.string.player_video_tone_mapping_hw_warning),
+                    text = stringResource(Res.string.player_video_tone_mapping_desc),
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.error,
+                    color = if (!isHwDecoder) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f),
                 )
-                if (onSwitchToHwPlus != null) {
-                    TextButton(
-                        onClick = onSwitchToHwPlus,
-                        modifier = Modifier
-                            .minimumInteractiveComponentSize()
-                            .zenithFocusRing(shape = MaterialTheme.shapes.small, focusable = false),
-                    ) {
-                        Text(text = stringResource(Res.string.player_shader_action_switch_to_hw_copy))
+                if (isHwDecoder) {
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = stringResource(Res.string.player_video_tone_mapping_hw_warning),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                    if (onSwitchToHwPlus != null) {
+                        TextButton(
+                            onClick = onSwitchToHwPlus,
+                            modifier = Modifier
+                                .minimumInteractiveComponentSize()
+                                .zenithFocusRing(shape = MaterialTheme.shapes.small, focusable = false),
+                        ) {
+                            Text(text = stringResource(Res.string.player_shader_action_switch_to_hw_copy))
+                        }
+                    }
+                }
+                Spacer(modifier = Modifier.height(10.dp))
+                val toneMappingAlgorithms = listOf(
+                    "auto" to Res.string.player_tone_mapping_auto,
+                    "spline" to Res.string.player_tone_mapping_spline,
+                    "bt.2446a" to Res.string.player_tone_mapping_bt2446a,
+                    "mobius" to Res.string.player_tone_mapping_mobius,
+                    "reinhard" to Res.string.player_tone_mapping_reinhard,
+                )
+                FlowRow(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .selectableGroup(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    toneMappingAlgorithms.forEach { (algoKey, labelRes) ->
+                        FilterChip(
+                            selected = toneMappingAlgorithm == algoKey,
+                            enabled = !isHwDecoder,
+                            onClick = { onAlgorithmChange(algoKey) },
+                            label = {
+                                Text(
+                                    text = stringResource(labelRes),
+                                    maxLines = 1,
+                                    softWrap = false,
+                                )
+                            },
+                            modifier = Modifier
+                                .minimumInteractiveComponentSize()
+                                .zenithFocusRing(
+                                    shape = MaterialTheme.shapes.small,
+                                    enabled = !isHwDecoder,
+                                    focusable = false,
+                                ),
+                        )
                     }
                 }
             }
-            Spacer(modifier = Modifier.height(10.dp))
-            val toneMappingAlgorithms = listOf(
-                "auto" to Res.string.player_tone_mapping_auto,
-                "spline" to Res.string.player_tone_mapping_spline,
-                "bt.2446a" to Res.string.player_tone_mapping_bt2446a,
-                "mobius" to Res.string.player_tone_mapping_mobius,
-                "reinhard" to Res.string.player_tone_mapping_reinhard,
-            )
-            FlowRow(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .selectableGroup(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                toneMappingAlgorithms.forEach { (algoKey, labelRes) ->
-                    FilterChip(
-                        selected = toneMappingAlgorithm == algoKey,
-                        enabled = !isHwDecoder,
-                        onClick = { onAlgorithmChange(algoKey) },
-                        label = {
-                            Text(
-                                text = stringResource(labelRes),
-                                maxLines = 1,
-                                softWrap = false,
-                            )
-                        },
-                        modifier = Modifier
-                            .minimumInteractiveComponentSize()
-                            .zenithFocusRing(
-                                shape = MaterialTheme.shapes.small,
-                                enabled = !isHwDecoder,
-                                focusable = false,
-                            ),
-                    )
-                }
-            }
-        }
         }
     }
 }
@@ -270,166 +270,166 @@ internal fun PlayerAmbientModeCard(
         )
 
         PlayerSheetCard(modifier = modifier) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(MaterialTheme.shapes.small)
-                    .zenithFocusRing(shape = MaterialTheme.shapes.small, focusable = false)
-                    .toggleable(
-                        value = ambientEnabled,
-                        role = Role.Switch,
-                        onValueChange = onToggleAmbient,
-                    ).minimumInteractiveComponentSize()
-                    .padding(vertical = 4.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(Res.string.player_ambient_mode_title),
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-                    Spacer(modifier = Modifier.height(2.dp))
-                    Text(
-                        text = stringResource(Res.string.player_ambient_mode_desc),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                Spacer(modifier = Modifier.width(16.dp))
-                Switch(
-                    checked = ambientEnabled,
-                    onCheckedChange = null,
-                )
-            }
-
-            if (ambientEnabled) {
-                Spacer(modifier = Modifier.height(12.dp))
-
-                val ambientModes = listOf("BLOB", "BLUR", "ANAMORPHIC")
-                SingleChoiceSegmentedButtonRow(
+            Column(modifier = Modifier.padding(16.dp)) {
+                Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .selectableGroup(),
+                        .clip(MaterialTheme.shapes.small)
+                        .zenithFocusRing(shape = MaterialTheme.shapes.small, focusable = false)
+                        .toggleable(
+                            value = ambientEnabled,
+                            role = Role.Switch,
+                            onValueChange = onToggleAmbient,
+                        ).minimumInteractiveComponentSize()
+                        .padding(vertical = 4.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    ambientModes.forEachIndexed { index, modeKey ->
-                        val isSelected = ambientType == modeKey
-                        val labelRes = when (modeKey) {
-                            "BLOB" -> Res.string.player_ambient_type_blob
-                            "BLUR" -> Res.string.player_ambient_type_blur
-                            else -> Res.string.player_ambient_type_anamorphic
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(Res.string.player_ambient_mode_title),
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = stringResource(Res.string.player_ambient_mode_desc),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(16.dp))
+                    Switch(
+                        checked = ambientEnabled,
+                        onCheckedChange = null,
+                    )
+                }
+
+                if (ambientEnabled) {
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    val ambientModes = listOf("BLOB", "BLUR", "ANAMORPHIC")
+                    SingleChoiceSegmentedButtonRow(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .selectableGroup(),
+                    ) {
+                        ambientModes.forEachIndexed { index, modeKey ->
+                            val isSelected = ambientType == modeKey
+                            val labelRes = when (modeKey) {
+                                "BLOB" -> Res.string.player_ambient_type_blob
+                                "BLUR" -> Res.string.player_ambient_type_blur
+                                else -> Res.string.player_ambient_type_anamorphic
+                            }
+                            val shape = SegmentedButtonDefaults.itemShape(index = index, count = ambientModes.size)
+                            SegmentedButton(
+                                selected = isSelected,
+                                onClick = { onSelectAmbientType(modeKey) },
+                                shape = shape,
+                                colors = playerSheetSegmentedColors(),
+                                modifier = Modifier.zenithFocusRing(shape = shape, focusable = false),
+                            ) {
+                                Text(
+                                    text = stringResource(labelRes),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
                         }
-                        val shape = SegmentedButtonDefaults.itemShape(index = index, count = ambientModes.size)
-                        SegmentedButton(
-                            selected = isSelected,
-                            onClick = { onSelectAmbientType(modeKey) },
-                            shape = shape,
-                            colors = playerSheetSegmentedColors(),
-                            modifier = Modifier.zenithFocusRing(shape = shape, focusable = false),
-                        ) {
-                            Text(
-                                text = stringResource(labelRes),
-                                style = MaterialTheme.typography.labelMedium,
-                                maxLines = 1,
-                                softWrap = false,
-                                overflow = TextOverflow.Ellipsis,
+                    }
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    if (ambientType == "ANAMORPHIC") {
+                        Text(
+                            text = stringResource(Res.string.player_ambient_anamorphic_desc),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+
+                        Spacer(modifier = Modifier.height(10.dp))
+
+                        Text(
+                            text = "${stringResource(Res.string.player_ambient_anamorphic_crop)}: ${(anamorphicCrop * 100).toInt()}%",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        val cropSliderState = androidx.compose.runtime.remember {
+                            androidx.compose.material3.SliderState(
+                                value = anamorphicCrop,
+                                trackRange = 0.0f..0.08f,
                             )
                         }
-                    }
-                }
+                        cropSliderState.value = anamorphicCrop
+                        Slider(
+                            state = cropSliderState,
+                            onValueChange = onAnamorphicCropChange,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
 
-                Spacer(modifier = Modifier.height(12.dp))
+                        Spacer(modifier = Modifier.height(6.dp))
 
-                if (ambientType == "ANAMORPHIC") {
-                    Text(
-                        text = stringResource(Res.string.player_ambient_anamorphic_desc),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                        Text(
+                            text = "${stringResource(Res.string.player_ambient_anamorphic_safe_zone)}: ${(anamorphicSafeZone * 100).toInt()}%",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        val safeZoneSliderState = androidx.compose.runtime.remember {
+                            androidx.compose.material3.SliderState(
+                                value = anamorphicSafeZone,
+                                trackRange = 0.50f..0.90f,
+                            )
+                        }
+                        safeZoneSliderState.value = anamorphicSafeZone
+                        Slider(
+                            state = safeZoneSliderState,
+                            onValueChange = onAnamorphicSafeZoneChange,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
 
-                    Spacer(modifier = Modifier.height(10.dp))
+                        Spacer(modifier = Modifier.height(6.dp))
 
-                    Text(
-                        text = "${stringResource(Res.string.player_ambient_anamorphic_crop)}: ${(anamorphicCrop * 100).toInt()}%",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    val cropSliderState = androidx.compose.runtime.remember {
-                        androidx.compose.material3.SliderState(
-                            value = anamorphicCrop,
-                            trackRange = 0.0f..0.08f,
+                        Text(
+                            text = "${stringResource(Res.string.player_ambient_anamorphic_exponent)}: ${(anamorphicExponent * 10).toInt() / 10f}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        val exponentSliderState = androidx.compose.runtime.remember {
+                            androidx.compose.material3.SliderState(
+                                value = anamorphicExponent,
+                                trackRange = 1.2f..3.5f,
+                            )
+                        }
+                        exponentSliderState.value = anamorphicExponent
+                        Slider(
+                            state = exponentSliderState,
+                            onValueChange = onAnamorphicExponentChange,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    } else {
+                        Text(
+                            text = "${stringResource(Res.string.player_ambient_intensity_title)}: ${(ambientIntensity * 100).toInt()}%",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        val intensitySliderState = androidx.compose.runtime.remember {
+                            androidx.compose.material3.SliderState(
+                                value = ambientIntensity,
+                                trackRange = 0.2f..1.0f,
+                            )
+                        }
+                        intensitySliderState.value = ambientIntensity
+                        Slider(
+                            state = intensitySliderState,
+                            onValueChange = onAmbientIntensityChange,
+                            modifier = Modifier.fillMaxWidth(),
                         )
                     }
-                    cropSliderState.value = anamorphicCrop
-                    Slider(
-                        state = cropSliderState,
-                        onValueChange = onAnamorphicCropChange,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-
-                    Spacer(modifier = Modifier.height(6.dp))
-
-                    Text(
-                        text = "${stringResource(Res.string.player_ambient_anamorphic_safe_zone)}: ${(anamorphicSafeZone * 100).toInt()}%",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    val safeZoneSliderState = androidx.compose.runtime.remember {
-                        androidx.compose.material3.SliderState(
-                            value = anamorphicSafeZone,
-                            trackRange = 0.50f..0.90f,
-                        )
-                    }
-                    safeZoneSliderState.value = anamorphicSafeZone
-                    Slider(
-                        state = safeZoneSliderState,
-                        onValueChange = onAnamorphicSafeZoneChange,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-
-                    Spacer(modifier = Modifier.height(6.dp))
-
-                    Text(
-                        text = "${stringResource(Res.string.player_ambient_anamorphic_exponent)}: ${(anamorphicExponent * 10).toInt() / 10f}",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    val exponentSliderState = androidx.compose.runtime.remember {
-                        androidx.compose.material3.SliderState(
-                            value = anamorphicExponent,
-                            trackRange = 1.2f..3.5f,
-                        )
-                    }
-                    exponentSliderState.value = anamorphicExponent
-                    Slider(
-                        state = exponentSliderState,
-                        onValueChange = onAnamorphicExponentChange,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                } else {
-                    Text(
-                        text = "${stringResource(Res.string.player_ambient_intensity_title)}: ${(ambientIntensity * 100).toInt()}%",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    val intensitySliderState = androidx.compose.runtime.remember {
-                        androidx.compose.material3.SliderState(
-                            value = ambientIntensity,
-                            trackRange = 0.2f..1.0f,
-                        )
-                    }
-                    intensitySliderState.value = ambientIntensity
-                    Slider(
-                        state = intensitySliderState,
-                        onValueChange = onAmbientIntensityChange,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
                 }
             }
-        }
         }
     }
 }

@@ -19,12 +19,11 @@ import androidx.compose.material.icons.outlined.Movie
 import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.material.icons.outlined.Subtitles
 import androidx.compose.material.icons.outlined.Timer
-import androidx.compose.material3.Surface
-import com.pilldev.zenith.ui.theme.zenithShapes
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -40,6 +39,7 @@ import com.pilldev.zenith.domain.model.DiagnosticCategory
 import com.pilldev.zenith.domain.model.DiagnosticItemResult
 import com.pilldev.zenith.domain.model.PlaybackStatus
 import com.pilldev.zenith.ui.components.zenithPointerHand
+import com.pilldev.zenith.ui.theme.zenithShapes
 import kotlinx.collections.immutable.ImmutableList
 import org.jetbrains.compose.resources.stringResource
 import zenith.core.ui.generated.resources.Res

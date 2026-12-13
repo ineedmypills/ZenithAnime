@@ -1,13 +1,9 @@
 package com.pilldev.zenith.feature.onboarding.ui
 
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColor
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.updateTransition
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
@@ -75,8 +71,6 @@ import com.pilldev.zenith.ui.theme.zenithMotion
 import com.pilldev.zenith.ui.theme.zenithShapes
 import org.jetbrains.compose.resources.stringResource
 import zenith.core.ui.generated.resources.Res
-import zenith.core.ui.generated.resources.color_light
-import zenith.core.ui.generated.resources.disabled_because_format
 import zenith.core.ui.generated.resources.onboarding_amoled
 import zenith.core.ui.generated.resources.onboarding_amoled_desc
 import zenith.core.ui.generated.resources.onboarding_amoled_zenith_recommended

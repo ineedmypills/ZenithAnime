@@ -636,6 +636,7 @@ public final class com/pilldev/zenith/feature/details/ui/ComposableSingletons$De
 	public fun <init> ()V
 	public final fun getLambda$-1046492605$Zenith_feature_details ()Lkotlin/jvm/functions/Function2;
 	public final fun getLambda$-344754813$Zenith_feature_details ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-36340649$Zenith_feature_details ()Lkotlin/jvm/functions/Function4;
 	public final fun getLambda$-391168302$Zenith_feature_details ()Lkotlin/jvm/functions/Function2;
 	public final fun getLambda$-413119339$Zenith_feature_details ()Lkotlin/jvm/functions/Function3;
 	public final fun getLambda$-479199442$Zenith_feature_details ()Lkotlin/jvm/functions/Function3;
@@ -685,11 +686,11 @@ public final class com/pilldev/zenith/feature/details/ui/DetailsContentKt {
 }
 
 public final class com/pilldev/zenith/feature/details/ui/DetailsDesktopLayoutKt {
-	public static final fun DetailsDesktopLayout-hX6kW0A (Lio/github/kmpbits/skeletal/SkeletalScope;Lcom/pilldev/zenith/domain/model/Anime;Lcom/pilldev/zenith/feature/details/store/DetailsStore$State;Ljava/lang/String;ZZJJJZLjava/lang/String;ZFLjava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;ZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;ZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function2;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;IIIIII)V
+	public static final fun DetailsDesktopLayout-6DUkNJo (Lio/github/kmpbits/skeletal/SkeletalScope;Lcom/pilldev/zenith/domain/model/Anime;Lcom/pilldev/zenith/feature/details/store/DetailsStore$State;Ljava/lang/String;ZZJJJZLjava/lang/String;ZFLjava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;ZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;ZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function2;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;IIIIII)V
 }
 
 public final class com/pilldev/zenith/feature/details/ui/DetailsHeroHeaderKt {
-	public static final fun DetailsHeroHeader-RV86XK4 (Lkotlin/jvm/functions/Function0;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;JZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;III)V
+	public static final fun DetailsHeroHeader-LPxtZjc (Lkotlin/jvm/functions/Function0;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;JZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;III)V
 }
 
 public final class com/pilldev/zenith/feature/details/ui/DetailsScreenKt {
@@ -724,7 +725,7 @@ public final class com/pilldev/zenith/feature/details/ui/components/DownloadMana
 }
 
 public final class com/pilldev/zenith/feature/details/ui/components/FullScreenPosterDialogKt {
-	public static final fun FullScreenPosterDialog (ZLcom/pilldev/zenith/domain/model/Anime;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun FullScreenPosterDialog (ZLcom/pilldev/zenith/domain/model/Anime;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/ui/geometry/Rect;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/pilldev/zenith/feature/details/ui/components/RelatedAnimeCardKt {
@@ -741,7 +742,7 @@ public final class com/pilldev/zenith/feature/details/ui/manga/ComposableSinglet
 public final class com/pilldev/zenith/feature/details/ui/manga/ComposableSingletons$MangaScreenKt {
 	public static final field INSTANCE Lcom/pilldev/zenith/feature/details/ui/manga/ComposableSingletons$MangaScreenKt;
 	public fun <init> ()V
-	public final fun getLambda$-1130195420$Zenith_feature_details ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$392264430$Zenith_feature_details ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class com/pilldev/zenith/feature/details/ui/manga/MangaScreenKt {

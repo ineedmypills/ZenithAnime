@@ -277,7 +277,7 @@ public final class com/pilldev/zenith/feature/search/ui/ComposableSingletons$Sea
 public final class com/pilldev/zenith/feature/search/ui/ComposableSingletons$SearchHeaderKt {
 	public static final field INSTANCE Lcom/pilldev/zenith/feature/search/ui/ComposableSingletons$SearchHeaderKt;
 	public fun <init> ()V
-	public final fun getLambda$1469756485$Zenith_feature_search ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1989159587$Zenith_feature_search ()Lkotlin/jvm/functions/Function2;
 	public final fun getLambda$1775248212$Zenith_feature_search ()Lkotlin/jvm/functions/Function2;
 	public final fun getLambda$543116917$Zenith_feature_search ()Lkotlin/jvm/functions/Function2;
 }

@@ -63,10 +63,6 @@ import zenith.core.ui.generated.resources.player_shader_action_switch_to_hw_copy
 import zenith.core.ui.generated.resources.player_shader_engine_hw_disabled_warning
 import zenith.core.ui.generated.resources.player_video_debanding_desc
 import zenith.core.ui.generated.resources.player_video_debanding_title
-import zenith.core.ui.generated.resources.player_video_decoder_auto
-import zenith.core.ui.generated.resources.player_video_decoder_hw_copy
-import zenith.core.ui.generated.resources.player_video_decoder_mediacodec
-import zenith.core.ui.generated.resources.player_video_decoder_sw
 import zenith.core.ui.generated.resources.player_video_decoder_type
 import zenith.core.ui.generated.resources.settings_player_current_decoder_format
 import zenith.core.ui.generated.resources.settings_player_playback_desc
@@ -84,7 +80,8 @@ internal fun PlayerVideoProcessingSettings(
             optionId = com.pilldev.zenith.domain.model.AppOptionId.MPV_ENGINE_SECTION,
             capabilities = deviceCapabilities,
             providers = com.pilldev.zenith.domain.model.ProviderAvailability.NONE,
-            input = com.pilldev.zenith.domain.model.OptionCompatibilityInput(),
+            input = com.pilldev.zenith.domain.model
+                .OptionCompatibilityInput(),
         )
     }
     Column(

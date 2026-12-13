@@ -60,7 +60,6 @@ import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.launch
 import com.pilldev.zenith.domain.model.PlaybackMode
 import com.pilldev.zenith.feature.player.component.PlayerComponent
 import com.pilldev.zenith.feature.player.store.PlayerStore
@@ -69,6 +68,7 @@ import com.pilldev.zenith.ui.components.zenithPointerHand
 import com.pilldev.zenith.ui.theme.LocalEmphasizedTypography
 import com.pilldev.zenith.ui.theme.zenithMotion
 import dev.chrisbanes.haze.HazeState
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import zenith.core.ui.generated.resources.Res
@@ -198,7 +198,10 @@ public fun PlayerSettingsSheet(
                             while (true) {
                                 val event = awaitPointerEvent()
                                 if (event.type == PointerEventType.Scroll) {
-                                    val deltaY = event.changes.firstOrNull()?.scrollDelta?.y ?: 0f
+                                    val deltaY = event.changes
+                                        .firstOrNull()
+                                        ?.scrollDelta
+                                        ?.y ?: 0f
                                     if (deltaY != 0f) {
                                         event.changes.forEach { it.consume() }
                                         coroutineScope.launch {

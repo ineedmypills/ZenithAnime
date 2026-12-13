@@ -34,8 +34,6 @@ import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Error
 import androidx.compose.material.icons.rounded.Warning
-import androidx.compose.material3.Surface
-import com.pilldev.zenith.ui.theme.zenithShapes
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -57,6 +55,7 @@ import com.pilldev.zenith.domain.model.DiagnosticItemResult
 import com.pilldev.zenith.domain.model.PlaybackStatus
 import com.pilldev.zenith.ui.components.ZenithTooltip
 import com.pilldev.zenith.ui.components.zenithPointerHand
+import com.pilldev.zenith.ui.theme.zenithShapes
 import org.jetbrains.compose.resources.stringResource
 import zenith.core.ui.generated.resources.Res
 import zenith.core.ui.generated.resources.diagnostic_item_copy_url

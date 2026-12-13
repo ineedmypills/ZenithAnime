@@ -343,11 +343,11 @@ public final class com/pilldev/zenith/feature/onboarding/ui/AppearanceStepKt {
 public final class com/pilldev/zenith/feature/onboarding/ui/ComposableSingletons$AppearanceStepKt {
 	public static final field INSTANCE Lcom/pilldev/zenith/feature/onboarding/ui/ComposableSingletons$AppearanceStepKt;
 	public fun <init> ()V
-	public final fun getLambda$-2110961464$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-300927705$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
 	public final fun getLambda$-849802171$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1088266608$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
 	public final fun getLambda$1176482859$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$437479039$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$887903068$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1188185754$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class com/pilldev/zenith/feature/onboarding/ui/ComposableSingletons$OnboardingContentKt {
@@ -367,17 +367,17 @@ public final class com/pilldev/zenith/feature/onboarding/ui/ComposableSingletons
 public final class com/pilldev/zenith/feature/onboarding/ui/ComposableSingletons$PlayerStepKt {
 	public static final field INSTANCE Lcom/pilldev/zenith/feature/onboarding/ui/ComposableSingletons$PlayerStepKt;
 	public fun <init> ()V
-	public final fun getLambda$-1192201482$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-1235854408$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-18374795$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-229259079$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-236558786$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1015844333$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1099805718$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1115312490$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1568913810$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-615851718$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$137090629$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
 	public final fun getLambda$1440501304$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function4;
-	public final fun getLambda$1733121857$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1607872973$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$182930755$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$2868023$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$412702523$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
 	public final fun getLambda$421676674$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function4;
-	public final fun getLambda$881621727$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$804647246$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class com/pilldev/zenith/feature/onboarding/ui/ComposableSingletons$ProviderStepKt {

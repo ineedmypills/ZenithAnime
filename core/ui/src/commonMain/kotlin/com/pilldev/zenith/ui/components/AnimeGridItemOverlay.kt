@@ -26,7 +26,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.pilldev.zenith.domain.model.Anime
-import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.stringResource
 import zenith.core.ui.generated.resources.Res
 import zenith.core.ui.generated.resources.episodes_label_format
@@ -39,6 +38,7 @@ import zenith.core.ui.generated.resources.kind_tv
 import zenith.core.ui.generated.resources.status_anons
 import zenith.core.ui.generated.resources.status_ongoing
 import zenith.core.ui.generated.resources.status_released
+import kotlin.math.roundToInt
 
 public fun formatAnimeScore(rawScore: String?): String? {
     val trimmed = rawScore?.trim()?.takeIf { it.isNotEmpty() } ?: return null

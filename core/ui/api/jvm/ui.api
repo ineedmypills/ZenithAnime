@@ -7,6 +7,21 @@ public final class com/pilldev/zenith/ui/DefaultPlatformInfoProvider : com/pilld
 
 public final class com/pilldev/zenith/ui/PlatformInfoKt {
 	public static final fun getLocalPlatformInfoProvider ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+	public static final fun getLocalWindowFullscreenController ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
+public final class com/pilldev/zenith/ui/WindowFullscreenController {
+	public static final field $stable I
+	public fun <init> (ZLkotlin/jvm/functions/Function0;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Lkotlin/jvm/functions/Function0;
+	public final fun copy (ZLkotlin/jvm/functions/Function0;)Lcom/pilldev/zenith/ui/WindowFullscreenController;
+	public static synthetic fun copy$default (Lcom/pilldev/zenith/ui/WindowFullscreenController;ZLkotlin/jvm/functions/Function0;ILjava/lang/Object;)Lcom/pilldev/zenith/ui/WindowFullscreenController;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getToggleFullscreen ()Lkotlin/jvm/functions/Function0;
+	public fun hashCode ()I
+	public final fun isFullscreen ()Z
+	public fun toString ()Ljava/lang/String;
 }
 
 public final class com/pilldev/zenith/ui/compatibility/DeviceCapabilitiesProviderKt {
@@ -32,6 +47,7 @@ public final class com/pilldev/zenith/ui/components/AnimeGridItemKt {
 
 public final class com/pilldev/zenith/ui/components/AnimeGridItemOverlayKt {
 	public static final fun AnimeGridItemOverlay (Lcom/pilldev/zenith/domain/model/Anime;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun formatAnimeScore (Ljava/lang/String;)Ljava/lang/String;
 }
 
 public final class com/pilldev/zenith/ui/components/AppIconVariant : java/lang/Enum {

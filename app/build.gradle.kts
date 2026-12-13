@@ -91,9 +91,13 @@ android {
         }
     }
 
+    val disableAbiSplits =
+        providers.gradleProperty("disableAbiSplits").orNull == "true" ||
+            gradle.startParameter.taskNames.any { it.contains("bundle", ignoreCase = true) }
+
     splits {
         abi {
-            isEnable = true
+            isEnable = !disableAbiSplits
             reset()
             include("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
             isUniversalApk = false

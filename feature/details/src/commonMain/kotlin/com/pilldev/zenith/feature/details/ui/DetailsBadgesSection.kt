@@ -51,7 +51,6 @@ import com.pilldev.zenith.domain.model.Anime
 import com.pilldev.zenith.ui.components.ZenithBadge
 import com.pilldev.zenith.ui.components.ZenithSelectableItem
 import com.pilldev.zenith.ui.components.formatAnimeScore
-import com.pilldev.zenith.ui.components.ZenithTooltip
 import com.pilldev.zenith.ui.components.zenithFocusRing
 import com.pilldev.zenith.ui.components.zenithPointerHand
 import com.pilldev.zenith.ui.theme.zenithMotion

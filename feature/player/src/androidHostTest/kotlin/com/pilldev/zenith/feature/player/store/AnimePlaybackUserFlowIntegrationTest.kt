@@ -70,6 +70,7 @@ class AnimePlaybackUserFlowIntegrationTest {
     @Test
     fun completeUserFlow_findAnime_startPlayback_withAnime4K_andSkipIntro() =
         runTest(testDispatcher) {
+            // STEP 1: Fixture data for Canonical Title "Horimiya: Piece"
             val catalogId = 54856
             val animeName = "Horimiya: Piece"
             val russianName = "Хоримия: Кусочек"
@@ -115,6 +116,7 @@ class AnimePlaybackUserFlowIntegrationTest {
                     resolution = "1080p",
                 )
 
+            // STEP 3: Instantiate PlayerStore and trigger LoadSources Intent
             val factory =
                 PlayerStoreFactory(
                     storeFactory = DefaultStoreFactory(),
@@ -145,6 +147,7 @@ class AnimePlaybackUserFlowIntegrationTest {
 
             testScheduler.advanceUntilIdle()
 
+            // STEP 4: Assert Playback State & Stream Resolution
             val state = store.state
             assertEquals(54856, state.malId)
             assertEquals(defaultDubbing, state.selectedTranslation?.name)
@@ -154,6 +157,7 @@ class AnimePlaybackUserFlowIntegrationTest {
             assertFalse(state.isLoading)
             assertNull(state.error)
 
+            // STEP 5: Enable Anime4K Enhancement ("Чёткость", "Максимум", HW+ decoder)
             val anime4kShaders =
                 VideoEnhancerPipelineBuilder.buildPipeline(
                     presetType = "Чёткость",
@@ -166,9 +170,10 @@ class AnimePlaybackUserFlowIntegrationTest {
 
             assertTrue(anime4kShaders.isNotEmpty())
             assertEquals("Anime4K_Clamp_Highlights", anime4kShaders[0])
-            assertTrue(anime4kShaders.contains("Anime4K_Restore_CNN_L"))
-            assertTrue(anime4kShaders.contains("Anime4K_Upscale_CNN_x2_L"))
+            assertTrue(anime4kShaders.contains("Anime4K_Restore_CNN_VL"))
+            assertTrue(anime4kShaders.contains("Anime4K_Upscale_CNN_x2_VL"))
 
+            // STEP 6: Simulate MPV EventObserver lifecycle & time updates
             var fileLoaded = false
             var currentTimeMs = 0L
 
@@ -186,12 +191,15 @@ class AnimePlaybackUserFlowIntegrationTest {
                     },
                 )
 
+            // File loaded event
             eventListener.event(8, MPVNode.None)
             assertTrue(fileLoaded)
 
+            // Progress playback to 95s (during intro)
             eventListener.eventProperty("time-pos", 95.0)
             assertEquals(95000L, currentTimeMs)
 
+            // Trigger Watched Position save -> position 180s
             store.accept(
                 PlayerStore.Intent.SaveWatchedPosition(animeId = catalogId, episodeNumber = 1, position = 180000L, duration = 1400000L),
             )
