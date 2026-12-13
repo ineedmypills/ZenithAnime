@@ -235,6 +235,7 @@ public abstract class com/pilldev/zenith/desktop/di/DesktopApplicationComponent 
 	public fun provideFeedbackSettingsRepository (Lcom/pilldev/zenith/domain/repository/PlayerSettingsRepository;)Lcom/pilldev/zenith/domain/repository/FeedbackSettingsRepository;
 	public final fun provideGoogleDriveAuthSession (Lcom/pilldev/zenith/data/PlatformContext;Lio/ktor/client/HttpClient;Lcom/pilldev/zenith/data/AuthManager;Lcom/pilldev/zenith/domain/repository/AppDispatchers;)Lcom/pilldev/zenith/data/GoogleDriveAuthSession;
 	public fun provideGoogleDriveManager (Lcom/pilldev/zenith/data/GoogleDriveAuthSession;Lcom/pilldev/zenith/data/AuthManager;Lcom/pilldev/zenith/data/local/dao/ZenithBookmarkDao;Lcom/pilldev/zenith/data/local/dao/ZenithWatchHistoryDao;Lcom/pilldev/zenith/data/local/dao/ZenithSettingsDao;Lio/ktor/client/HttpClient;Lkotlinx/serialization/json/Json;Lcom/pilldev/zenith/domain/repository/AppDispatchers;Lcom/pilldev/zenith/domain/repository/ExtensionRepoRepository;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)Lcom/pilldev/zenith/data/GoogleDriveManager;
+	public fun provideGroupSourcesUseCase (Lcom/pilldev/zenith/domain/repository/PlayerSettingsRepository;Lcom/pilldev/zenith/domain/repository/AppDispatchers;Lcom/pilldev/zenith/domain/repository/ProviderRegistry;)Lcom/pilldev/zenith/domain/usecase/player/GroupSourcesUseCase;
 	public final fun provideHapticFeedbackManager ()Lcom/pilldev/zenith/ui/haptic/HapticFeedbackManager;
 	public final fun provideHttpClientEngine ()Lio/ktor/client/engine/HttpClientEngine;
 	public final fun provideImageCacheDir ()Lcom/pilldev/zenith/di/ImageCacheDir;
@@ -260,12 +261,12 @@ public abstract class com/pilldev/zenith/desktop/di/DesktopApplicationComponent 
 	public fun providePlayerSettingsRepository (Lcom/pilldev/zenith/data/PlayerSettingsManager;)Lcom/pilldev/zenith/domain/repository/PlayerSettingsRepository;
 	public fun providePreferencesDataStore (Lcom/pilldev/zenith/data/PlatformContext;Lkotlinx/coroutines/CoroutineScope;)Landroidx/datastore/core/DataStore;
 	public fun provideProviderCatalogRepository (Lcom/pilldev/zenith/data/repository/DefaultProviderCatalogRepository;)Lcom/pilldev/zenith/domain/repository/ProviderCatalogRepository;
-	public fun provideProviderLoader (Lcom/pilldev/zenith/data/PlatformContext;Lcom/pilldev/zenith/data/quickjs/QuickJsRuntimePool;Lcom/pilldev/zenith/domain/repository/ProviderRegistry;Lio/ktor/client/HttpClient;Lcom/pilldev/zenith/domain/repository/AppDispatchers;Lcom/pilldev/zenith/domain/repository/ProviderSettingsRepository;Lcom/pilldev/zenith/domain/repository/PlayerSettingsRepository;)Lcom/pilldev/zenith/domain/repository/ProviderLoader;
+	public fun provideProviderLoader (Lcom/pilldev/zenith/data/PlatformContext;Lcom/pilldev/zenith/data/quickjs/QuickJsRuntimePool;Lcom/pilldev/zenith/domain/repository/ProviderRegistry;Lio/ktor/client/HttpClient;Lcom/pilldev/zenith/domain/repository/AppDispatchers;Lcom/pilldev/zenith/domain/repository/ProviderSettingsRepository;Lcom/pilldev/zenith/domain/repository/PlayerSettingsRepository;Lcom/pilldev/zenith/provider/StreamExtractorRegistry;)Lcom/pilldev/zenith/domain/repository/ProviderLoader;
 	public fun provideProviderRegistry (Lio/ktor/client/HttpClient;Lcom/pilldev/zenith/domain/repository/ProviderSettingsRepository;)Lcom/pilldev/zenith/domain/repository/ProviderRegistry;
 	public fun provideProviderSettingsRepository (Lcom/pilldev/zenith/data/repository/DefaultProviderSettingsRepository;)Lcom/pilldev/zenith/domain/repository/ProviderSettingsRepository;
 	public fun provideQuickJsRuntimePool (Lcom/pilldev/zenith/domain/repository/AppDispatchers;Lkotlinx/coroutines/CoroutineScope;)Lcom/pilldev/zenith/data/quickjs/QuickJsRuntimePool;
 	public fun provideReportExportRepository (Lcom/pilldev/zenith/data/repository/DefaultReportExportRepositoryImpl;)Lcom/pilldev/zenith/domain/repository/ReportExportRepository;
-	public fun provideResolveEpisodeUrlUseCase (Lcom/pilldev/zenith/data/usecase/player/DefaultResolveEpisodeUrlUseCase;)Lcom/pilldev/zenith/domain/usecase/player/ResolveEpisodeUrlUseCase;
+	public fun provideResolveEpisodeUrlUseCase (Lcom/pilldev/zenith/domain/repository/AnimeRepository;Lcom/pilldev/zenith/domain/repository/TorrentClient;Lcom/pilldev/zenith/domain/repository/AppDispatchers;Lio/ktor/client/HttpClient;Lcom/pilldev/zenith/domain/repository/ProviderRegistry;Lcom/pilldev/zenith/provider/StreamExtractorRegistry;Lcom/pilldev/zenith/data/player/DynamicStreamProxy;)Lcom/pilldev/zenith/domain/usecase/player/ResolveEpisodeUrlUseCase;
 	public final fun provideRoomDatabaseBuilder (Lcom/pilldev/zenith/data/PlatformContext;)Landroidx/room/RoomDatabase$Builder;
 	public fun provideSourceSettingsRepository (Lcom/pilldev/zenith/domain/repository/PlayerSettingsRepository;)Lcom/pilldev/zenith/domain/repository/SourceSettingsRepository;
 	public fun provideStoreFactory ()Lcom/arkivanov/mvikotlin/core/store/StoreFactory;
@@ -278,6 +279,7 @@ public abstract class com/pilldev/zenith/desktop/di/DesktopApplicationComponent 
 	public fun provideThemeSettingsDelegate (Lcom/pilldev/zenith/data/ThemeManager;)Lcom/pilldev/zenith/domain/model/ThemeSettingsDelegate;
 	public fun provideTorrentCacheManager (Lcom/pilldev/zenith/data/PlatformContext;)Lcom/pilldev/zenith/data/torrent/TorrentCacheManager;
 	public fun provideTorrentClient (Lcom/pilldev/zenith/data/torrent/engine/impl/JLibtorrentClient;)Lcom/pilldev/zenith/domain/repository/TorrentClient;
+	public fun provideTorrentSearcher (Lcom/pilldev/zenith/domain/repository/PlayerSettingsRepository;Lcom/pilldev/zenith/domain/repository/ProviderRegistry;)Lcom/pilldev/zenith/data/torrent/TorrentSearcher;
 	public final fun provideVapourSynthEnvironmentProber (Lcom/pilldev/zenith/domain/repository/AppDispatchers;)Lcom/pilldev/zenith/domain/model/VapourSynthEnvironmentProber;
 	public fun provideVideoQualitySettingsRepository (Lcom/pilldev/zenith/domain/repository/PlayerSettingsRepository;)Lcom/pilldev/zenith/domain/repository/VideoQualitySettingsRepository;
 	public fun provideZenithAnimeCacheDao (Lcom/pilldev/zenith/data/local/ZenithDatabase;)Lcom/pilldev/zenith/data/local/dao/ZenithAnimeCacheDao;
