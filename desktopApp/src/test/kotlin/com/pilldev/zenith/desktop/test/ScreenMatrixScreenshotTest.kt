@@ -111,9 +111,10 @@ public class ScreenMatrixScreenshotTest {
                 val effectiveLocale = localeCode ?: "ru"
                 if (localeCode != null) {
                     Locale.setDefault(
-                        when (localeCode) {
-                            "ru" -> Locale.forLanguageTag("ru-RU")
-                            else -> Locale.ENGLISH
+                        if (localeCode == "ru") {
+                            Locale.forLanguageTag("ru-RU")
+                        } else {
+                            Locale.ENGLISH
                         },
                     )
                 }

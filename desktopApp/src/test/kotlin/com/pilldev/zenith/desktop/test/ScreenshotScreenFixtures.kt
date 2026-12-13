@@ -134,37 +134,8 @@ internal object ScreenshotScreenFixtures {
         if (minified) {
             return ScreenshotScreenSpec("home") { MinifiedHomeScreen(isRu = isRu) }
         }
-        val heroBocchi =
-            localizeAnime(CanonicalAnimeFixtures.BOCCHI, isRu, minified).copy(
-                description =
-                    when {
-                        minified && isRu ->
-                            "Демонстрационное описание тайтла для превью интерфейса каталога, карточек и навигации медиаплеера."
-                        minified ->
-                            "Sample series synopsis used for previewing the catalog layout, artwork cards, and media navigation."
-                        isRu ->
-                            "Застенчивая и одинокая школьница Хитори Гото мечтает о популярности в рок-группе. " +
-                                "Она годами оттачивает игру на гитаре в одиночестве, пока случайная встреча не приводит её в «Жгут»."
-                        else ->
-                            "Shy and lonely high schooler Hitori Goto dreams of playing in a rock band. " +
-                                "After years of practicing guitar alone, a chance encounter pulls her into Kessoku Band."
-                    },
-                genres =
-                    if (isRu) {
-                        listOf(
-                            Genre(1, "Comedy", "Комедия"),
-                            Genre(2, "Music", "Музыка"),
-                            Genre(3, "Slice of Life", "Повседневность"),
-                        )
-                    } else {
-                        listOf(
-                            Genre(1, "Comedy", null),
-                            Genre(2, "Music", null),
-                            Genre(3, "Slice of Life", null),
-                        )
-                    },
-            )
-        val localizedList = sampleList(isRu, minified)
+        val heroBocchi = homeHeroAnime(isRu)
+        val localizedList = sampleList(isRu, minified = false)
         val state =
             HomeStore.State(
                 heroAnime = heroBocchi,
@@ -275,200 +246,216 @@ internal object ScreenshotScreenFixtures {
             )
         }
     }
-
-    private fun detailsSpec(
-        isRu: Boolean,
-        minified: Boolean = false,
-    ): ScreenshotScreenSpec {
-        if (minified) {
-            return ScreenshotScreenSpec("details") { MinifiedDetailsScreen(isRu = isRu) }
-        }
-        val anime = sampleDetailsAnime(isRu, minified)
-        val component = fakeDetailsComponent(anime)
-        return ScreenshotScreenSpec("details") {
-            DetailsScreen(
-                animeId = anime.id,
-                component = component,
-                onBack = {},
-                onWatchClick = { _, _, _, _ -> },
-                onAnimeTagClick = {},
-                previewAnime = anime,
-            )
-        }
-    }
-
-    private fun sampleDetailsAnime(
-        isRu: Boolean,
-        minified: Boolean = false,
-    ): Anime =
-        Anime(
-            id = 52991,
-            name = if (minified) "Silver Drift" else "Frieren: Beyond Journey's End",
-            russian =
-                when {
-                    !isRu -> null
-                    minified -> "Серебряный дрейф"
-                    else -> "Провожающая в последний путь Фрирен"
-                },
-            kind = "tv",
-            score = "9.3",
-            status = "released",
-            episodes = 28,
-            episodesAired = 28,
-            description =
-                when {
-                    minified && isRu ->
-                        "Пример карточки тайтла со списком эпизодов, метаданными и быстрым переходом к просмотру."
-                    minified ->
-                        "Sample title details screen showing episode list, metadata tags, and playback actions."
-                    isRu ->
-                        "После победы над Королём демонов эльфийка-маг Фрирен отправляется в путешествие."
-                    else ->
-                        "After the defeat of the Demon King, the elven mage Frieren sets out on a quiet journey to understand humanity."
-                },
-            poster =
-                GraphQLPoster(
-                    originalUrl = "https://example.com/system/animes/original/52991.jpg",
-                    previewUrl = "https://example.com/system/animes/preview/52991.jpg",
-                ),
-            genres =
-                if (isRu) {
-                    listOf(Genre(1, "Adventure", "Приключения"), Genre(2, "Drama", "Драма"), Genre(3, "Fantasy", "Фэнтези"))
-                } else {
-                    listOf(Genre(1, "Adventure", null), Genre(2, "Drama", null), Genre(3, "Fantasy", null))
-                },
-            studios = listOf(Studio(1, if (minified) "Studio Nova" else "Madhouse")),
-        )
-
-    private fun fakeDetailsComponent(anime: Anime): DetailsComponent =
-        object : DetailsComponent {
-            override val models: Value<DetailsStore.State> =
-                MutableValue(
-                    DetailsStore.State(
-                        anime = anime,
-                        resolvedPosterUrl = anime.displayPoster,
-                        isLoading = false,
-                        hasVideoProvider = true,
-                    ),
-                )
-            override val downloadManagerSlot: Value<ChildSlot<*, DetailsComponent.DownloadManagerChild>> =
-                MutableValue(ChildSlot<Any, DetailsComponent.DownloadManagerChild>(null))
-            override val feedbackSlot: Value<ChildSlot<*, DetailsComponent.FeedbackChild>> =
-                MutableValue(ChildSlot<Any, DetailsComponent.FeedbackChild>(null))
-            override val labels: Flow<DetailsStore.Label> = emptyFlow()
-            override val downloads: Flow<List<DownloadItem>> = emptyFlow()
-
-            override suspend fun getSources(
-                animeId: Int,
-                animeName: String,
-                russianName: String?,
-            ): SourceFetchResult = SourceFetchResult(emptyList(), hasFailures = false)
-
-            override fun addDownload(
-                animeId: Int,
-                episodeNumber: Int,
-                animeName: String,
-                russianName: String?,
-                voiceoverName: String,
-                sourceType: String,
-                videoUrl: String,
-            ) = Unit
-
-            override fun deleteDownload(
-                seasonId: Int,
-                episodeNumber: Int,
-            ) = Unit
-
-            override fun onOpenDownloadManager() = Unit
-
-            override fun onDismissDownloadManager() = Unit
-
-            override fun onOpenFeedback() = Unit
-
-            override fun onDismissFeedback() = Unit
-
-            override fun onIntent(intent: DetailsStore.Intent) = Unit
-        }
-
-    private fun onboardingSpec(): ScreenshotScreenSpec {
-        val component =
-            object : OnboardingComponent {
-                override val models: Value<OnboardingStore.State> = MutableValue(OnboardingStore.State())
-                override val labels: Flow<OnboardingStore.Label> = emptyFlow()
-
-                override fun onIntent(intent: OnboardingStore.Intent) = Unit
-
-                override fun getGoogleAuthUrl(): String? = null
-            }
-        return ScreenshotScreenSpec("onboarding") {
-            OnboardingContent(component = component, onNavigateToHome = {})
-        }
-    }
-
-    private fun playerControlsSpec(
-        isRu: Boolean,
-        minified: Boolean = false,
-    ): ScreenshotScreenSpec {
-        if (minified) {
-            return ScreenshotScreenSpec("player_controls") { MinifiedPlayerControlsScreen(isRu = isRu) }
-        }
-        return ScreenshotScreenSpec("player_controls") {
-            Box(modifier = Modifier.fillMaxSize().background(Color.Black)) {
-                PlayerControlsOverlay(
-                    state =
-                        PlayerStore.State(
-                            animeId = 1,
-                            currentEpisodeNumber = 4,
-                            totalEpisodes = 12,
-                        ),
-                    isPlaying = true,
-                    currentPosition = 325_000L,
-                    duration = 1_420_000L,
-                    playbackSpeed = 1.0f,
-                    russianName =
-                        when {
-                            !isRu -> null
-                            minified -> "Серебряный дрейф"
-                            else -> "Провожающая в последний путь Фрирен"
-                        },
-                    animeName = if (minified) "Silver Drift" else "Frieren: Beyond Journey's End",
-                    aspectRatioMode = AspectRatioMode.FIT,
-                    isLocked = false,
-                    showLockHint = false,
-                    seekSession = null,
-                    onBack = {},
-                    onTogglePlay = {},
-                    onSeekTo = {},
-                    onRewind10 = {},
-                    onForward10 = {},
-                    onPreviousEpisode = {},
-                    onNextEpisode = {},
-                    onToggleAspectRatio = {},
-                    onToggleLock = {},
-                    onSelectMode = {},
-                )
-            }
-        }
-    }
-
-    private fun playerEpisodesSpec(): ScreenshotScreenSpec =
-        ScreenshotScreenSpec("player_episodes") {
-            PlayerEpisodeSheet(
-                currentEpisode = 4,
-                episodes =
-                    persistentListOf(
-                        EpisodeSource(number = 1, url = ""),
-                        EpisodeSource(number = 2, url = ""),
-                        EpisodeSource(number = 3, url = ""),
-                        EpisodeSource(number = 4, url = ""),
-                        EpisodeSource(number = 5, url = ""),
-                        EpisodeSource(number = 6, url = ""),
-                    ),
-                totalEpisodes = 12,
-                watchedPositions = persistentMapOf(1 to 1_380_000L, 2 to 1_390_000L),
-                episodeDurations = persistentMapOf(1 to 1_400_000L, 2 to 1_400_000L),
-                onEpisodeSelected = {},
-                onDismissRequest = {},
-            )
-        }
 }
+
+private fun detailsSpec(
+    isRu: Boolean,
+    minified: Boolean = false,
+): ScreenshotScreenSpec {
+    if (minified) {
+        return ScreenshotScreenSpec("details") { MinifiedDetailsScreen(isRu = isRu) }
+    }
+    val anime = sampleDetailsAnime(isRu, minified)
+    val component = fakeDetailsComponent(anime)
+    return ScreenshotScreenSpec("details") {
+        DetailsScreen(
+            animeId = anime.id,
+            component = component,
+            onBack = {},
+            onWatchClick = { _, _, _, _ -> },
+            onAnimeTagClick = {},
+            previewAnime = anime,
+        )
+    }
+}
+
+private fun sampleDetailsAnime(
+    isRu: Boolean,
+    minified: Boolean = false,
+): Anime =
+    Anime(
+        id = 52991,
+        name = if (minified) "Silver Drift" else "Frieren: Beyond Journey's End",
+        russian =
+            when {
+                !isRu -> null
+                minified -> "Серебряный дрейф"
+                else -> "Провожающая в последний путь Фрирен"
+            },
+        kind = "tv",
+        score = "9.3",
+        status = "released",
+        episodes = 28,
+        episodesAired = 28,
+        description =
+            when {
+                minified && isRu ->
+                    "Пример карточки тайтла со списком эпизодов, метаданными и быстрым переходом к просмотру."
+                minified ->
+                    "Sample title details screen showing episode list, metadata tags, and playback actions."
+                isRu ->
+                    "После победы над Королём демонов эльфийка-маг Фрирен отправляется в путешествие."
+                else ->
+                    "After the defeat of the Demon King, the elven mage Frieren sets out on a quiet journey to understand humanity."
+            },
+        poster =
+            GraphQLPoster(
+                originalUrl = "https://example.com/system/animes/original/52991.jpg",
+                previewUrl = "https://example.com/system/animes/preview/52991.jpg",
+            ),
+        genres =
+            if (isRu) {
+                listOf(Genre(1, "Adventure", "Приключения"), Genre(2, "Drama", "Драма"), Genre(3, "Fantasy", "Фэнтези"))
+            } else {
+                listOf(Genre(1, "Adventure", null), Genre(2, "Drama", null), Genre(3, "Fantasy", null))
+            },
+        studios = listOf(Studio(1, if (minified) "Studio Nova" else "Madhouse")),
+    )
+
+private fun fakeDetailsComponent(anime: Anime): DetailsComponent =
+    object : DetailsComponent {
+        override val models: Value<DetailsStore.State> =
+            MutableValue(
+                DetailsStore.State(
+                    anime = anime,
+                    resolvedPosterUrl = anime.displayPoster,
+                    isLoading = false,
+                    hasVideoProvider = true,
+                ),
+            )
+        override val downloadManagerSlot: Value<ChildSlot<*, DetailsComponent.DownloadManagerChild>> =
+            MutableValue(ChildSlot<Any, DetailsComponent.DownloadManagerChild>(null))
+        override val feedbackSlot: Value<ChildSlot<*, DetailsComponent.FeedbackChild>> =
+            MutableValue(ChildSlot<Any, DetailsComponent.FeedbackChild>(null))
+        override val labels: Flow<DetailsStore.Label> = emptyFlow()
+        override val downloads: Flow<List<DownloadItem>> = emptyFlow()
+
+        override suspend fun getSources(
+            animeId: Int,
+            animeName: String,
+            russianName: String?,
+        ): SourceFetchResult = SourceFetchResult(emptyList(), hasFailures = false)
+
+        override fun addDownload(
+            animeId: Int,
+            episodeNumber: Int,
+            animeName: String,
+            russianName: String?,
+            voiceoverName: String,
+            sourceType: String,
+            videoUrl: String,
+        ) = Unit
+
+        override fun deleteDownload(
+            seasonId: Int,
+            episodeNumber: Int,
+        ) = Unit
+
+        override fun onOpenDownloadManager() = Unit
+
+        override fun onDismissDownloadManager() = Unit
+
+        override fun onOpenFeedback() = Unit
+
+        override fun onDismissFeedback() = Unit
+
+        override fun onIntent(intent: DetailsStore.Intent) = Unit
+    }
+
+private fun onboardingSpec(): ScreenshotScreenSpec {
+    val component =
+        object : OnboardingComponent {
+            override val models: Value<OnboardingStore.State> = MutableValue(OnboardingStore.State())
+            override val labels: Flow<OnboardingStore.Label> = emptyFlow()
+
+            override fun onIntent(intent: OnboardingStore.Intent) = Unit
+
+            override fun getGoogleAuthUrl(): String? = null
+        }
+    return ScreenshotScreenSpec("onboarding") {
+        OnboardingContent(component = component, onNavigateToHome = {})
+    }
+}
+
+private fun homeHeroAnime(isRu: Boolean): Anime =
+    (if (isRu) CanonicalAnimeFixtures.BOCCHI else CanonicalAnimeFixtures.BOCCHI.copy(russian = null)).copy(
+        description =
+            if (isRu) {
+                "Застенчивая и одинокая школьница Хитори Гото мечтает о популярности в рок-группе. " +
+                    "Она годами оттачивает игру на гитаре в одиночестве, пока случайная встреча не приводит её в «Жгут»."
+            } else {
+                "Shy and lonely high schooler Hitori Goto dreams of playing in a rock band. " +
+                    "After years of practicing guitar alone, a chance encounter pulls her into Kessoku Band."
+            },
+        genres =
+            if (isRu) {
+                listOf(
+                    Genre(1, "Comedy", "Комедия"),
+                    Genre(2, "Music", "Музыка"),
+                    Genre(3, "Slice of Life", "Повседневность"),
+                )
+            } else {
+                listOf(
+                    Genre(1, "Comedy", null),
+                    Genre(2, "Music", null),
+                    Genre(3, "Slice of Life", null),
+                )
+            },
+    )
+
+private fun playerControlsSpec(
+    isRu: Boolean,
+    minified: Boolean = false,
+): ScreenshotScreenSpec {
+    if (minified) {
+        return ScreenshotScreenSpec("player_controls") { MinifiedPlayerControlsScreen(isRu = isRu) }
+    }
+    return ScreenshotScreenSpec("player_controls") {
+        Box(modifier = Modifier.fillMaxSize().background(Color.Black)) {
+            PlayerControlsOverlay(
+                state = PlayerStore.State(animeId = 1, currentEpisodeNumber = 4, totalEpisodes = 12),
+                isPlaying = true,
+                currentPosition = 325_000L,
+                duration = 1_420_000L,
+                playbackSpeed = 1.0f,
+                russianName = if (isRu) "Провожающая в последний путь Фрирен" else null,
+                animeName = "Frieren: Beyond Journey's End",
+                aspectRatioMode = AspectRatioMode.FIT,
+                isLocked = false,
+                showLockHint = false,
+                seekSession = null,
+                onBack = {},
+                onTogglePlay = {},
+                onSeekTo = {},
+                onRewind10 = {},
+                onForward10 = {},
+                onPreviousEpisode = {},
+                onNextEpisode = {},
+                onToggleAspectRatio = {},
+                onToggleLock = {},
+                onSelectMode = {},
+            )
+        }
+    }
+}
+
+private fun playerEpisodesSpec(): ScreenshotScreenSpec =
+    ScreenshotScreenSpec("player_episodes") {
+        PlayerEpisodeSheet(
+            currentEpisode = 4,
+            episodes =
+                persistentListOf(
+                    EpisodeSource(number = 1, url = ""),
+                    EpisodeSource(number = 2, url = ""),
+                    EpisodeSource(number = 3, url = ""),
+                    EpisodeSource(number = 4, url = ""),
+                    EpisodeSource(number = 5, url = ""),
+                    EpisodeSource(number = 6, url = ""),
+                ),
+            totalEpisodes = 12,
+            watchedPositions = persistentMapOf(1 to 1_380_000L, 2 to 1_390_000L),
+            episodeDurations = persistentMapOf(1 to 1_400_000L, 2 to 1_400_000L),
+            onEpisodeSelected = {},
+            onDismissRequest = {},
+        )
+    }
